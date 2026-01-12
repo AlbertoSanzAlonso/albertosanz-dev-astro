@@ -1,0 +1,60 @@
+{
+    "nav": {
+        "home": "Inicio",
+        "about": "Sobre Mí",
+        "projects": "Proyectos",
+        "contact": "Contacto"
+    },
+    "home": {
+        "title": "albertosanzdev",
+        "tagline": "Soluciones simples para problemas complejos",
+        "subtitle": "Desarrollador Full-Stack",
+        "intro": "Apasionado por la tecnología y la innovación. Construyo soluciones eficientes y escalables que resuelven problemas del mundo real.",
+        "cta": {
+            "projects": "Ver Proyectos",
+            "contact": "Contactar"
+        }
+    },
+    "about": {
+        "title": "Sobre Mí",
+        "description": "Desarrollador Full-Stack especializado en Backend con experiencia en automatizaciones con IA",
+        "skills": {
+            "title": "Habilidades Técnicas",
+            "frontend": "Frontend",
+            "backend": "Backend",
+            "databases": "Bases de Datos",
+            "devops": "DevOps"
+        },
+        "values": {
+            "title": "Mis Valores",
+            "text": "Apasionado de la tecnología que siempre está investigando. Me encanta aprender y comprender cómo funciona todo. Resuelvo problemas complicados con soluciones sencillas y útiles. Adoro la innovación y la mejora continua."
+        }
+    },
+    "projects": {
+        "title": "Mis Proyectos",
+        "subtitle": "Una selección de mi trabajo reciente",
+        "demo": "Demo en Vivo",
+        "github": "Ver Código"
+    },
+    "contact": {
+        "title": "Contacto",
+        "subtitle": "Trabajemos juntos en tu próximo proyecto",
+        "form": {
+            "name": "Nombre",
+            "email": "Correo Electrónico",
+            "message": "Mensaje",
+            "send": "Enviar Mensaje",
+            "sending": "Enviando...",
+            "success": "¡Mensaje enviado con éxito!",
+            "error": "Error al enviar el mensaje. Por favor, inténtalo de nuevo."
+        },
+        "social": "Conéctate conmigo"
+    },
+    "footer": {
+        "copyright": "© 2024 albertosanzdev. Todos los derechos reservados.",
+        "quickLinks": "Enlaces Rápidos"
+    },
+    "theme": {
+        "select": "Seleccionar Tema"
+    }
+}

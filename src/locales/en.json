@@ -1,0 +1,60 @@
+{
+    "nav": {
+        "home": "Home",
+        "about": "About",
+        "projects": "Projects",
+        "contact": "Contact"
+    },
+    "home": {
+        "title": "albertosanzdev",
+        "tagline": "Simple solutions for complex problems",
+        "subtitle": "Full-Stack Developer",
+        "intro": "Passionate about technology and innovation. I build efficient, scalable solutions that solve real-world problems.",
+        "cta": {
+            "projects": "View Projects",
+            "contact": "Get in Touch"
+        }
+    },
+    "about": {
+        "title": "About Me",
+        "description": "Full-Stack Developer specialized in Backend with experience in AI automations",
+        "skills": {
+            "title": "Technical Skills",
+            "frontend": "Frontend",
+            "backend": "Backend",
+            "databases": "Databases",
+            "devops": "DevOps"
+        },
+        "values": {
+            "title": "My Values",
+            "text": "Passionate about technology, always researching and learning. I love understanding how everything works. I solve complex problems with simple and useful solutions. I adore innovation and continuous improvement."
+        }
+    },
+    "projects": {
+        "title": "My Projects",
+        "subtitle": "A selection of my recent work",
+        "demo": "Live Demo",
+        "github": "View Code"
+    },
+    "contact": {
+        "title": "Get In Touch",
+        "subtitle": "Let's work together on your next project",
+        "form": {
+            "name": "Name",
+            "email": "Email",
+            "message": "Message",
+            "send": "Send Message",
+            "sending": "Sending...",
+            "success": "Message sent successfully!",
+            "error": "Failed to send message. Please try again."
+        },
+        "social": "Connect with me"
+    },
+    "footer": {
+        "copyright": "© 2024 albertosanzdev. All rights reserved.",
+        "quickLinks": "Quick Links"
+    },
+    "theme": {
+        "select": "Select Theme"
+    }
+}
