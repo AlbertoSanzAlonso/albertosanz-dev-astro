@@ -7,6 +7,9 @@ import Home from './pages/Home';
 import About from './pages/About';
 import Projects from './pages/Projects';
 import Contact from './pages/Contact';
+import Ecommerce from './pages/demos/Ecommerce';
+import Chatbot from './pages/demos/Chatbot';
+import Dashboard from './pages/demos/Dashboard';
 
 function App() {
     return (
@@ -20,6 +23,11 @@ function App() {
                             <Route path="/about" element={<About />} />
                             <Route path="/projects" element={<Projects />} />
                             <Route path="/contact" element={<Contact />} />
+
+                            {/* Demo Routes */}
+                            <Route path="/demos/ecommerce" element={<Ecommerce />} />
+                            <Route path="/demos/chatbot" element={<Chatbot />} />
+                            <Route path="/demos/dashboard" element={<Dashboard />} />
                         </Routes>
                     </main>
                     <Footer />
