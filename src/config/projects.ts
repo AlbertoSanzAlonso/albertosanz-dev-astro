@@ -20,7 +20,7 @@ export const projects: Project[] = [
         descriptionEs: 'Plataforma de comercio electrónico completa con carrito de compras, integración de pagos y panel de administración.',
         technologies: ['React', 'Django', 'PostgreSQL', 'Stripe', 'Docker'],
         image: '/projects/ecommerce.jpg',
-        demoUrl: '/demos/ecommerce',
+        demoUrl: '#',
         githubUrl: 'https://github.com/albertosanzdev/ecommerce-platform',
     },
     {
@@ -31,7 +31,7 @@ export const projects: Project[] = [
         descriptionEs: 'Chatbot inteligente impulsado por IA para automatización de soporte al cliente con procesamiento de lenguaje natural.',
         technologies: ['Python', 'Langchain', 'OpenAI API', 'FastAPI', 'MongoDB'],
         image: '/projects/chatbot.jpg',
-        demoUrl: '/demos/chatbot',
+        demoUrl: '#',
         githubUrl: 'https://github.com/albertosanzdev/ai-chatbot',
     },
     {
@@ -42,7 +42,7 @@ export const projects: Project[] = [
         descriptionEs: 'Panel completo para gestionar y monitorear flujos de trabajo automatizados y tareas programadas.',
         technologies: ['React', 'Node.js', 'MongoDB', 'Docker', 'AWS'],
         image: '/projects/automation.jpg',
-        demoUrl: '/demos/dashboard',
+        demoUrl: '#',
         githubUrl: 'https://github.com/albertosanzdev/automation-dashboard',
     },
 ];
