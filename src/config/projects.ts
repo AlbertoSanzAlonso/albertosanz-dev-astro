@@ -21,7 +21,7 @@ export const projects: Project[] = [
         technologies: ['React', 'Django', 'PostgreSQL', 'Stripe', 'Docker'],
         image: '/projects/ecommerce.jpg',
         demoUrl: '#',
-        githubUrl: 'https://github.com/albertosanzdev/ecommerce-platform',
+        githubUrl: 'https://github.com/AlbertoSanzAlonso/ecommerce-platform',
     },
     {
         id: 2,
@@ -32,7 +32,7 @@ export const projects: Project[] = [
         technologies: ['Python', 'Langchain', 'OpenAI API', 'FastAPI', 'MongoDB'],
         image: '/projects/chatbot.jpg',
         demoUrl: '#',
-        githubUrl: 'https://github.com/albertosanzdev/ai-chatbot',
+        githubUrl: 'https://github.com/AlbertoSanzAlonso/ai-chatbot',
     },
     {
         id: 3,
@@ -43,6 +43,6 @@ export const projects: Project[] = [
         technologies: ['React', 'Node.js', 'MongoDB', 'Docker', 'AWS'],
         image: '/projects/automation.jpg',
         demoUrl: '#',
-        githubUrl: 'https://github.com/albertosanzdev/automation-dashboard',
+        githubUrl: 'https://github.com/AlbertoSanzAlonso/automation-dashboard',
     },
 ];
