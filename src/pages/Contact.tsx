@@ -17,11 +17,17 @@ const Contact: React.FC = () => {
 
         try {
             // EmailJS Configuration
-            // IMPORTANT: Replace these with your actual EmailJS credentials
-            // Get them from: https://www.emailjs.com/
-            const serviceId = 'YOUR_SERVICE_ID'; // Replace with your EmailJS service ID
-            const templateId = 'YOUR_TEMPLATE_ID'; // Replace with your EmailJS template ID
-            const publicKey = 'YOUR_PUBLIC_KEY'; // Replace with your EmailJS public key
+            // These should be set in your .env file
+            const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+            const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+            const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+            if (!serviceId || !templateId || !publicKey || serviceId === 'YOUR_SERVICE_ID') {
+                console.warn('EmailJS not configured. Please check your .env file.');
+                // Simulate success for demo purposes if not configured, or throw error?
+                // Throwing error is better so user knows it is not working.
+                throw new Error('EmailJS not configured');
+            }
 
             await emailjs.send(
                 serviceId,
@@ -41,7 +47,11 @@ const Contact: React.FC = () => {
             // Reset success message after 5 seconds
             setTimeout(() => setStatus('idle'), 5000);
         } catch (error) {
-            console.error('EmailJS Error:', error);
+            console.error('FAILED...', error);
+            // Log specific properties if available (common in EmailJS errors)
+            if (typeof error === 'object' && error !== null) {
+                console.error('Error details:', JSON.stringify(error));
+            }
             setStatus('error');
 
             // Reset error message after 5 seconds
@@ -158,7 +168,7 @@ const Contact: React.FC = () => {
                             <div className="space-y-4">
                                 {/* GitHub */}
                                 <a
-                                    href="https://github.com/albertosanzdev"
+                                    href="https://github.com/AlbertoSanzAlonso/"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="flex items-center gap-4 p-4 rounded-lg hover:bg-border transition-colors group"
@@ -170,13 +180,13 @@ const Contact: React.FC = () => {
                                     </div>
                                     <div>
                                         <div className="font-medium text-text">GitHub</div>
-                                        <div className="text-sm text-text-secondary">@albertosanzdev</div>
+                                        <div className="text-sm text-text-secondary">@AlbertoSanzAlonso</div>
                                     </div>
                                 </a>
 
                                 {/* LinkedIn */}
                                 <a
-                                    href="https://linkedin.com/in/albertosanzdev"
+                                    href="https://www.linkedin.com/in/alberto-sanz-dev/"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="flex items-center gap-4 p-4 rounded-lg hover:bg-border transition-colors group"
@@ -188,7 +198,7 @@ const Contact: React.FC = () => {
                                     </div>
                                     <div>
                                         <div className="font-medium text-text">LinkedIn</div>
-                                        <div className="text-sm text-text-secondary">albertosanzdev</div>
+                                        <div className="text-sm text-text-secondary">alberto-sanz-dev</div>
                                     </div>
                                 </a>
 
@@ -207,13 +217,7 @@ const Contact: React.FC = () => {
                             </div>
                         </div>
 
-                        {/* Info Box */}
-                        <div className="bg-gradient-to-br from-primary/10 to-accent/10 rounded-lg p-6 border border-primary/20">
-                            <p className="text-text-secondary text-sm leading-relaxed">
-                                💡 <strong className="text-text">Note:</strong> To enable the contact form, you need to configure EmailJS.
-                                Visit <a href="https://www.emailjs.com/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">emailjs.com</a> to get your credentials and update the configuration in the Contact component.
-                            </p>
-                        </div>
+
                     </div>
                 </div>
             </div>

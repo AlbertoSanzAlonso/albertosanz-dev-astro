@@ -52,7 +52,7 @@ const Footer: React.FC = () => {
                         </h4>
                         <div className="flex space-x-4">
                             <a
-                                href="https://github.com/albertosanzdev"
+                                href="https://github.com/AlbertoSanzAlonso/"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="text-text-secondary hover:text-primary transition-colors"
@@ -63,7 +63,7 @@ const Footer: React.FC = () => {
                                 </svg>
                             </a>
                             <a
-                                href="https://linkedin.com/in/albertosanzdev"
+                                href="https://www.linkedin.com/in/alberto-sanz-dev/"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="text-text-secondary hover:text-primary transition-colors"

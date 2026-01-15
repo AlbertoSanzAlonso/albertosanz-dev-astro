@@ -41,7 +41,7 @@ const AnimatedBackground: React.FC = () => {
                 this.y = Math.random() * (canvas?.height || 0);
                 this.text = codeLines[Math.floor(Math.random() * codeLines.length)];
                 this.speed = 0.2 + Math.random() * 0.3;
-                this.opacity = 0.1 + Math.random() * 0.2;
+                this.opacity = 0.5 + Math.random() * 0.5;
             }
 
             update() {
@@ -94,7 +94,7 @@ const AnimatedBackground: React.FC = () => {
         <canvas
             ref={canvasRef}
             className="fixed inset-0 pointer-events-none z-0"
-            style={{ opacity: 0.4 }}
+            style={{ opacity: 0.8 }}
         />
     );
 };
