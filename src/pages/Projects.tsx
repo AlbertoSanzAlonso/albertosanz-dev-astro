@@ -1,9 +1,15 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { projects } from '../config/projects';
+import { projects, Project } from '../config/projects';
+import Modal from '../components/Modal';
 
 const Projects: React.FC = () => {
     const { t, i18n } = useTranslation();
+    const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+    const getProjectDetails = (project: Project) => {
+        return i18n.language === 'es' ? project.detailsEs : project.details;
+    };
 
     return (
         <div className="min-h-screen py-20">
@@ -24,41 +30,43 @@ const Projects: React.FC = () => {
                     {projects.map((project, index) => (
                         <div
                             key={project.id}
-                            className="group bg-surface rounded-lg overflow-hidden border border-border hover:border-primary transition-all duration-300 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-2 animate-fade-in"
+                            className="group bg-surface rounded-lg overflow-hidden border border-border hover:border-primary transition-all duration-300 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-2 animate-fade-in flex flex-col"
                             style={{ animationDelay: `${index * 100}ms` }}
                         >
                             {/* Project Image */}
-                            <div className="relative h-48 bg-gradient-to-br from-primary/20 to-accent/20 overflow-hidden">
-                                <div className="absolute inset-0 flex items-center justify-center">
-                                    <svg
-                                        className="w-20 h-20 text-primary/40 group-hover:text-primary/60 transition-colors"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        viewBox="0 0 24 24"
-                                    >
-                                        <path
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                            strokeWidth={1.5}
-                                            d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
-                                        />
-                                    </svg>
-                                </div>
+                            <div className="relative h-48 bg-gradient-to-br from-primary/20 to-accent/20 overflow-hidden shrink-0">
+                                <img
+                                    src={project.image}
+                                    alt={project.title}
+                                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                />
                                 {/* Overlay on hover */}
                                 <div className="absolute inset-0 bg-gradient-to-t from-background/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                             </div>
 
                             {/* Project Content */}
-                            <div className="p-6">
-                                <h3 className="text-xl font-bold text-text mb-2 group-hover:text-primary transition-colors">
-                                    {i18n.language === 'es' ? project.titleEs : project.title}
-                                </h3>
-                                <p className="text-text-secondary text-sm mb-4 line-clamp-3">
-                                    {i18n.language === 'es' ? project.descriptionEs : project.description}
-                                </p>
+                            <div className="p-6 flex flex-col flex-1">
+                                <div className="mb-4">
+                                    <h3 className="text-xl font-bold text-text mb-2 group-hover:text-primary transition-colors">
+                                        {i18n.language === 'es' ? project.titleEs : project.title}
+                                    </h3>
+                                    <p className="text-text-secondary text-sm line-clamp-3">
+                                        {i18n.language === 'es' ? project.descriptionEs : project.description}
+                                    </p>
+
+                                    {/* Read More Link if details exist */}
+                                    {(project.details || project.detailsEs) && (
+                                        <button
+                                            onClick={() => setSelectedProject(project)}
+                                            className="text-primary text-sm font-medium mt-2 hover:underline flex items-center gap-1"
+                                        >
+                                            + {i18n.language === 'es' ? 'Más información' : 'More info'}
+                                        </button>
+                                    )}
+                                </div>
 
                                 {/* Technologies */}
-                                <div className="flex flex-wrap gap-2 mb-4">
+                                <div className="flex flex-wrap gap-2 mb-6 mt-auto">
                                     {project.technologies.slice(0, 3).map((tech) => (
                                         <span
                                             key={tech}
@@ -103,6 +111,21 @@ const Projects: React.FC = () => {
                         </div>
                     ))}
                 </div>
+
+                {/* Details Modal */}
+                <Modal
+                    isOpen={!!selectedProject}
+                    onClose={() => setSelectedProject(null)}
+                    title={selectedProject ? (i18n.language === 'es' ? selectedProject.titleEs : selectedProject.title) : ''}
+                >
+                    {selectedProject && (
+                        <div
+                            dangerouslySetInnerHTML={{
+                                __html: getProjectDetails(selectedProject) || ''
+                            }}
+                        />
+                    )}
+                </Modal>
             </div>
         </div>
     );
