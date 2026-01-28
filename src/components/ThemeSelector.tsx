@@ -2,7 +2,11 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useTheme } from '../contexts/ThemeContext';
 import { useTranslation } from 'react-i18next';
 
-const ThemeSelector: React.FC = () => {
+interface ThemeSelectorProps {
+    align?: 'left' | 'right';
+}
+
+const ThemeSelector: React.FC<ThemeSelectorProps> = ({ align = 'right' }) => {
     const { theme, setTheme, availableThemes } = useTheme();
     const { t } = useTranslation();
     const [isOpen, setIsOpen] = useState(false);
@@ -38,7 +42,7 @@ const ThemeSelector: React.FC = () => {
             </button>
 
             {isOpen && (
-                <div className="absolute right-0 mt-2 w-56 bg-surface rounded-lg shadow-lg border border-border overflow-hidden animate-fade-in">
+                <div className={`absolute ${align === 'right' ? 'right-0' : 'left-0'} mt-2 w-56 bg-surface rounded-lg shadow-lg border border-border overflow-hidden animate-fade-in z-50`}>
                     <div className="py-2">
                         <div className="px-3 py-2 text-xs font-semibold text-text-secondary uppercase tracking-wider">
                             {t('theme.select')}
@@ -51,8 +55,8 @@ const ThemeSelector: React.FC = () => {
                                     setIsOpen(false);
                                 }}
                                 className={`w-full flex items-center space-x-3 px-3 py-2.5 transition-colors ${theme.id === themeOption.id
-                                        ? 'bg-primary/10 text-primary'
-                                        : 'text-text hover:bg-border'
+                                    ? 'bg-primary/10 text-primary'
+                                    : 'text-text hover:bg-border'
                                     }`}
                             >
                                 <span className="text-xl">{themeOption.icon}</span>

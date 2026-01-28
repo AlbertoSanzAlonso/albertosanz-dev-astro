@@ -41,8 +41,8 @@ const Navbar: React.FC = () => {
                                 key={link.path}
                                 to={link.path}
                                 className={`transition-colors duration-200 ${isActive(link.path)
-                                        ? 'text-primary font-medium'
-                                        : 'text-text-secondary hover:text-text'
+                                    ? 'text-primary font-medium'
+                                    : 'text-text-secondary hover:text-text'
                                     }`}
                             >
                                 {link.label}
@@ -50,7 +50,8 @@ const Navbar: React.FC = () => {
                         ))}
                     </div>
 
-                    {/* Theme & Language Selectors */}
+
+                    {/* Theme & Language Selectors (Desktop) */}
                     <div className="hidden md:flex items-center space-x-4">
                         <ThemeSelector />
                         <button
@@ -60,6 +61,14 @@ const Navbar: React.FC = () => {
                             {i18n.language.toUpperCase()}
                         </button>
                     </div>
+
+                    {/* Mobile Language Button (Visible on Mobile) */}
+                    <button
+                        onClick={toggleLanguage}
+                        className="md:hidden mr-2 px-3 py-1.5 rounded-md bg-surface hover:bg-border transition-colors duration-200 text-sm font-medium text-text"
+                    >
+                        {i18n.language.toUpperCase()}
+                    </button>
 
                     {/* Mobile Menu Button */}
                     <button
@@ -102,21 +111,15 @@ const Navbar: React.FC = () => {
                                 to={link.path}
                                 onClick={() => setMobileMenuOpen(false)}
                                 className={`block py-2 transition-colors duration-200 ${isActive(link.path)
-                                        ? 'text-primary font-medium'
-                                        : 'text-text-secondary hover:text-text'
+                                    ? 'text-primary font-medium'
+                                    : 'text-text-secondary hover:text-text'
                                     }`}
                             >
                                 {link.label}
                             </Link>
                         ))}
                         <div className="flex items-center space-x-3 pt-3 border-t border-border">
-                            <ThemeSelector />
-                            <button
-                                onClick={toggleLanguage}
-                                className="px-3 py-1.5 rounded-md bg-background hover:bg-border transition-colors duration-200 text-sm font-medium text-text"
-                            >
-                                {i18n.language.toUpperCase()}
-                            </button>
+                            <ThemeSelector align="left" />
                         </div>
                     </div>
                 </div>
