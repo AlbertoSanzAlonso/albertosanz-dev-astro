@@ -1,83 +1,186 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 
-const stats = [
-  { label: 'Total Users', value: '12,345', change: '+12%', color: 'text-green-500', bg: 'bg-green-500/10' },
-  { label: 'Revenue', value: '$45,678', change: '+8%', color: 'text-blue-500', bg: 'bg-blue-500/10' },
-  { label: 'Active Sessions', value: '1,234', change: '-3%', color: 'text-yellow-500', bg: 'bg-yellow-500/10' },
-  { label: 'Server Load', value: '45%', change: 'Normal', color: 'text-purple-500', bg: 'bg-purple-500/10' },
+// Mock data for the scheduler
+const SCHEDULED_POSTS = [
+  {
+    id: 1,
+    platform: 'Instagram',
+    content: 'Summer collection teaser 📸',
+    time: 'Today, 4:00 PM',
+    status: 'Scheduled',
+    workflow: 'n8n_insta_auto_v2'
+  },
+  {
+    id: 2,
+    platform: 'LinkedIn',
+    content: 'Why AI is changing SaaS in 2026 🚀',
+    time: 'Today, 2:30 PM',
+    status: 'Running',
+    workflow: 'n8n_linkedin_pro_v1'
+  },
+  {
+    id: 3,
+    platform: 'Twitter',
+    content: 'Just launched our new API! 🛠️',
+    time: 'Today, 1:15 PM',
+    status: 'Failed',
+    workflow: 'n8n_twitter_push_v4'
+  },
+  {
+    id: 4,
+    platform: 'Instagram',
+    content: 'Weekly giveaway announcement 🎁',
+    time: 'Tomorrow, 10:00 AM',
+    status: 'Scheduled',
+    workflow: 'n8n_insta_auto_v2'
+  }
 ];
 
-const activity = [
-  { id: 1, user: 'Alice Smith', action: 'Created new project', time: '2 mins ago' },
-  { id: 2, user: 'Bob Johnson', action: 'Updated subscription', time: '15 mins ago' },
-  { id: 3, user: 'Charlie Brown', action: 'Deployed to production', time: '1 hour ago' },
-  { id: 4, user: 'Diana Prince', action: 'Resolved ticket #456', time: '3 hours ago' },
-];
+const platformIcons: Record<string, string> = {
+  Instagram: '📸',
+  Twitter: '🐦',
+  LinkedIn: '💼'
+};
+
+const statusColors: Record<string, string> = {
+  Scheduled: 'bg-yellow-100 text-yellow-800 border-yellow-200',
+  Running: 'bg-green-100 text-green-800 border-green-200 animate-pulse',
+  Failed: 'bg-red-100 text-red-800 border-red-200',
+};
 
 const App: React.FC = () => {
+  const [timeLeft, setTimeLeft] = useState('02:15:45');
+
+  // Simple countdown effect simulation
+  useEffect(() => {
+    const timer = setInterval(() => {
+      // Just a mock countdown that resets for the demo
+      setTimeLeft(prev => {
+        const parts = prev.split(':').map(Number);
+        let [h, m, s] = parts;
+        if (s > 0) s--;
+        else if (m > 0) { m--; s = 59; }
+        else if (h > 0) { h--; m = 59; s = 59; }
+        return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      });
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
-    <div className="min-h-screen pt-12 pb-12 px-4 max-w-7xl mx-auto bg-gray-50 text-gray-900 font-sans">
-      <div className="flex justify-between items-center mb-8 px-4">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">Admin Dashboard</h1>
-          <p className="text-gray-500">Automation & Analytics</p>
+    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans pb-20">
+      {/* Header */}
+      <nav className="bg-white border-b border-slate-200 sticky top-0 z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold">n</div>
+            <h1 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600">
+              Social Scheduler
+            </h1>
+          </div>
+          <div className="flex items-center gap-4">
+            <span className="flex items-center gap-1 text-xs font-medium text-slate-500 bg-slate-100 px-2 py-1 rounded-full">
+              <span className="w-2 h-2 bg-green-500 rounded-full"></span>
+              n8n Connected
+            </span>
+            <div className="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-xs font-bold text-slate-600">AS</div>
+          </div>
         </div>
-        <div className="text-sm text-gray-400">Standalone Demo</div>
-      </div>
+      </nav>
 
-      {/* Stats Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8 px-4">
-        {stats.map((stat, i) => (
-          <div key={i} className="bg-white border border-gray-200 p-6 rounded-xl hover:shadow-md transition-shadow">
-            <div className="flex justify-between items-start mb-4">
-              <span className="text-gray-500 font-medium">{stat.label}</span>
-              <span className={`text-xs px-2 py-1 rounded-full ${stat.bg} ${stat.color} font-bold`}>
-                {stat.change}
-              </span>
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+
+        {/* Hero Section / Countdown */}
+        <div className="bg-indigo-600 rounded-2xl p-8 mb-8 text-white relative overflow-hidden shadow-xl shadow-indigo-100">
+          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+              <h2 className="text-2xl font-bold mb-2">Next Automation Trigger</h2>
+              <p className="text-indigo-100 opacity-90">Executing "Multi-channel Bulk Post" workflow soon.</p>
             </div>
-            <h3 className="text-3xl font-bold text-gray-900">{stat.value}</h3>
+            <div className="flex flex-col items-center">
+              <span className="text-4xl md:text-5xl font-mono font-bold tracking-widest bg-white/10 px-6 py-3 rounded-xl backdrop-blur-sm border border-white/20">
+                {timeLeft}
+              </span>
+              <span className="text-xs mt-2 uppercase tracking-widest text-indigo-200 font-medium">h : m : s</span>
+            </div>
           </div>
-        ))}
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 px-4">
-        {/* Main Chart Area (Mock) */}
-        <div className="lg:col-span-2 bg-white border border-gray-200 rounded-xl p-6 h-[400px] flex flex-col">
-          <h3 className="text-xl font-bold text-gray-900 mb-6">Traffic Overview</h3>
-          <div className="flex-1 flex items-end justify-between gap-4 px-4 pb-4">
-            {[40, 60, 45, 70, 50, 80, 65, 85, 90, 75, 60, 100].map((h, i) => (
-              <div key={i} className="w-full bg-blue-100 rounded-t-sm relative group h-full flex items-end">
-                <div
-                  style={{ height: `${h}%` }}
-                  className="w-full bg-blue-600 rounded-t-sm transition-all duration-1000 group-hover:bg-blue-500"
-                ></div>
-              </div>
-            ))}
-          </div>
-          <div className="flex justify-between text-gray-500 text-sm mt-4">
-            <span>Jan</span><span>Apr</span><span>Aug</span><span>Dec</span>
-          </div>
+          {/* Abstract background shapes */}
+          <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-48 h-48 bg-indigo-400/20 rounded-full blur-2xl"></div>
         </div>
 
-        {/* Activity Log */}
-        <div className="bg-white border border-gray-200 rounded-xl p-6">
-          <h3 className="text-xl font-bold text-gray-900 mb-6">Recent Activity</h3>
-          <div className="space-y-6">
-            {activity.map((item) => (
-              <div key={item.id} className="flex gap-4">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex-shrink-0 flex items-center justify-center text-white font-bold">
-                  {item.user.charAt(0)}
-                </div>
-                <div>
-                  <p className="text-gray-900 font-medium">{item.user}</p>
-                  <p className="text-sm text-gray-500">{item.action}</p>
-                  <p className="text-xs text-gray-400 mt-1">{item.time}</p>
-                </div>
-              </div>
-            ))}
+        {/* Local Metrics */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          {[
+            { label: 'Posts Pending', value: '14', change: '+2 since yesterday', color: 'text-amber-600' },
+            { label: 'Published Today', value: '28', change: 'On track with goals', color: 'text-indigo-600' },
+            { label: 'Avg Engagement', value: '4.8%', change: '+0.5% this week', color: 'text-emerald-600' },
+          ].map((stat, i) => (
+            <div key={i} className="bg-white p-6 rounded-2xl border border-slate-200 hover:shadow-lg transition-all">
+              <p className="text-sm font-medium text-slate-500 mb-1">{stat.label}</p>
+              <h3 className={`text-3xl font-bold ${stat.color} mb-2`}>{stat.value}</h3>
+              <p className="text-xs text-slate-400">{stat.change}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Scheduler Table */}
+        <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+          <div className="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+            <h3 className="font-bold text-slate-800">Upcoming Automations</h3>
+            <button className="text-sm font-medium text-indigo-600 hover:text-indigo-700">View all in n8n</button>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left">
+              <thead>
+                <tr className="text-xs uppercase tracking-wider text-slate-400 font-bold">
+                  <th className="px-6 py-4">Platform</th>
+                  <th className="px-6 py-4">Content Preview</th>
+                  <th className="px-6 py-4">Schedule Time</th>
+                  <th className="px-6 py-4">Status</th>
+                  <th className="px-6 py-4">n8n Node</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {SCHEDULED_POSTS.map((post) => (
+                  <tr key={post.id} className="hover:bg-slate-50/80 transition-colors group">
+                    <td className="px-6 py-4">
+                      <div className="flex items-center gap-3">
+                        <span className="text-2xl">{platformIcons[post.platform]}</span>
+                        <span className="font-semibold text-slate-700">{post.platform}</span>
+                      </div>
+                    </td>
+                    <td className="px-6 py-4">
+                      <p className="text-sm text-slate-600 max-w-xs truncate font-medium">{post.content}</p>
+                    </td>
+                    <td className="px-6 py-4">
+                      <span className="text-sm text-slate-500 italic">{post.time}</span>
+                    </td>
+                    <td className="px-6 py-4">
+                      <span className={`text-xs px-2.5 py-1 rounded-full border ${statusColors[post.status]} font-bold`}>
+                        {post.status}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4">
+                      <code className="text-xs bg-slate-100 text-slate-500 p-1.5 rounded border border-slate-200">
+                        {post.workflow}
+                      </code>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
-      </div>
+      </main>
+
+      {/* Footer / Credits */}
+      <footer className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 text-center pb-8 border-t border-slate-100 pt-8">
+        <p className="text-slate-400 text-sm">
+          Built with <span className="text-red-400">❤</span> for the Automation Dashboard Demo.
+          Powered by React & Tailwind.
+        </p>
+      </footer>
     </div>
   );
 };
