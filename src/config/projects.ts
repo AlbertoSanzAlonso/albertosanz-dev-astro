@@ -21,7 +21,7 @@ export const projects: Project[] = [
         description: 'Comprehensive management platform and user experience for a wellness center, powered by AI.',
         descriptionEs: 'Plataforma integral de gestión y experiencia de usuario para centro de bienestar, potenciada por IA.',
         technologies: ['React', 'Python', 'FastAPI', 'PostgreSQL', 'OpenAI', 'RAG'],
-        image: '/projects/arunachala.png',
+        image: '/projects/arunachala.webp',
         demoUrl: 'https://arunachala-con-panel2.vercel.app/',
         githubUrl: 'https://github.com/AlbertoSanzAlonso/arunachala_web',
         details: `
