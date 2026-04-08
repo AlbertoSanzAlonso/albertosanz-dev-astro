@@ -113,8 +113,107 @@ export const projects: Project[] = [
     },
     {
         id: 2,
-        title: 'Web Semantic Explorer',
-        titleEs: 'Web Semantic Explorer',
+        title: 'Duke Burger Web',
+        titleEs: 'Duke Burger Web',
+        description: 'High-performance digital solution for the integral management and operational modernization of a premium burger joint.',
+        descriptionEs: 'Solución digital de alto rendimiento diseñada para la gestión integral y modernización operativa de una hamburguesería premium.',
+        technologies: ['Django', 'React', 'PostgreSQL', 'SSE', 'Llama-3.3', 'Groq', 'RAG'],
+        image: '/projects/Duke-Burger-Las-Mejores-Hamburguesas-de-San-Juan-04-08-2026_06_00_PM.png',
+        demoUrl: 'https://dukeburger-sj.com',
+        githubUrl: 'https://github.com/AlbertoSanzAlonso/duke-burger-web',
+        details: `
+            <div class="space-y-6">
+                <p class="text-lg leading-relaxed">
+                    Duke Burger Web is a high-performance digital solution designed for the integral management and operational modernization of a premium burger joint. The system articulates a fluid and visually stunning customer experience with a robust administrative ecosystem (POS/CMS).
+                </p>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Key Features</h4>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Duke Assist (RAG AI):</strong> Intelligent assistant based on Llama-3.3-70b (via Groq) using Retrieval-Augmented Generation to answer operational queries by extracting dynamic data from the database (inventory, orders, finances) and the procedures manual.</li>
+                        <li><strong>Real-Time POS & Dashboard:</strong> Order management system with Server-Sent Events (SSE) technology, allowing instant synchronization between kitchen and management without page reloads.</li>
+                        <li><strong>Intelligent Automatic Logistics:</strong> Shipping calculation through geolocation (Nominatim), GPS distance validation, and automatic rate rounding based on the coverage area in San Juan.</li>
+                        <li><strong>"Sanitary Premium" Aesthetics:</strong> Immersive interface designed under the brand's identity (deep blacks and vibrant reds), with Bebas Neue typography and fluid animations for a high-end user experience.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Tech Stack</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h5 class="font-semibold mb-1">Frontend (Client-Side)</h5>
+                            <p class="text-sm">React 18, TypeScript, Vite, Vanilla CSS (Custom Design System), Framer Motion, SSE.</p>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-1">Backend (Server-Side)</h5>
+                            <p class="text-sm">Django 4.2+, Django REST Framework (DRF), PostgreSQL (Supabase), Gunicorn.</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <h5 class="font-semibold mb-1">Infrastructure & AI</h5>
+                            <p class="text-sm">Vercel, Coolify (Docker), GitHub Actions, Groq API (AI Inference), Supabase (Storage & DB).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-surface-opt p-4 rounded-lg border border-border">
+                    <h4 class="text-lg font-bold mb-2 text-accent">Engineering Highlights</h4>
+                    <ul class="list-disc pl-5 space-y-2 text-sm">
+                        <li><strong>SSE Resilience:</strong> Implementation of reconnections with exponential backoff and 15s heartbeats to guarantee the stability of the order flow.</li>
+                        <li><strong>Hybrid Knowledge Architecture:</strong> AI system that merges static documentation (manual_admin.md) with the transactional state of the database for 360° assistance.</li>
+                        <li><strong>Deployment Optimization:</strong> Advanced configuration of Whitenoise and Django storages for efficient handling of static and media files in containers.</li>
+                    </ul>
+                </div>
+            </div>
+        `,
+        detailsEs: `
+            <div class="space-y-6">
+                <p class="text-lg leading-relaxed">
+                    Duke Burger Web es una solución digital de alto rendimiento diseñada para la gestión integral y modernización operativa de una hamburguesería premium. El sistema articula una experiencia de cliente fluida y visualmente impactante con un ecosistema administrativo (TPV/CMS) robusto.
+                </p>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Funcionalidades Clave</h4>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Duke Assist (RAG AI):</strong> Asistente inteligente basado en Llama-3.3-70b (vía Groq) que utiliza Retrieval-Augmented Generation para responder consultas operativas extrayendo datos dinámicos de la base de datos (inventario, pedidos, finanzas).</li>
+                        <li><strong>TPV & Dashboard en Tiempo Real:</strong> Sistema de gestión de pedidos con tecnología Server-Sent Events (SSE), permitiendo una sincronización instantánea entre la cocina y la administración sin recargas.</li>
+                        <li><strong>Logística Automática Inteligente:</strong> Cálculo de envíos mediante geolocalización (Nominatim), validación de distancias GPS y redondeo automático de tarifas basado en la zona de cobertura en San Juan.</li>
+                        <li><strong>Estética "Sanitary Premium":</strong> Interfaz inmersiva diseñada bajo la identidad de la marca (negros profundos y rojos vibrantes), con tipografía Bebas Neue y animaciones fluidas.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Tech Stack</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h5 class="font-semibold mb-1">Frontend (Client-Side)</h5>
+                            <p class="text-sm">React 18, TypeScript, Vite, Vanilla CSS (Custom Design System), Framer Motion, SSE para streaming de datos.</p>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-1">Backend (Server-Side)</h5>
+                            <p class="text-sm">Django 4.2+, Django REST Framework (DRF), PostgreSQL (Supabase), Gunicorn, Whitenoise.</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <h5 class="font-semibold mb-1">Infraestructura & IA</h5>
+                            <p class="text-sm">Vercel (Frontend), Coolify (Backend en Docker), GitHub Actions, Groq API (Inferencia AI), Supabase (Storage & DB).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-surface-opt p-4 rounded-lg border border-border">
+                    <h4 class="text-lg font-bold mb-2 text-accent">Aspectos Destacados de Ingeniería</h4>
+                    <ul class="list-disc pl-5 space-y-2 text-sm">
+                        <li><strong>Resiliencia SSE:</strong> Implementación de reconexiones con backoff exponencial y heartbeats de 15s para garantizar la estabilidad del flujo de pedidos.</li>
+                        <li><strong>Arquitectura Híbrida de Conocimiento:</strong> Sistema de IA que fusiona documentación estática con el estado transaccional de la base de datos para una asistencia 360°.</li>
+                        <li><strong>Optimización de Despliegue:</strong> Configuración avanzada de Whitenoise y storages de Django para el manejo eficiente de archivos estáticos y multimedia.</li>
+                    </ul>
+                </div>
+            </div>
+        `,
+    },
+    {
+        id: 3,
+        title: 'Web Semantic Constellation',
+        titleEs: 'Web Semantic Constellation',
         description: 'Advanced semantic search tool that transforms any website into an interactive real-time knowledge base using RAG.',
         descriptionEs: 'Avanzada herramienta de búsqueda semántica que permite transformar cualquier sitio web en una base de conocimientos interactiva en tiempo real utilizando RAG.',
         technologies: ['FastAPI', 'React', 'LangChain', 'Pinecone', 'FAISS', 'Groq', 'Llama 3'],
@@ -124,7 +223,7 @@ export const projects: Project[] = [
         details: `
             <div class="space-y-6">
                 <p class="text-lg leading-relaxed">
-                    Web Semantic Explorer is an advanced semantic search tool that allows transforming any website into an interactive real-time knowledge base. Using RAG (Retrieval-Augmented Generation) architecture, the system "understands" the content of a URL and allows chatting with it with surgical precision.
+                    Web Semantic Constellation is an advanced semantic search tool that allows transforming any website into an interactive real-time knowledge base. Using RAG (Retrieval-Augmented Generation) architecture, the system "understands" the content of a URL and allows chatting with it with surgical precision.
                 </p>
 
                 <div>
@@ -169,7 +268,7 @@ export const projects: Project[] = [
         detailsEs: `
             <div class="space-y-6">
                 <p class="text-lg leading-relaxed">
-                    Web Semantic Explorer es una avanzada herramienta de búsqueda semántica que permite transformar cualquier sitio web en una base de conocimientos interactiva en tiempo real. Utilizando arquitectura RAG (Retrieval-Augmented Generation), el sistema "entiende" el contenido de una URL y permite chatear con ella con una precisión quirúrgica.
+                    Web Semantic Constellation es una avanzada herramienta de búsqueda semántica que permite transformar cualquier sitio web en una base de conocimientos interactiva en tiempo real. Utilizando arquitectura RAG (Retrieval-Augmented Generation), el sistema "entiende" el contenido de una URL y permite chatear con ella con una precisión quirúrgica.
                 </p>
 
                 <div>
@@ -211,16 +310,5 @@ export const projects: Project[] = [
                 </div>
             </div>
         `,
-    },
-    {
-        id: 3,
-        title: 'Task Automation Dashboard',
-        titleEs: 'Panel de Automatización de Tareas',
-        description: 'Comprehensive dashboard for managing and monitoring automated workflows and scheduled tasks.',
-        descriptionEs: 'Panel completo para gestionar y monitorear flujos de trabajo automatizados y tareas programadas.',
-        technologies: ['React', 'Node.js', 'MongoDB', 'Docker', 'AWS'],
-        image: '/projects/code_placeholder.webp',
-        demoUrl: '#',
-        githubUrl: 'https://github.com/AlbertoSanzAlonso/automation-dashboard',
     },
 ];
