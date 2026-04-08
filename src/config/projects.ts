@@ -118,7 +118,7 @@ export const projects: Project[] = [
         description: 'High-performance digital solution for the integral management and operational modernization of a premium burger joint.',
         descriptionEs: 'Solución digital de alto rendimiento diseñada para la gestión integral y modernización operativa de una hamburguesería premium.',
         technologies: ['Django', 'React', 'PostgreSQL', 'SSE', 'Llama-3.3', 'Groq', 'RAG'],
-        image: '/projects/Duke-Burger-Las-Mejores-Hamburguesas-de-San-Juan-04-08-2026_06_00_PM.png',
+        image: '/projects/duke-burger.png',
         demoUrl: 'https://dukeburger-sj.com',
         githubUrl: 'https://github.com/AlbertoSanzAlonso/duke-burger-web',
         details: `
