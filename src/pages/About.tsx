@@ -16,6 +16,15 @@ const About: React.FC = () => {
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Header */}
                 <div className="text-center mb-16 animate-fade-in">
+                    <div className="mb-8 relative inline-block">
+                        <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-primary/20 shadow-xl mx-auto ring-4 ring-offset-4 ring-primary/10">
+                            <img 
+                                src="/profile.webp" 
+                                alt="Alberto Sanz" 
+                                className="w-full h-full object-cover"
+                            />
+                        </div>
+                    </div>
                     <h1 className="text-4xl sm:text-5xl font-bold text-text mb-4">
                         {t('about.title')}
                     </h1>
