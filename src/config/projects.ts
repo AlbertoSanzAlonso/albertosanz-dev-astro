@@ -311,4 +311,103 @@ export const projects: Project[] = [
             </div>
         `,
     },
+    {
+        id: 4,
+        title: 'CECSA Control de Plagas Web',
+        titleEs: 'CECSA Control de Plagas Web',
+        description: 'Technical digital platform for the specialized management and control of pests in Barcelona and Catalonia.',
+        descriptionEs: 'Plataforma digital técnica diseñada para la gestión especializada y el control de plagas en el área de Barcelona y Catalunya.',
+        technologies: ['React 19', 'Django', 'PostgreSQL', 'RTK Query', 'i18next', 'Framer Motion'],
+        image: '/projects/ceca-pest-control.webp',
+        demoUrl: 'https://cucarachasbarcelona.cat',
+        githubUrl: 'https://github.com/AlbertoSanzAlonso/ceca-pest-control',
+        details: `
+            <div class="space-y-6">
+                <p class="text-lg leading-relaxed">
+                    CECSA Control de Plagas is a technical digital platform designed for specialized management and control of cockroaches in Barcelona and Catalonia. The system merges a user interface oriented towards health trust with a robust administrative panel that centralizes lead capture and technical protocols.
+                </p>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Key Features</h4>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Species Auditor & Sync:</strong> Dynamic synchronization system linking the technical species catalog in the frontend with the Django core, allowing real-time updates of treatment protocols and taxonomic details.</li>
+                        <li><strong>Sanitary Admin Dashboard:</strong> Advanced control panel developed with RTK Query for real-time lead monitoring, route efficiency metrics, and centralized management of the technical fleet.</li>
+                        <li><strong>Regional i18n Engine:</strong> Deep implementation of internationalization with react-i18next, prioritizing Catalan as the vehicular language and offering full adaptability to Spanish and English for the Catalonia region.</li>
+                        <li><strong>"Sanitary Premium Clean" Aesthetics:</strong> Immersive interface designed under a technical brand identity (Corporate Blues #0080bb and Action Greens #34d399), with Inter typography and themed loading animations ("Starting Protocol").</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Tech Stack</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h5 class="font-semibold mb-1">Frontend (Client-Side)</h5>
+                            <p class="text-sm">React 19, TypeScript, Vite, Redux Toolkit (RTK Query), Framer Motion, Tailwind CSS, Lucide Icons.</p>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-1">Backend (Server-Side)</h5>
+                            <p class="text-sm">Django 4.2+, Django REST Framework (DRF), PostgreSQL (Supabase), InsForge SDK.</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <h5 class="font-semibold mb-1">Infrastructure & SEO</h5>
+                            <p class="text-sm">Vercel, GitHub Actions, WebP optimization, strict HTML5 semantics, and local search intent architecture (Barcelona/Catalonia).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-surface-opt p-4 rounded-lg border border-border">
+                    <h4 class="text-lg font-bold mb-2 text-accent">Engineering Highlights</h4>
+                    <ul class="list-disc pl-5 space-y-2 text-sm">
+                        <li><strong>Performance & Core Web Vitals:</strong> Implementation of Lazy Loading and custom Skeleton Screens to guarantee optimal LCP and a smooth mobile experience.</li>
+                        <li><strong>Protocol-Driven UX:</strong> Information architecture based on technical trust, using high-resolution informative modals and an "Ethical and Conscious" navigation flow.</li>
+                        <li><strong>Security and Accessibility:</strong> Integration of protected authentication in the dashboard and accessibility optimization following health standards for visual clarity.</li>
+                    </ul>
+                </div>
+            </div>
+        `,
+        detailsEs: `
+            <div class="space-y-6">
+                <p class="text-lg leading-relaxed">
+                    CECSA Control de Plagas (anteriormente Urban Plagas) es una plataforma digital técnica de alta autoridad diseñada para la gestión especializada y el control de cucarachas en el área de Barcelona y Catalunya. El sistema fusiona una interfaz de usuario orientada a la confianza sanitaria con un panel administrativo robusto que centraliza la captación de leads y protocolos técnicos.
+                </p>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Funcionalidades Clave</h4>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Species Auditor & Sync:</strong> Sistema de sincronización dinámica que vincula el catálogo de especies técnicas en el frontend con el núcleo Django, permitiendo actualizaciones en tiempo real de protocolos de tratamiento y detalles taxonómicos.</li>
+                        <li><strong>Admin Dashboard Sanitario:</strong> Panel de control avanzado desarrollado con RTK Query para la monitorización de leads en tiempo real, métricas de eficiencia en ruta y gestión centralizada de la flota técnica.</li>
+                        <li><strong>Motor i18n Regional:</strong> Implementación profunda de internacionalización con react-i18next, priorizando el Català como lengua vehicular y ofreciendo adaptabilidad completa a Castellano e Inglés para la región de Catalunya.</li>
+                        <li><strong>Estética "Sanitary Premium Clean":</strong> Interfaz inmersiva diseñada bajo una identidad de marca técnica (Azules corporativos #0080bb y Verdes de acción #34d399), con tipografía Inter y animaciones de carga tematizadas ("Iniciant Protocol").</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Tech Stack</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h5 class="font-semibold mb-1">Frontend (Client-Side)</h5>
+                            <p class="text-sm">React 19, TypeScript, Vite, Redux Toolkit (RTK Query), Framer Motion, Tailwind CSS, Lucide Icons.</p>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-1">Backend (Server-Side)</h5>
+                            <p class="text-sm">Django 4.2+, Django REST Framework (DRF), PostgreSQL (vía Supabase), InsForge SDK.</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <h5 class="font-semibold mb-1">Infraestructura & SEO</h5>
+                            <p class="text-sm">Vercel (Frontend), GitHub Actions, optimización de imágenes en formato WebP, semántica HTML5 estricta y arquitectura orientada a la intención de búsqueda local (Barcelona/Catalunya).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-surface-opt p-4 rounded-lg border border-border">
+                    <h4 class="text-lg font-bold mb-2 text-accent">Aspectos Destacados de Ingeniería</h4>
+                    <ul class="list-disc pl-5 space-y-2 text-sm">
+                        <li><strong>Performance & Core Web Vitals:</strong> Implementación de Lazy Loading y Skeleton Screens personalizados para garantizar un LCP (Largest Contentful Paint) óptimo y una experiencia fluida en dispositivos móviles.</li>
+                        <li><strong>Protocol-Driven UX:</strong> Arquitectura de información basada en la confianza técnica, utilizando modales informativos de alta resolución y un flujo de navegación "Ético y Consciente" que elimina la fricción en la conversión.</li>
+                        <li><strong>Seguridad y Accesibilidad:</strong> Integración de autenticación protegida en el dashboard y optimización de accesibilidad siguiendo los estándares sanitarios de claridad visual y jerarquía de información.</li>
+                    </ul>
+                </div>
+            </div>
+        `,
+    },
 ];
