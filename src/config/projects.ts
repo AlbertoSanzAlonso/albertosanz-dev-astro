@@ -11,6 +11,7 @@ export interface Project {
     githubUrl: string;
     details?: string;
     detailsEs?: string;
+    category: 'Full Stack' | 'Backend';
 }
 
 export const projects: Project[] = [
@@ -24,6 +25,7 @@ export const projects: Project[] = [
         image: '/projects/arunachala.webp',
         demoUrl: 'https://www.yogayterapiasarunachala.es/',
         githubUrl: 'https://github.com/AlbertoSanzAlonso/arunachala_web',
+        category: 'Full Stack',
         details: `
             <div class="space-y-6">
                 <p class="text-lg leading-relaxed">
@@ -121,6 +123,7 @@ export const projects: Project[] = [
         image: '/projects/duke-burger.png',
         demoUrl: 'https://dukeburger-sj.com',
         githubUrl: 'https://github.com/AlbertoSanzAlonso/duke-burger-web',
+        category: 'Full Stack',
         details: `
             <div class="space-y-6">
                 <p class="text-lg leading-relaxed">
@@ -217,9 +220,10 @@ export const projects: Project[] = [
         description: 'Advanced semantic search tool that transforms any website into an interactive real-time knowledge base using RAG.',
         descriptionEs: 'Avanzada herramienta de búsqueda semántica que permite transformar cualquier sitio web en una base de conocimientos interactiva en tiempo real utilizando RAG.',
         technologies: ['FastAPI', 'React', 'LangChain', 'Pinecone', 'FAISS', 'Groq', 'Llama 3'],
-        image: '/projects/web-rag.png',
+        image: '/projects/web-rag.webp',
         demoUrl: 'https://web-rag-git-main-albertosanzdevs-projects.vercel.app/',
         githubUrl: 'https://github.com/AlbertoSanzAlonso/web-rag',
+        category: 'Backend',
         details: `
             <div class="space-y-6">
                 <p class="text-lg leading-relaxed">
@@ -321,6 +325,7 @@ export const projects: Project[] = [
         image: '/projects/ceca-pest-control.webp',
         demoUrl: 'https://cucarachasbarcelona.cat',
         githubUrl: 'https://github.com/AlbertoSanzAlonso/ceca-pest-control',
+        category: 'Full Stack',
         details: `
             <div class="space-y-6">
                 <p class="text-lg leading-relaxed">
