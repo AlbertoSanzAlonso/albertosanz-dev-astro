@@ -317,7 +317,7 @@ export const projects: Project[] = [
     },
     {
         id: 4,
-        title: 'CECSA Control de Plagas Web',
+        title: 'CECSA Pest Control Web',
         titleEs: 'CECSA Control de Plagas Web',
         description: 'Technical digital platform for the specialized management and control of pests in Barcelona and Catalonia.',
         descriptionEs: 'Plataforma digital técnica diseñada para la gestión especializada y el control de plagas en el área de Barcelona y Catalunya.',
