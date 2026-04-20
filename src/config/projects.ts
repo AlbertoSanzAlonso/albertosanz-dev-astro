@@ -122,7 +122,7 @@ export const projects: Project[] = [
         technologies: ['Django', 'React', 'PostgreSQL', 'SSE', 'Llama-3.3', 'Groq', 'RAG'],
         image: '/projects/duke-burger.png',
         demoUrl: 'https://dukeburger-sj.com',
-        githubUrl: 'https://github.com/AlbertoSanzAlonso/duke-burger-web',
+        githubUrl: 'https://github.com/AlbertoSanzAlonso/duke_web',
         category: 'Full Stack',
         details: `
             <div class="space-y-6">
@@ -324,7 +324,7 @@ export const projects: Project[] = [
         technologies: ['React 19', 'Django', 'PostgreSQL', 'RTK Query', 'i18next', 'Framer Motion'],
         image: '/projects/ceca-pest-control.webp',
         demoUrl: 'https://cucarachasbarcelona.cat',
-        githubUrl: 'https://github.com/AlbertoSanzAlonso/ceca-pest-control',
+        githubUrl: 'https://github.com/AlbertoSanzAlonso/cucarachas_web',
         category: 'Full Stack',
         details: `
             <div class="space-y-6">
