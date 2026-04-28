@@ -17,12 +17,14 @@ const Home: React.FC = () => {
 
             <div className={`relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
                 }`}>
-                {/* Main Title */}
-                <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold mb-6">
-                    <span className="bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent animate-glow">
-                        {t('home.title')}
-                    </span>
-                </h1>
+                {/* Main Title / Logo */}
+                <div className="flex justify-center mb-10">
+                    <img
+                        src="/asanzdev logo transparente.png"
+                        alt="asanzdev logo"
+                        className="h-20 sm:h-28 md:h-36 w-auto object-contain animate-glow"
+                    />
+                </div>
 
                 {/* Tagline */}
                 <p className="text-xl sm:text-2xl md:text-3xl text-text-secondary mb-4 font-light">

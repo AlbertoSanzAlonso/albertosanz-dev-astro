@@ -3,7 +3,6 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { ThemeProvider } from './contexts/ThemeContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import FloatingLogo from './components/FloatingLogo';
 import Home from './pages/Home';
 import About from './pages/About';
 import Projects from './pages/Projects';
@@ -27,7 +26,6 @@ function App() {
                         </Routes>
                     </main>
                     <Footer />
-                    <FloatingLogo />
                 </div>
             </Router>
         </ThemeProvider>
