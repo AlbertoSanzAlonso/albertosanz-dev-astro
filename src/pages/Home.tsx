@@ -22,7 +22,7 @@ const Home: React.FC = () => {
                     <img
                         src="/asanzdev logo transparente.png"
                         alt="asanzdev logo"
-                        className="h-32 sm:h-48 md:h-64 w-auto object-contain animate-glow"
+                        className="h-64 sm:h-96 md:h-[32rem] w-auto object-contain animate-glow"
                     />
                 </div>
 
