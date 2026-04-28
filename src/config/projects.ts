@@ -415,4 +415,105 @@ export const projects: Project[] = [
             </div>
         `,
     },
+    {
+        id: 5,
+        title: 'Me Lo Merezco',
+        titleEs: 'Me Lo Merezco',
+        description: 'Premium fashion e-commerce platform for the modern woman, featuring hybrid semantic search and a state-of-the-art serverless architecture.',
+        descriptionEs: 'Plataforma de e-commerce de moda premium para la mujer moderna, con búsqueda semántica híbrida y arquitectura serverless de vanguardia.',
+        technologies: ['React 19', 'TypeScript', 'Supabase', 'TanStack Query', 'Zustand', 'Xenova', 'Groq'],
+        image: '/projects/me-lo-merezco.webp',
+        demoUrl: 'https://modasmelomerezco.vercel.app/',
+        githubUrl: 'https://github.com/AlbertoSanzAlonso/me-lo-merezco',
+        category: 'Full Stack',
+        details: `
+            <div class="space-y-6">
+                <p class="text-lg leading-relaxed">
+                    Me Lo Merezco is a premium fashion e-commerce platform designed for the "real woman." It combines a sophisticated visual experience with cutting-edge engineering to provide seamless shopping and intelligent product discovery.
+                </p>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Key Features</h4>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Hybrid Semantic Search:</strong> Advanced search system that uses client-side embeddings (Xenova Transformers) for query vectorization and Supabase RPC for efficient cosine similarity retrieval.</li>
+                        <li><strong>State-of-the-Art State Management:</strong> Decoupled state architecture using Zustand for persistent cart management and TanStack Query for asynchronous server state synchronization, eliminating perceived latencies.</li>
+                        <li><strong>Transactional Reliability:</strong> Secure integration with Redsys payment gateway, utilizing SHA-256 signatures and orchestrated webhooks to ensure order integrity and payment status accuracy.</li>
+                        <li><strong>UX Performance:</strong> Optimized font loading strategies and edge rendering to guarantee ultra-fast response times and a premium user experience.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Tech Stack</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h5 class="font-semibold mb-1">Frontend (Client-Side)</h5>
+                            <p class="text-sm">React 19, TypeScript, Vite, Tailwind CSS (Custom Design System), Framer Motion, TanStack Query, Zustand, Lucide React.</p>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-1">Backend (Serverless & DB)</h5>
+                            <p class="text-sm">Vercel Serverless Functions (Node.js), Supabase (PostgreSQL with vector extensions), Supabase Auth & Storage.</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <h5 class="font-semibold mb-1">AI & Infrastructure</h5>
+                            <p class="text-sm">Groq Cloud (Llama 3.1 Inference), Xenova Transformers (Client-side embeddings), Vercel Hosting, GitHub Actions (CI/CD).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-surface-opt p-4 rounded-lg border border-border">
+                    <h4 class="text-lg font-bold mb-2 text-accent">Engineering Highlights</h4>
+                    <ul class="list-disc pl-5 space-y-2 text-sm">
+                        <li><strong>Semantic Vectorization:</strong> Implementation of a hybrid system where product search is performed through mathematical similarity rather than simple keywords.</li>
+                        <li><strong>Zero-Latency UI:</strong> Optimized rendering and state management that makes the interface feel instantaneous during navigation and checkout.</li>
+                        <li><strong>High-Security Payments:</strong> Robust orchestration for financial transactions with strict signature validation and automated recovery.</li>
+                    </ul>
+                </div>
+            </div>
+        `,
+        detailsEs: `
+            <div class="space-y-6">
+                <p class="text-lg leading-relaxed">
+                    Me Lo Merezco es una plataforma de e-commerce de moda premium diseñada para la "mujer real". Combina una experiencia visual sofisticada con ingeniería de vanguardia para ofrecer una compra fluida y un descubrimiento inteligente de productos.
+                </p>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Funcionalidades Clave</h4>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Búsqueda Semántica Híbrida:</strong> Sistema de búsqueda avanzado que utiliza embeddings en el cliente (Xenova Transformers) para la vectorización de consultas y Supabase RPC para la recuperación eficiente por similitud de coseno.</li>
+                        <li><strong>Gestión de Estado de Vanguardia:</strong> Arquitectura de estado desacoplada usando Zustand para la persistencia del carrito y TanStack Query para la sincronización asíncrona de datos, eliminando latencias percibidas.</li>
+                        <li><strong>Fiabilidad Transaccional:</strong> Integración segura con la pasarela Redsys, utilizando firmas SHA-256 y orquestación de webhooks para asegurar la integridad de los pedidos y estados de pago.</li>
+                        <li><strong>Rendimiento UX:</strong> Estrategias de carga de fuentes optimizadas y renderizado en el edge para garantizar tiempos de respuesta ultra-rápidos y una experiencia premium.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Tech Stack</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h5 class="font-semibold mb-1">Frontend (Client-Side)</h5>
+                            <p class="text-sm">React 19, TypeScript, Vite, Tailwind CSS (Diseño Personalizado), Framer Motion, TanStack Query, Zustand, Lucide React.</p>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-1">Backend (Serverless & DB)</h5>
+                            <p class="text-sm">Vercel Serverless Functions (Node.js), Supabase (PostgreSQL con extensiones de vectores), Supabase Auth & Storage.</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <h5 class="font-semibold mb-1">IA & Infraestructura</h5>
+                            <p class="text-sm">Groq Cloud (Inferencia Llama 3.1), Xenova Transformers (Embeddings en cliente), Vercel Hosting, GitHub Actions (CI/CD).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-surface-opt p-4 rounded-lg border border-border">
+                    <h4 class="text-lg font-bold mb-2 text-accent">Aspectos Destacados de Ingeniería</h4>
+                    <ul class="list-disc pl-5 space-y-2 text-sm">
+                        <li><strong>Vectorización Semántica:</strong> Implementación de un sistema híbrido donde la búsqueda de productos se realiza mediante similitud matemática en lugar de palabras clave simples.</li>
+                        <li><strong>UI de Latencia Cero:</strong> Optimización de renderizado y gestión de estado que hace que la interfaz se sienta instantánea durante la navegación y el pago.</li>
+                        <li><strong>Pagos de Alta Seguridad:</strong> Orquestación robusta para transacciones financieras con validación estricta de firmas y recuperación automatizada.</li>
+                    </ul>
+                </div>
+            </div>
+        `,
+    },
+
 ];
