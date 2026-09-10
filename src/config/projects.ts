@@ -423,7 +423,7 @@ export const projects: Project[] = [
         descriptionEs: 'Plataforma de e-commerce de moda premium para la mujer moderna, con búsqueda semántica híbrida y arquitectura serverless de vanguardia.',
         technologies: ['React 19', 'TypeScript', 'Supabase', 'TanStack Query', 'Zustand', 'Xenova', 'Groq'],
         image: '/projects/me-lo-merezco.webp',
-        demoUrl: 'https://modasmelomerezco.vercel.app/',
+        demoUrl: 'https://www.modasmelomerezco.es/',
         githubUrl: 'https://github.com/AlbertoSanzAlonso/me-lo-merezco',
         category: 'Full Stack',
         details: `

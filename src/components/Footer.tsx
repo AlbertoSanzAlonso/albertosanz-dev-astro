@@ -13,8 +13,16 @@ const Footer: React.FC = () => {
     ];
 
     return (
-        <footer className="relative z-10 bg-surface border-t border-border mt-auto">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <footer className="relative z-10 overflow-hidden bg-surface border-t border-border mt-auto">
+            {/* Watermark */}
+            <img
+                src="/icono-as-blanco.png"
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-16 sm:-right-20 md:-right-28 top-1/2 w-80 sm:w-[28rem] md:w-[36rem] -translate-y-1/2 rotate-[-14deg] opacity-[0.1] mix-blend-screen select-none"
+            />
+
+            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
                     {/* Brand */}
                     <div className="flex flex-col items-center md:items-start">
