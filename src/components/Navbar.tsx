@@ -30,9 +30,9 @@ const Navbar: React.FC = () => {
                     {/* Logo */}
                     <Link to="/" className="flex items-center">
                         <img
-                            src="/asanzdev logo letras transparente.png"
+                            src="/solo asanzdev transparente.png"
                             alt="asanzdev logo"
-                            className="h-20 w-auto object-contain"
+                            className="h-28 w-auto object-contain"
                         />
                     </Link>
 

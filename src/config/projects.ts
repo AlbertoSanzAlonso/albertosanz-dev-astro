@@ -515,5 +515,113 @@ export const projects: Project[] = [
             </div>
         `,
     },
+    {
+        id: 6,
+        title: 'Superpelu Hair Studio',
+        titleEs: 'Superpelu Hair Studio',
+        description: 'Complete digital platform for a hair and beauty salon: bilingual public site plus internal scheduling, bookings, clients, and WhatsApp notifications in a single Node container.',
+        descriptionEs: 'Plataforma digital completa para un salón de peluquería y estética: web pública bilingüe más agenda interna, reservas, clientes y notificaciones WhatsApp en un solo contenedor Node.',
+        technologies: ['React 19', 'TypeScript', 'Hono', 'PostgreSQL', 'OpenWA', 'Docker', 'Tailwind CSS'],
+        image: '/projects/superpelu.png',
+        demoUrl: 'https://superpelubenalmadena.es',
+        githubUrl: '#',
+        category: 'Full Stack',
+        details: `
+            <div class="space-y-6">
+                <p class="text-lg leading-relaxed">
+                    Superpelu is a complete digital platform for a hair and beauty salon. It unifies a high-performance bilingual public website (ES/EN) with an internal system for scheduling, bookings, clients, and notifications — all served from a single Node container.
+                </p>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Key Features</h4>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Online booking (/reservar):</strong> Guided flow by specialty → treatment → professional → slots; multi-treatment in the same visit and unified coloring (90 min → two linked appointments with a pause).</li>
+                        <li><strong>Dual agenda (/agenda):</strong> Admin view (column calendar, ~15 s polling) and professional view (own grid, blocks and appointments); BUK colors by service category.</li>
+                        <li><strong>Schedules (/horarios):</strong> Weekly salon and per-professional hours plus special days (holidays, one-off openings/closures) with priority over the weekly schedule.</li>
+                        <li><strong>Clients (/clientes):</strong> Phone-based profiles, filterable history and appointment detail; admin-only (ADMIN_SECRET).</li>
+                        <li><strong>WhatsApp (OpenWA):</strong> Confirmation, 24 h reminder, reschedule and cancellation in the appointment language; /c and /m links so clients can cancel or manage without an app.</li>
+                        <li><strong>Salon alerts:</strong> Admin email only for client-driven actions (booking, cancellation, change); nothing from the internal agenda.</li>
+                        <li><strong>Public website:</strong> Landing with services, detail modal, i18n ES/EN and CTAs to booking / WhatsApp.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Tech Stack</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h5 class="font-semibold mb-1">Frontend (Client-Side)</h5>
+                            <p class="text-sm">React 19, TypeScript, Vite, Tailwind CSS, React Router.</p>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-1">Backend (Server-Side)</h5>
+                            <p class="text-sm">Hono (Node), PostgreSQL (postgres), Nodemailer (SMTP), OpenWA (WhatsApp).</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <h5 class="font-semibold mb-1">Infrastructure & DevOps</h5>
+                            <p class="text-sm">Docker (one Node process on :3001 serves web + API), Coolify, Europe/Madrid timezone.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-surface-opt p-4 rounded-lg border border-border">
+                    <h4 class="text-lg font-bold mb-2 text-accent">Engineering Highlights</h4>
+                    <ul class="list-disc pl-5 space-y-2 text-sm">
+                        <li><strong>Advanced occupancy logic:</strong> Split coloring, multi-treatment combos, and serial blocks.</li>
+                        <li><strong>Non-destructive seed:</strong> Catalog/staff seeding that preserves production data.</li>
+                        <li><strong>Modular architecture:</strong> Shared server/ + src/lib/ with @/ and @server/ aliases.</li>
+                        <li><strong>Server-rendered client pages:</strong> /c and /m HTML pages aligned with the appointment locale.</li>
+                    </ul>
+                </div>
+            </div>
+        `,
+        detailsEs: `
+            <div class="space-y-6">
+                <p class="text-lg leading-relaxed">
+                    Superpelu es una plataforma digital completa para un salón de peluquería y estética. Une una web pública bilingüe (ES/EN) de alto rendimiento con un sistema interno de agenda, reservas, clientes y notificaciones, todo en un solo contenedor Node.
+                </p>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Funcionalidades Clave</h4>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Reserva online (/reservar):</strong> Flujo guiado por especialidad → tratamiento → profesional → slots; multi-tratamiento en la misma visita y coloración unificada (90 min → dos citas enlazadas con pausa).</li>
+                        <li><strong>Agenda dual (/agenda):</strong> Vista admin (calendario por columnas, polling ~15 s) y vista profesional (grilla propia, bloqueos y citas); colores BUK por categoría de servicio.</li>
+                        <li><strong>Horarios (/horarios):</strong> Horario semanal del salón y de cada profesional + días especiales (festivos, aperturas/cierres puntuales) con prioridad sobre el semanal.</li>
+                        <li><strong>Clientes (/clientes):</strong> Fichas por teléfono, historial filtrable y detalle de citas; solo admin (ADMIN_SECRET).</li>
+                        <li><strong>WhatsApp (OpenWA):</strong> Confirmación, recordatorio 24 h, reprogramación y cancelación en el idioma de la cita; enlaces /c y /m para que el cliente cancele o gestione sin app.</li>
+                        <li><strong>Avisos al salón:</strong> Email al administrador solo por acciones del cliente (reserva, cancelación, cambio); nada desde la agenda interna.</li>
+                        <li><strong>Web pública:</strong> Landing con servicios, modal de detalle, i18n ES/EN y CTAs a reserva / WhatsApp.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Tech Stack</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h5 class="font-semibold mb-1">Frontend (Client-Side)</h5>
+                            <p class="text-sm">React 19, TypeScript, Vite, Tailwind CSS, React Router.</p>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-1">Backend (Server-Side)</h5>
+                            <p class="text-sm">Hono (Node), PostgreSQL (postgres), Nodemailer (SMTP), OpenWA (WhatsApp).</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <h5 class="font-semibold mb-1">Infraestructura & DevOps</h5>
+                            <p class="text-sm">Docker (un proceso Node en :3001 sirve web + API), Coolify, zona horaria Europe/Madrid.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-surface-opt p-4 rounded-lg border border-border">
+                    <h4 class="text-lg font-bold mb-2 text-accent">Aspectos Destacados de Ingeniería</h4>
+                    <ul class="list-disc pl-5 space-y-2 text-sm">
+                        <li><strong>Lógica de ocupación avanzada:</strong> Coloración partida, combos multi-tratamiento y bloqueos en serie.</li>
+                        <li><strong>Seed no destructivo:</strong> Del catálogo/personal sin pisar datos de producción.</li>
+                        <li><strong>Arquitectura modular:</strong> server/ + src/lib/ compartido con aliases @/ y @server/.</li>
+                        <li><strong>Páginas cliente HTML en servidor:</strong> /c y /m alineadas con el locale de la cita.</li>
+                    </ul>
+                </div>
+            </div>
+        `,
+    },
 
 ];

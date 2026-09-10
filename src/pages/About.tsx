@@ -16,13 +16,26 @@ const About: React.FC = () => {
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Header */}
                 <div className="text-center mb-16 animate-fade-in">
-                    <div className="mb-8 relative inline-block">
-                        <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-primary/20 shadow-xl mx-auto ring-4 ring-offset-4 ring-primary/10">
-                            <img 
-                                src="/profile.webp" 
-                                alt="Alberto Sanz" 
-                                className="w-full h-full object-cover"
-                            />
+                    <div className="mb-8 relative inline-block group">
+                        {/* Terminal Window Frame */}
+                        <div className="w-64 h-64 bg-surface rounded-lg overflow-hidden border border-border shadow-2xl relative animate-fade-in group-hover:border-primary/50 transition-colors duration-500">
+                            {/* Window Header */}
+                            <div className="bg-border/30 h-8 flex items-center px-4 gap-2 border-b border-border">
+                                <div className="w-3 h-3 rounded-full bg-[#FF5F56]"></div>
+                                <div className="w-3 h-3 rounded-full bg-[#FFBD2E]"></div>
+                                <div className="w-3 h-3 rounded-full bg-[#27C93F]"></div>
+                                <div className="ml-2 text-[10px] font-mono text-text-secondary opacity-50 uppercase tracking-widest">profile.tsx</div>
+                            </div>
+                            {/* Image Container */}
+                            <div className="relative w-full h-[calc(100%-2rem)] overflow-hidden">
+                                <img 
+                                    src="/profile.webp" 
+                                    alt="Alberto Sanz" 
+                                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100"
+                                />
+                                {/* Subtle scanline effect */}
+                                <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-transparent via-primary/5 to-transparent h-2 w-full animate-scanline opacity-20"></div>
+                            </div>
                         </div>
                     </div>
                     <h1 className="text-4xl sm:text-5xl font-bold text-text mb-4">

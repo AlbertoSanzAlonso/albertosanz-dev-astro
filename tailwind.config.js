@@ -25,6 +25,7 @@ export default {
                 'fade-in': 'fadeIn 0.6s ease-in-out',
                 'slide-up': 'slideUp 0.6s ease-out',
                 'glow': 'glow 2s ease-in-out infinite',
+                'scanline': 'scanline 4s linear infinite',
             },
             keyframes: {
                 fadeIn: {
@@ -38,6 +39,10 @@ export default {
                 glow: {
                     '0%, 100%': { opacity: '1' },
                     '50%': { opacity: '0.6' },
+                },
+                scanline: {
+                    '0%': { transform: 'translateY(-100%)' },
+                    '100%': { transform: 'translateY(1000%)' },
                 },
             },
         },

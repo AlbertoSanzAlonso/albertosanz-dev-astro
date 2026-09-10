@@ -15,12 +15,16 @@ const Footer: React.FC = () => {
     return (
         <footer className="bg-surface border-t border-border mt-auto">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
                     {/* Brand */}
-                    <div>
-                        <h3 className="text-lg font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent mb-2">
-                            albertosanzdev
-                        </h3>
+                    <div className="flex flex-col items-center md:items-start">
+                        <Link to="/" className="flex items-center mb-2">
+                            <img
+                                src="/asanzdev logo letras transparente.png"
+                                alt="asanzdev logo"
+                                className="h-28 w-auto object-contain"
+                            />
+                        </Link>
                         <p className="text-text-secondary text-sm">
                             Full-Stack Developer
                         </p>
@@ -50,7 +54,7 @@ const Footer: React.FC = () => {
                         <h4 className="text-sm font-semibold text-text mb-3">
                             {t('contact.social')}
                         </h4>
-                        <div className="flex space-x-4">
+                        <div className="flex space-x-4 justify-center md:justify-start">
                             <a
                                 href="https://github.com/AlbertoSanzAlonso/"
                                 target="_blank"
