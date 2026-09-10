@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import AnimatedBackground from '../components/AnimatedBackground';
 
 const Home: React.FC = () => {
     const { t } = useTranslation();
@@ -13,8 +12,6 @@ const Home: React.FC = () => {
 
     return (
         <div className="relative min-h-screen flex items-center justify-center overflow-hidden">
-            <AnimatedBackground />
-
             <div className={`relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
                 }`}>
                 {/* Main Title / Logo */}

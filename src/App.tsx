@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import { ThemeProvider } from './contexts/ThemeContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import AnimatedBackground from './components/AnimatedBackground';
 import Home from './pages/Home';
 import About from './pages/About';
 import Projects from './pages/Projects';
@@ -14,9 +15,10 @@ function AppContent() {
     const isHomePage = location.pathname === '/';
 
     return (
-        <div className="min-h-screen flex flex-col bg-background text-text transition-colors duration-300">
+        <div className="relative min-h-screen flex flex-col bg-background text-text transition-colors duration-300">
+            <AnimatedBackground />
             <Navbar />
-            <main className={`flex-1 ${isHomePage ? '' : 'pt-32'}`}>
+            <main className={`relative z-10 flex-1 ${isHomePage ? '' : 'pt-32'}`}>
                 <Routes>
                     <Route path="/" element={<Home />} />
                     <Route path="/about" element={<About />} />
