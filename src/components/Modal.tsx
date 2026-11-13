@@ -1,4 +1,5 @@
-import React, { Fragment, useEffect } from 'react';
+import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 
 interface ModalProps {
     isOpen: boolean;
@@ -22,17 +23,19 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children }) => {
 
     if (!isOpen) return null;
 
-    return (
-        <Fragment>
+    // Portal to body so the modal escapes parent stacking contexts
+    // (main/footer both use z-10; navbar uses z-50)
+    return createPortal(
+        <>
             {/* Backdrop */}
             <div
-                className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm transition-opacity"
+                className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm transition-opacity"
                 onClick={onClose}
                 aria-hidden="true"
             />
 
             {/* Modal Container */}
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+            <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
                 <div
                     className="w-full max-w-3xl max-h-[90vh] flex flex-col bg-surface rounded-xl shadow-2xl border border-border animate-fade-in-up"
                     role="dialog"
@@ -73,7 +76,8 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children }) => {
                     </div>
                 </div>
             </div>
-        </Fragment>
+        </>,
+        document.body
     );
 };
 
