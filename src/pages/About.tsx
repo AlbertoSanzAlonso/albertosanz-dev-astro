@@ -18,7 +18,7 @@ const About: React.FC = () => {
                 <div className="text-center mb-16 animate-fade-in">
                     <div className="mb-8 relative inline-block group">
                         {/* Terminal Window Frame */}
-                        <div className="w-56 h-[15.5rem] bg-surface rounded-lg overflow-hidden border border-border shadow-2xl relative animate-fade-in group-hover:border-primary/50 transition-colors duration-500">
+                        <div className="w-56 bg-surface rounded-lg overflow-hidden border border-border shadow-2xl relative animate-fade-in group-hover:border-primary/50 transition-colors duration-500">
                             {/* Window Header */}
                             <div className="bg-border/30 h-8 flex items-center px-4 gap-2 border-b border-border">
                                 <div className="w-3 h-3 rounded-full bg-[#FF5F56]"></div>
