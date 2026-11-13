@@ -18,7 +18,7 @@ const About: React.FC = () => {
                 <div className="text-center mb-16 animate-fade-in">
                     <div className="mb-8 relative inline-block group">
                         {/* Terminal Window Frame */}
-                        <div className="w-64 h-64 bg-surface rounded-lg overflow-hidden border border-border shadow-2xl relative animate-fade-in group-hover:border-primary/50 transition-colors duration-500">
+                        <div className="w-56 h-[15.5rem] bg-surface rounded-lg overflow-hidden border border-border shadow-2xl relative animate-fade-in group-hover:border-primary/50 transition-colors duration-500">
                             {/* Window Header */}
                             <div className="bg-border/30 h-8 flex items-center px-4 gap-2 border-b border-border">
                                 <div className="w-3 h-3 rounded-full bg-[#FF5F56]"></div>
@@ -26,12 +26,12 @@ const About: React.FC = () => {
                                 <div className="w-3 h-3 rounded-full bg-[#27C93F]"></div>
                                 <div className="ml-2 text-[10px] font-mono text-text-secondary opacity-50 uppercase tracking-widest">profile.tsx</div>
                             </div>
-                            {/* Image Container */}
-                            <div className="relative w-full h-[calc(100%-2rem)] overflow-hidden">
+                            {/* Image Container — square area so the photo isn't cropped */}
+                            <div className="relative w-full aspect-square overflow-hidden">
                                 <img 
                                     src="/profile.webp" 
                                     alt="Alberto Sanz" 
-                                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100"
+                                    className="w-full h-full object-contain grayscale group-hover:grayscale-0 transition-all duration-700"
                                 />
                                 {/* Subtle scanline effect */}
                                 <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-transparent via-primary/5 to-transparent h-2 w-full animate-scanline opacity-20"></div>

@@ -33,3 +33,4 @@ dist-ssr
 # Documentation (ignored as per user request)
 *.md
 !README.md
+.vercel
