@@ -623,5 +623,107 @@ export const projects: Project[] = [
             </div>
         `,
     },
+    {
+        id: 7,
+        title: 'GastroMenú Premium',
+        titleEs: 'GastroMenú Premium',
+        description: 'Immersive digital platform for an artisanal manufacturer of premium menus, stands and table mats for hospitality, with a secure CMS and high-performance public experience.',
+        descriptionEs: 'Plataforma digital inmersiva para un fabricante artesanal de cartas, atriles y manteles premium para hostelería, con CMS seguro y experiencia pública de alto rendimiento.',
+        technologies: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Cloudflare Workers', 'Supabase'],
+        image: '/projects/gastromenu-premium.jpg',
+        demoUrl: 'https://gastrov4.vercel.app/',
+        githubUrl: '#',
+        category: 'Full Stack',
+        details: `
+            <div class="space-y-6">
+                <p class="text-lg leading-relaxed">
+                    GastroMenú Premium is a complete digital solution designed to strengthen the online presence of an artisanal manufacturer of premium menus, stands and table mats for hospitality. The project merges a high-performance immersive public interface with a robust and secure administration panel (CMS).
+                </p>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Key Features</h4>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Catalog & Product Dossiers:</strong> Editorial presentation of artisanal menus, menu stands, table mats and exclusives, aimed at restaurants, hotels and chains.</li>
+                        <li><strong>CMS & Admin Dashboard:</strong> Private control panel protected with Supabase Auth to manage content, gallery, team and inbound inquiries.</li>
+                        <li><strong>Dynamic Gallery:</strong> Image management with categorization, featured pieces and cloud storage.</li>
+                        <li><strong>Premium Visual Experience:</strong> Modern responsive design with fluid animations, lightbox with zoom, ES/EN i18n and integrated contact (form + WhatsApp).</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Tech Stack</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h5 class="font-semibold mb-1">Frontend (Client-Side)</h5>
+                            <p class="text-sm">React 19, TypeScript, Vite, Tailwind CSS (Utility-first), React Router, React Helmet Async.</p>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-1">Backend (Server-Side)</h5>
+                            <p class="text-sm">Cloudflare Workers, Supabase (Auth + PostgreSQL + Storage), Cloudflare D1, R2, Email Workers.</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <h5 class="font-semibold mb-1">Infrastructure & DevOps</h5>
+                            <p class="text-sm">Wrangler, Cloudflare (Workers / D1 / R2 / Email), Supabase, Vite SEO Plugin (prerender, sitemap, JSON-LD).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-surface-opt p-4 rounded-lg border border-border">
+                    <h4 class="text-lg font-bold mb-2 text-accent">Engineering Highlights</h4>
+                    <ul class="list-disc pl-5 space-y-2 text-sm">
+                        <li><strong>Hybrid architecture:</strong> Content via Cloudflare Worker (D1/R2) with local fallback and CMS on Supabase.</li>
+                        <li><strong>Production SEO:</strong> HTML per route, Open Graph and structured data.</li>
+                        <li><strong>Modular design:</strong> Clear separation of services, workers, data and UI.</li>
+                        <li><strong>Image optimization:</strong> WebP, lazy loading and respect for prefers-reduced-motion.</li>
+                    </ul>
+                </div>
+            </div>
+        `,
+        detailsEs: `
+            <div class="space-y-6">
+                <p class="text-lg leading-relaxed">
+                    GastroMenú Premium es una solución digital completa diseñada para potenciar la presencia online de un fabricante artesanal de cartas, atriles y manteles premium para hostelería. El proyecto fusiona una interfaz pública inmersiva de alto rendimiento con un panel de administración (CMS) robusto y seguro.
+                </p>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Funcionalidades Clave</h4>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Catálogo & Dossiers de Producto:</strong> Presentación editorial de cartas artesanales, atriles portamenú, manteles y exclusividades, orientada a restaurantes, hoteles y cadenas.</li>
+                        <li><strong>CMS & Dashboard Administrativo:</strong> Panel de control privado protegido (Supabase Auth) para gestionar contenido, galería, equipo y consultas recibidas.</li>
+                        <li><strong>Galería Dinámica:</strong> Gestión de imágenes con categorización, piezas destacadas y almacenamiento en la nube.</li>
+                        <li><strong>Experiencia Visual Premium:</strong> Diseño responsive moderno con animaciones fluidas, lightbox con zoom, i18n ES/EN y contacto integrado (formulario + WhatsApp).</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Tech Stack</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h5 class="font-semibold mb-1">Frontend (Client-Side)</h5>
+                            <p class="text-sm">React 19, TypeScript, Vite, Tailwind CSS (Utility-first), React Router, React Helmet Async.</p>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-1">Backend (Server-Side)</h5>
+                            <p class="text-sm">Cloudflare Workers, Supabase (Auth + PostgreSQL + Storage), Cloudflare D1, R2, Email Workers.</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <h5 class="font-semibold mb-1">Infraestructura & DevOps</h5>
+                            <p class="text-sm">Wrangler, Cloudflare (Workers / D1 / R2 / Email), Supabase, Vite SEO Plugin (prerender, sitemap, JSON-LD).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-surface-opt p-4 rounded-lg border border-border">
+                    <h4 class="text-lg font-bold mb-2 text-accent">Aspectos Destacados de Ingeniería</h4>
+                    <ul class="list-disc pl-5 space-y-2 text-sm">
+                        <li><strong>Arquitectura híbrida:</strong> Contenido vía Cloudflare Worker (D1/R2) con fallback local y CMS en Supabase.</li>
+                        <li><strong>SEO de producción:</strong> HTML por ruta, Open Graph y datos estructurados.</li>
+                        <li><strong>Diseño modular:</strong> Separación de servicios, workers, datos y UI.</li>
+                        <li><strong>Optimización de imágenes:</strong> WebP, lazy loading y respeto a prefers-reduced-motion.</li>
+                    </ul>
+                </div>
+            </div>
+        `,
+    },
 
 ];
