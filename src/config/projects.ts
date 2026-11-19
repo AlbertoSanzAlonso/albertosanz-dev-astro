@@ -725,5 +725,107 @@ export const projects: Project[] = [
             </div>
         `,
     },
+    {
+        id: 8,
+        title: 'RUOK (R U OK?)',
+        titleEs: 'RUOK (R U OK?)',
+        description: 'Digital healthcare self-assessment and telemetry monitoring platform engineered for extreme isolated environments (ISS, Moon, Mars) and mission-critical terrestrial settings.',
+        descriptionEs: 'Solución digital y asistencial de autoevaluación y monitorización de salud diseñada específicamente para entornos extremos y aislados (ISS, Luna, Marte) y entornos críticos terrestres.',
+        technologies: ['React 19', 'TypeScript', 'FastAPI', 'Python 3.12+', 'SQLModel', 'SSE-Starlette', 'IndexedDB', 'Docker', 'Tailwind CSS'],
+        image: '/projects/ruok.webp',
+        demoUrl: 'https://ruok-nu.vercel.app/login',
+        githubUrl: 'https://github.com/AlbertoSanzAlonso/ruok',
+        category: 'Full Stack',
+        details: `
+            <div class="space-y-6">
+                <p class="text-lg leading-relaxed">
+                    RUOK (R U OK?) is a digital healthcare self-assessment and monitoring solution designed specifically for extreme and isolated environments (space missions on the ISS, Moon, and Mars), extensible to mission-critical terrestrial environments (hospitals, geriatrics, and remote areas). The project fuses a haptic and immersive user interface adapted to microgravity and cognitive stress conditions with a local clinical engine for continuous evaluation and real-time triage.
+                </p>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Key Features</h4>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Environment-Adaptive Self-Assessment:</strong> Dynamic daily clinical check-ins recalculating baseline thresholds and biomarkers according to gravity and operational environment (ISS, Moon, Mars, Earth).</li>
+                        <li><strong>Flight Surgeon Control Center:</strong> Centralized real-time crew health monitoring powered by Server-Sent Events (SSE), aggregated telemetry, and rapid-response protocol orchestration.</li>
+                        <li><strong>Emergency Protocols & Offline SOS:</strong> Immediate activation of life-support alerts and medical contingencies accessible without prior authentication under zero connectivity.</li>
+                        <li><strong>Haptic & Accessible User Experience:</strong> High-contrast mobile-first interface optimized for touchscreens under intense vibrations, contextual multi-language support, and cognitive-error-tolerant UI.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Tech Stack</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h5 class="font-semibold mb-1">Frontend (Client-Side)</h5>
+                            <p class="text-sm">React 19, TypeScript, Vite, Tailwind CSS, React Router, TanStack Query, Lucide Icons, Canvas-Confetti.</p>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-1">Backend (Server-Side)</h5>
+                            <p class="text-sm">FastAPI, Python 3.12+, SQLModel, SQLite (WAL mode), Pydantic v2, SSE-Starlette.</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <h5 class="font-semibold mb-1">Infrastructure & DevOps</h5>
+                            <p class="text-sm">Docker & Docker Compose, Uvicorn, Vercel (Showcase & Demo mode), GitHub Actions (multi-job CI with OpenAPI/TS contract validation), Ruff, Pytest.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-surface-opt p-4 rounded-lg border border-border">
+                    <h4 class="text-lg font-bold mb-2 text-accent">Engineering Highlights</h4>
+                    <ul class="list-disc pl-5 space-y-2 text-sm">
+                        <li><strong>Local-First & Zero-Data-Loss:</strong> 100% autonomous operation without cloud or CDN dependencies, client storage in IndexedDB with synchronized outbox and idempotent UUIDs.</li>
+                        <li><strong>Contract-First Architecture:</strong> End-to-end typed API governed by OpenAPI specification automatically synchronized to TypeScript schemas and synthetic mocks (types.gen.ts).</li>
+                        <li><strong>Deterministic Temporal Simulator:</strong> Injectable clock engine for deep-space latency testing (Earth-Mars transmission delays) and synthetic medical test suites.</li>
+                        <li><strong>Decoupled Configuration Engine:</strong> Modular clinical protocols, thresholds, and environmental vocabularies managed via JSON schemas without engine recompilation.</li>
+                    </ul>
+                </div>
+            </div>
+        `,
+        detailsEs: `
+            <div class="space-y-6">
+                <p class="text-lg leading-relaxed">
+                    RUOK (R U OK?) es una solución digital y asistencial de autoevaluación y monitorización de salud diseñada específicamente para entornos extremos y aislados (misiones espaciales en ISS, Luna y Marte), extensible a entornos críticos terrestres (hospitales, geriatría y zonas remotas). El proyecto fusiona una interfaz de usuario háptica e inmersiva adaptada a condiciones de microgravedad y estrés cognitivo con un motor clínico local de evaluación continua y triaje en tiempo real.
+                </p>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Funcionalidades Clave</h4>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Autoevaluación Adaptativa por Entorno:</strong> Check-ins clínicos diarios dinámicos que recalculan umbrales basales y biomarcadores según la gravedad y el entorno operativo (ISS, Luna, Marte, Tierra).</li>
+                        <li><strong>Centro de Control & Panel Médico (Flight Surgeon):</strong> Monitorización centralizada en tiempo real del estado de la tripulación mediante Server-Sent Events (SSE), telemetría agregada y gestión de protocolos de respuesta rápida.</li>
+                        <li><strong>Protocolos de Emergencia & SOS Offline:</strong> Activación inmediata de alertas de soporte vital y contingencias médicas accesible sin autenticación previa y operativa bajo desconexión total.</li>
+                        <li><strong>Experiencia de Usuario Háptica & Accesible:</strong> Interfaz mobile-first de alto contraste optimizada para pantallas táctiles bajo vibraciones, soporte multilenguaje contextual y diseño con tolerancia a errores cognitivos.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Tech Stack</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h5 class="font-semibold mb-1">Frontend (Client-Side)</h5>
+                            <p class="text-sm">React 19, TypeScript, Vite, Tailwind CSS (Utility-first), React Router, TanStack Query, Lucide Icons, Canvas-Confetti.</p>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-1">Backend (Server-Side)</h5>
+                            <p class="text-sm">FastAPI, Python 3.12+, SQLModel, SQLite (WAL mode), Pydantic v2, SSE-Starlette.</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <h5 class="font-semibold mb-1">Infraestructura & DevOps</h5>
+                            <p class="text-sm">Docker & Docker Compose, Uvicorn, Vercel (Showcase & Demo mode), GitHub Actions (CI multi-job con validación de contrato OpenAPI/TS), Ruff, Pytest.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-surface-opt p-4 rounded-lg border border-border">
+                    <h4 class="text-lg font-bold mb-2 text-accent">Aspectos Destacados de Ingeniería</h4>
+                    <ul class="list-disc pl-5 space-y-2 text-sm">
+                        <li><strong>Filosofía Local-First & Zero-Data-Loss:</strong> Operación 100 % autónoma sin dependencia de nube ni CDNs, almacenamiento cliente en IndexedDB con outbox sincronizado y peticiones idempotentes vía UUIDs cliente.</li>
+                        <li><strong>Diseño Contract-First:</strong> API tipada de extremo a extremo gobernada por OpenAPI y sincronizada automáticamente hacia esquemas TypeScript y mocks sintéticos (types.gen.ts).</li>
+                        <li><strong>Simulador Temporal & Aislamiento Determinista:</strong> Reloj inyectable para pruebas de latencia en espacio profundo (demoras Tierra-Marte) y suite de datos de prueba médicos totalmente sintéticos.</li>
+                        <li><strong>Configuración desacoplada del código:</strong> Protocolos clínicos, umbrales y vocabulario ambiental gestionados de forma modular en esquemas JSON sin recompilación del motor.</li>
+                    </ul>
+                </div>
+            </div>
+        `,
+    },
 
 ];
