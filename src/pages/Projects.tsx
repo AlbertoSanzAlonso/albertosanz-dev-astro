@@ -1,11 +1,138 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { projects, Project } from '../config/projects';
+import { projects as fallbackProjects, Project } from '../config/projects';
 import Modal from '../components/Modal';
+
+type ApiFeature = {
+    title: string;
+    description: string;
+};
+
+type ApiProject = {
+    id: string;
+    title: string;
+    slug: string;
+    description: string;
+    category: 'frontend' | 'backend' | 'fullstack';
+    imageUrl: string | null;
+    demoUrl: string | null;
+    githubUrl: string | null;
+    keyFeatures?: ApiFeature[];
+    techStack?: string[];
+    engineeringHighlights?: ApiFeature[];
+    published: boolean;
+    sortOrder: number;
+};
+
+const ADMIN_URL = 'https://admin.albertosanz.dev';
+
+function buildDetailsHtml(p: ApiProject, isEs: boolean): string {
+    const keyFeatures = p.keyFeatures || [];
+    const engineeringHighlights = p.engineeringHighlights || [];
+    const techStack = p.techStack || [];
+
+    const kfTitle = isEs ? 'Funcionalidades Clave' : 'Key Features';
+    const engTitle = isEs ? 'Aspectos Destacados de Ingeniería' : 'Engineering Highlights';
+
+    return `
+        <div class="space-y-6">
+            <p class="text-lg leading-relaxed">${p.description}</p>
+            ${
+                keyFeatures.length > 0
+                    ? `<div>
+                        <h4 class="text-xl font-bold mb-2 text-primary">${kfTitle}</h4>
+                        <ul class="list-disc pl-5 space-y-2">
+                            ${keyFeatures
+                                .map((f) => `<li><strong>${f.title}:</strong> ${f.description}</li>`)
+                                .join('')}
+                        </ul>
+                    </div>`
+                    : ''
+            }
+            ${
+                techStack.length > 0
+                    ? `<div>
+                        <h4 class="text-xl font-bold mb-2 text-primary">Tech Stack</h4>
+                        <div class="flex flex-wrap gap-2">
+                            ${techStack
+                                .map(
+                                    (t) =>
+                                        `<span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded border border-primary/20">${t}</span>`
+                                )
+                                .join('')}
+                        </div>
+                    </div>`
+                    : ''
+            }
+            ${
+                engineeringHighlights.length > 0
+                    ? `<div class="bg-surface-opt p-4 rounded-lg border border-border">
+                        <h4 class="text-lg font-bold mb-2 text-accent">${engTitle}</h4>
+                        <ul class="list-disc pl-5 space-y-2 text-sm">
+                            ${engineeringHighlights
+                                .map((h) => `<li><strong>${h.title}:</strong> ${h.description}</li>`)
+                                .join('')}
+                        </ul>
+                    </div>`
+                    : ''
+            }
+        </div>
+    `;
+}
+
+function mapApiProject(p: ApiProject, existingFallback?: Project): Project {
+    const rawImage = p.imageUrl || '/projects/code_placeholder.webp';
+    const image = rawImage.startsWith('/api/') ? `${ADMIN_URL}${rawImage}` : rawImage;
+    const category: 'Full Stack' | 'Backend' = p.category === 'backend' ? 'Backend' : 'Full Stack';
+
+    return {
+        id: p.id,
+        title: p.title,
+        titleEs: existingFallback?.titleEs || p.title,
+        description: existingFallback?.description || p.description,
+        descriptionEs: p.description,
+        technologies: p.techStack && p.techStack.length > 0 ? p.techStack : existingFallback?.technologies || [],
+        image,
+        demoUrl: p.demoUrl || existingFallback?.demoUrl || '#',
+        githubUrl: p.githubUrl || existingFallback?.githubUrl || '#',
+        category,
+        details: existingFallback?.details || buildDetailsHtml(p, false),
+        detailsEs: existingFallback?.detailsEs || buildDetailsHtml(p, true),
+    };
+}
 
 const Projects: React.FC = () => {
     const { t, i18n } = useTranslation();
     const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+    const [projectList, setProjectList] = useState<Project[]>(fallbackProjects);
+
+    useEffect(() => {
+        let isMounted = true;
+        fetch(`${ADMIN_URL}/api/projects?published=1`)
+            .then((res) => {
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return res.json();
+            })
+            .then((apiItems: ApiProject[]) => {
+                if (!isMounted || !Array.isArray(apiItems) || apiItems.length === 0) return;
+                const mapped = apiItems.map((apiItem) => {
+                    const fallback = fallbackProjects.find(
+                        (fb) =>
+                            fb.title.toLowerCase() === apiItem.title.toLowerCase() ||
+                            (apiItem.slug && fb.demoUrl?.includes(apiItem.slug))
+                    );
+                    return mapApiProject(apiItem, fallback);
+                });
+                setProjectList(mapped);
+            })
+            .catch((err) => {
+                console.warn('Could not load live projects from admin, using fallback:', err);
+            });
+
+        return () => {
+            isMounted = false;
+        };
+    }, []);
 
     const getProjectDetails = (project: Project) => {
         return i18n.language === 'es' ? project.detailsEs : project.details;
@@ -32,7 +159,7 @@ const Projects: React.FC = () => {
                         Backend
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {projects.filter(p => p.category === 'Backend').map((project, index) => (
+                        {projectList.filter(p => p.category === 'Backend').map((project, index) => (
                             <div
                                 key={project.id}
                                 className="group bg-surface rounded-lg overflow-hidden border border-border hover:border-primary transition-all duration-300 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-2 animate-fade-in flex flex-col"
@@ -125,7 +252,7 @@ const Projects: React.FC = () => {
                         Full Stack
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {projects.filter(p => p.category === 'Full Stack').map((project, index) => (
+                        {projectList.filter(p => p.category === 'Full Stack').map((project, index) => (
                             <div
                                 key={project.id}
                                 className="group bg-surface rounded-lg overflow-hidden border border-border hover:border-primary transition-all duration-300 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-2 animate-fade-in flex flex-col"

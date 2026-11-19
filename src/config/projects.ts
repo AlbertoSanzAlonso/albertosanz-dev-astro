@@ -1,6 +1,6 @@
 // Project data - easily editable
 export interface Project {
-    id: number;
+    id: number | string;
     title: string;
     titleEs: string;
     description: string;
