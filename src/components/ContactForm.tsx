@@ -44,9 +44,9 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
                 serviceId,
                 templateId,
                 {
-                    from_name: formData.name,
-                    from_email: formData.email,
-                    message: formData.message,
+                    from_name: formData.name.trim(),
+                    from_email: formData.email.trim().toLowerCase(),
+                    message: formData.message.trim(),
                     to_email: 'info@albertosanz.dev',
                 },
                 publicKey
@@ -55,8 +55,8 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
             setStatus('success');
             setFormData({ name: '', email: '', message: '' });
             setTimeout(() => setStatus('idle'), 5000);
-        } catch (error) {
-            console.error('FAILED...', error);
+        } catch (error: any) {
+            console.error('FAILED...', error?.text || error?.message || error);
             setStatus('error');
             setTimeout(() => setStatus('idle'), 5000);
         }
