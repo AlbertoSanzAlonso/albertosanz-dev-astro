@@ -22,17 +22,17 @@ const metaDesc =
 ---
 
 <Layout title={metaTitle} description={metaDesc} lang={lang}>
-  <div class="min-h-screen py-20">
+  <div class="min-h-[calc(100vh-5rem)] pt-3 sm:pt-4 lg:pt-6 pb-12 sm:pb-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Header -->
-      <div class="text-center mb-16 animate-fade-in">
-        <h1 class="text-4xl sm:text-5xl font-bold text-text mb-4">
+      <div class="text-center mb-8 lg:mb-10 animate-fade-in">
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-text mb-2 tracking-tight">
           {t('projects.title')}
         </h1>
-        <p class="text-lg text-text-secondary">
+        <p class="text-text-secondary text-sm sm:text-base lg:text-lg max-w-2xl mx-auto">
           {t('projects.subtitle')}
         </p>
-        <div class="w-20 h-1 bg-gradient-to-r from-primary to-accent mx-auto mt-6"></div>
+        <div class="w-20 h-1 bg-gradient-to-r from-primary to-accent mx-auto mt-3"></div>
       </div>
 
       <!-- React Island with Live Sync & Fallback -->

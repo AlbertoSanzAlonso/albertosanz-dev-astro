@@ -154,14 +154,14 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({ lang }) => {
 
     return (
         <div>
-            {/* Backend Section */}
+            {/* Full Stack Section */}
             <div className="mb-20">
                 <h2 className="text-3xl font-bold text-text mb-8 flex items-center gap-4">
-                    <span className="w-8 h-1 bg-primary rounded" />
-                    Backend
+                    <span className="w-8 h-1 bg-accent rounded" />
+                    Full Stack
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {projectList.filter(p => p.category === 'Backend').map((project) => (
+                    {projectList.filter(p => p.category === 'Full Stack').map((project) => (
                         <div
                             key={project.id}
                             className="group bg-surface rounded-lg overflow-hidden border border-border hover:border-primary transition-all duration-300 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-2 flex flex-col"
@@ -246,14 +246,14 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({ lang }) => {
                 </div>
             </div>
 
-            {/* Full Stack Section */}
+            {/* Backend Section */}
             <div>
                 <h2 className="text-3xl font-bold text-text mb-8 flex items-center gap-4">
-                    <span className="w-8 h-1 bg-accent rounded" />
-                    Full Stack
+                    <span className="w-8 h-1 bg-primary rounded" />
+                    Backend
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {projectList.filter(p => p.category === 'Full Stack').map((project) => (
+                    {projectList.filter(p => p.category === 'Backend').map((project) => (
                         <div
                             key={project.id}
                             className="group bg-surface rounded-lg overflow-hidden border border-border hover:border-primary transition-all duration-300 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-2 flex flex-col"
