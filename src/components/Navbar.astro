@@ -36,8 +36,10 @@ const isActive = (path: string) => {
       <!-- Logo -->
       <a href={prefix || '/'} class="flex items-center">
         <img
-          src="/solo asanzdev transparente.png"
+          src="/solo asanzdev transparente.webp"
           alt="asanzdev logo"
+          width="112"
+          height="112"
           class="h-28 w-auto object-contain"
         />
       </a>
@@ -62,7 +64,7 @@ const isActive = (path: string) => {
 
       <!-- Theme & Language Selectors (Desktop) -->
       <div class="hidden md:flex items-center space-x-4">
-        <ThemeSelector client:load align="right" selectLabel={t('theme.select')} />
+        <ThemeSelector client:idle align="right" selectLabel={t('theme.select')} />
         <a
           href={targetLangUrl}
           class="px-3 py-1.5 rounded-md bg-surface hover:bg-border transition-colors duration-200 text-sm font-medium text-text cursor-pointer"
@@ -122,7 +124,7 @@ const isActive = (path: string) => {
         ))
       }
       <div class="flex items-center space-x-3 pt-3 border-t border-border">
-        <ThemeSelector client:load align="left" selectLabel={t('theme.select')} />
+        <ThemeSelector client:idle align="left" selectLabel={t('theme.select')} />
       </div>
     </div>
   </div>
