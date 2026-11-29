@@ -31,9 +31,9 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
         setStatus('sending');
 
         try {
-            const serviceId = import.meta.env.PUBLIC_EMAILJS_SERVICE_ID || import.meta.env.VITE_EMAILJS_SERVICE_ID;
-            const templateId = import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID || import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-            const publicKey = import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY || import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+            const serviceId = import.meta.env.PUBLIC_EMAILJS_SERVICE_ID || import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_p45vuu8';
+            const templateId = import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID || import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_okr8a5o';
+            const publicKey = import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY || import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'shD-JI2vEfKoy-RF8';
 
             if (!serviceId || !templateId || !publicKey || serviceId === 'YOUR_SERVICE_ID') {
                 console.warn('EmailJS not configured. Please check your .env file.');
