@@ -1,0 +1,77 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BlogView, { type SerializedPost } from '../components/BlogView';
+import { useTranslations, type Lang } from '../i18n/utils';
+import { getBlogPostsForLang, getTagsWithCount, formatBlogDate } from '../utils/blog';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const rawPosts = await getBlogPostsForLang(lang);
+const allTags = getTagsWithCount(rawPosts);
+
+const serializedPosts: SerializedPost[] = rawPosts.map((post) => ({
+  slug: post.slug,
+  title: post.data.title,
+  description: post.data.description,
+  pubDate: post.data.pubDate.toISOString(),
+  formattedDate: formatBlogDate(post.data.pubDate, lang),
+  author: post.data.author,
+  authorRole: post.data.authorRole,
+  tags: post.data.tags || [],
+  readingTimeMinutes: post.readingTimeMinutes,
+  featured: post.data.featured,
+}));
+
+const metaTitle =
+  lang === 'es'
+    ? 'Blog | albertosanzdev - Artículos de Backend, IA y Arquitectura'
+    : 'Blog | albertosanzdev - Backend, AI and Software Architecture';
+
+const metaDesc =
+  lang === 'es'
+    ? 'Explora artículos técnicos y guías prácticas escritas por Alberto Sanz sobre optimización de APIs en FastAPI/Python, arquitecturas con IA y desarrollo Full-Stack.'
+    : 'Explore technical articles and practical guides by Alberto Sanz on FastAPI/Python API optimization, AI agent architectures, and Full-Stack engineering.';
+
+const translations = {
+  searchPlaceholder: t('blog.searchPlaceholder'),
+  filterByTag: t('blog.filterByTag'),
+  allPosts: t('blog.allPosts'),
+  featured: t('blog.featured'),
+  readTime: t('blog.readTime'),
+  publishedOn: t('blog.publishedOn'),
+  noPosts: t('blog.noPosts'),
+  author: t('blog.author'),
+  readArticle: t('blog.readArticle'),
+};
+---
+
+<Layout title={metaTitle} description={metaDesc} lang={lang}>
+  <div class="min-h-screen py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="text-center mb-16 animate-fade-in max-w-3xl mx-auto">
+        <h1 class="text-4xl sm:text-5xl font-bold text-text mb-4">
+          {t('blog.title')}
+        </h1>
+        <p class="text-lg text-text-secondary leading-relaxed">
+          {t('blog.subtitle')}
+        </p>
+        <div class="w-20 h-1 bg-gradient-to-r from-primary to-accent mx-auto mt-6"></div>
+      </div>
+
+      <!-- Interactive Blog View with Search & Tags -->
+      <BlogView
+        client:load
+        lang={lang}
+        posts={serializedPosts}
+        allTags={allTags}
+        translations={translations}
+      />
+    </div>
+  </div>
+</Layout>

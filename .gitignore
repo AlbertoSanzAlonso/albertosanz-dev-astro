@@ -34,6 +34,8 @@ dist-ssr
 # Documentation (ignored as per user request)
 *.md
 !README.md
+!src/content/**/*.md
+!src/content/**/*.mdx
 .vercel
 DUKE_DESCRIPTION.txt
 ICONO AS blanco.png

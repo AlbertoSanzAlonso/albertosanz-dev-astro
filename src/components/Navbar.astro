@@ -19,6 +19,7 @@ const navLinks = [
   { path: prefix || '/', label: t('nav.home') },
   { path: `${prefix}/about`, label: t('nav.about') },
   { path: `${prefix}/projects`, label: t('nav.projects') },
+  { path: `${prefix}/blog`, label: t('nav.blog') },
   { path: `${prefix}/contact`, label: t('nav.contact') },
 ];
 
@@ -26,7 +27,11 @@ const normalize = (p: string) => p.replace(/\/$/, '') || '/';
 const currentNorm = normalize(currentPath);
 
 const isActive = (path: string) => {
-  return normalize(path) === currentNorm;
+  const normLink = normalize(path);
+  if (normLink === '/' || normLink === '/en') {
+    return currentNorm === normLink;
+  }
+  return currentNorm === normLink || currentNorm.startsWith(`${normLink}/`);
 };
 ---
 

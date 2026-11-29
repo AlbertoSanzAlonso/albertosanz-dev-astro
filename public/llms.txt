@@ -35,6 +35,8 @@
 - [About Me (EN)](https://albertosanz.dev/en/about): Background, technical capabilities, and philosophy.
 - [Proyectos / Projects (ES)](https://albertosanz.dev/projects): Catálogo interactivo de proyectos Full-Stack y Backend.
 - [Projects (EN)](https://albertosanz.dev/en/projects): Full project catalog with live demos and repositories.
+- [Blog (ES)](https://albertosanz.dev/blog): Artículos y guías sobre FastAPI, arquitecturas Backend, IA y rendimiento.
+- [Blog (EN)](https://albertosanz.dev/en/blog): Technical articles and guides on FastAPI, backend architecture, AI, and performance.
 - [Contacto / Contact (ES)](https://albertosanz.dev/contact): Formulario de contacto y canales de comunicación.
 - [Contact (EN)](https://albertosanz.dev/en/contact): Direct contact form and social channels.
 

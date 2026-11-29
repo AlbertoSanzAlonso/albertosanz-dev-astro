@@ -1,0 +1,20 @@
+---
+import BlogPostPage from '../../views/BlogPostPage.astro';
+import { getBlogPostsForLang, type PostWithMeta } from '../../utils/blog';
+
+export async function getStaticPaths() {
+  const posts = await getBlogPostsForLang('es');
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: PostWithMeta;
+}
+
+const { post } = Astro.props;
+---
+
+<BlogPostPage post={post} lang="es" />
