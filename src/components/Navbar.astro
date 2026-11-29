@@ -1,5 +1,5 @@
 ---
-import ThemeSelector from './ThemeSelector';
+import ThemeSelector from './ThemeSelector.astro';
 import { useTranslations, getRouteForLang, type Lang } from '../i18n/utils';
 
 interface Props {
@@ -64,7 +64,7 @@ const isActive = (path: string) => {
 
       <!-- Theme & Language Selectors (Desktop) -->
       <div class="hidden md:flex items-center space-x-4">
-        <ThemeSelector client:idle align="right" selectLabel={t('theme.select')} />
+        <ThemeSelector align="right" selectLabel={t('theme.select')} />
         <a
           href={targetLangUrl}
           class="px-3 py-1.5 rounded-md bg-surface hover:bg-border transition-colors duration-200 text-sm font-medium text-text cursor-pointer"
@@ -124,7 +124,7 @@ const isActive = (path: string) => {
         ))
       }
       <div class="flex items-center space-x-3 pt-3 border-t border-border">
-        <ThemeSelector client:idle align="left" selectLabel={t('theme.select')} />
+        <ThemeSelector align="left" selectLabel={t('theme.select')} />
       </div>
     </div>
   </div>
