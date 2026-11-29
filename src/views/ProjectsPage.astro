@@ -1,0 +1,42 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectsView from '../components/ProjectsView';
+import { useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const metaTitle =
+  lang === 'es'
+    ? 'Proyectos | albertosanzdev - Desarrollador Full-Stack'
+    : 'Projects | albertosanzdev - Full-Stack Developer';
+
+const metaDesc =
+  lang === 'es'
+    ? 'Explora los proyectos de albertosanzdev: aplicaciones Full-Stack, arquitecturas Backend en Python y FastAPI, e integraciones con Inteligencia Artificial.'
+    : 'Explore projects by albertosanzdev: Full-Stack applications, Backend architectures with Python and FastAPI, and AI integrations.';
+---
+
+<Layout title={metaTitle} description={metaDesc} lang={lang}>
+  <div class="min-h-screen py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="text-center mb-16 animate-fade-in">
+        <h1 class="text-4xl sm:text-5xl font-bold text-text mb-4">
+          {t('projects.title')}
+        </h1>
+        <p class="text-lg text-text-secondary">
+          {t('projects.subtitle')}
+        </p>
+        <div class="w-20 h-1 bg-gradient-to-r from-primary to-accent mx-auto mt-6"></div>
+      </div>
+
+      <!-- React Island with Live Sync & Fallback -->
+      <ProjectsView client:load lang={lang} />
+    </div>
+  </div>
+</Layout>

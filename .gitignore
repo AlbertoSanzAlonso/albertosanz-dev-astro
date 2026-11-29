@@ -11,6 +11,7 @@ node_modules
 dist
 dist-ssr
 *.local
+.astro
 
 # Editor directories and files
 .vscode/*
@@ -34,3 +35,6 @@ dist-ssr
 *.md
 !README.md
 .vercel
+DUKE_DESCRIPTION.txt
+ICONO AS blanco.png
+Superpelu*.png

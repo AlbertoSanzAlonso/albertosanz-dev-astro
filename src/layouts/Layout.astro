@@ -1,0 +1,209 @@
+---
+import AnimatedBackground from '../components/AnimatedBackground.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { getRouteForLang, type Lang } from '../i18n/utils';
+import '../index.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string;
+  lang: Lang;
+  isHomePage?: boolean;
+  ogImage?: string;
+}
+
+const {
+  lang,
+  isHomePage = false,
+  ogImage = '/asanzdev logo.png',
+} = Astro.props;
+
+const defaultTitle =
+  lang === 'es'
+    ? 'albertosanzdev - Desarrollador Full-Stack | Backend & IA'
+    : 'albertosanzdev - Full-Stack Developer | Backend & AI';
+
+const defaultDesc =
+  lang === 'es'
+    ? 'Desarrollador Full-Stack especializado en Backend con experiencia en automatizaciones con IA. Soluciones simples para problemas complejos.'
+    : 'Full-Stack Developer specializing in Backend with AI automation experience. Simple solutions for complex problems.';
+
+const title = Astro.props.title || defaultTitle;
+const description = Astro.props.description || defaultDesc;
+const keywords =
+  Astro.props.keywords ||
+  'Full-Stack Developer, Backend Developer, AI Automation, React, Django, Python, FastAPI, Docker, Alberto Sanz, Portfolio';
+
+const siteUrl = Astro.site ? Astro.site.toString() : 'https://albertosanz.dev';
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
+const esUrl = new URL(getRouteForLang(Astro.url.pathname, 'es'), siteUrl).toString();
+const enUrl = new URL(getRouteForLang(Astro.url.pathname, 'en'), siteUrl).toString();
+const ogImageUrl = new URL(ogImage, siteUrl).toString();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      url: siteUrl,
+      name: 'albertosanzdev',
+      description: defaultDesc,
+      inLanguage: lang === 'es' ? 'es-ES' : 'en-US',
+    },
+    {
+      '@type': 'Person',
+      '@id': `${siteUrl}/#person`,
+      name: 'Alberto Sanz',
+      alternateName: 'albertosanzdev',
+      url: siteUrl,
+      image: new URL('/profile.webp', siteUrl).toString(),
+      jobTitle: 'Full-Stack Developer',
+      description: defaultDesc,
+      sameAs: [
+        'https://github.com/AlbertoSanzAlonso/',
+        'https://www.linkedin.com/in/alberto-sanz-dev/',
+      ],
+      knowsAbout: [
+        'Python',
+        'Django',
+        'FastAPI',
+        'React',
+        'TypeScript',
+        'Docker',
+        'AI Automations',
+        'PostgreSQL',
+      ],
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang={lang} class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- SEO Meta Tags -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content="albertosanzdev" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Canonical & Alternates -->
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="es" href={esUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={esUrl} />
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:site_name" content="albertosanzdev" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'es' ? 'en_US' : 'es_ES'} />
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- Google Fonts Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Theme Inline Init to prevent FOUC -->
+    <script is:inline>
+      (function () {
+        const savedThemeId = localStorage.getItem('theme') || 'vscode-dark';
+        const themesMap = {
+          'vscode-dark': {
+            primary: '#007ACC',
+            secondary: '#0098FF',
+            accent: '#4EC9B0',
+            background: '#1E1E1E',
+            surface: '#252526',
+            text: '#D4D4D4',
+            textSecondary: '#858585',
+            border: '#3E3E42',
+          },
+          monokai: {
+            primary: '#F92672',
+            secondary: '#FD971F',
+            accent: '#A6E22E',
+            background: '#272822',
+            surface: '#3E3D32',
+            text: '#F8F8F2',
+            textSecondary: '#75715E',
+            border: '#49483E',
+          },
+          dracula: {
+            primary: '#BD93F9',
+            secondary: '#FF79C6',
+            accent: '#50FA7B',
+            background: '#282A36',
+            surface: '#44475A',
+            text: '#F8F8F2',
+            textSecondary: '#6272A4',
+            border: '#6272A4',
+          },
+          'github-dark': {
+            primary: '#58A6FF',
+            secondary: '#1F6FEB',
+            accent: '#56D364',
+            background: '#0D1117',
+            surface: '#161B22',
+            text: '#C9D1D9',
+            textSecondary: '#8B949E',
+            border: '#30363D',
+          },
+          nord: {
+            primary: '#88C0D0',
+            secondary: '#81A1C1',
+            accent: '#A3BE8C',
+            background: '#2E3440',
+            surface: '#3B4252',
+            text: '#ECEFF4',
+            textSecondary: '#D8DEE9',
+            border: '#4C566A',
+          },
+        };
+        const active = themesMap[savedThemeId] || themesMap['vscode-dark'];
+        const r = document.documentElement;
+        r.style.setProperty('--color-primary', active.primary);
+        r.style.setProperty('--color-secondary', active.secondary);
+        r.style.setProperty('--color-accent', active.accent);
+        r.style.setProperty('--color-background', active.background);
+        r.style.setProperty('--color-surface', active.surface);
+        r.style.setProperty('--color-text', active.text);
+        r.style.setProperty('--color-text-secondary', active.textSecondary);
+        r.style.setProperty('--color-border', active.border);
+      })();
+    </script>
+  </head>
+  <body class="relative min-h-screen flex flex-col bg-background text-text transition-colors duration-300">
+    <AnimatedBackground />
+    <Navbar lang={lang} currentPath={Astro.url.pathname} />
+    <main class={`relative z-10 flex-1 ${isHomePage ? '' : 'pt-32'}`}>
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

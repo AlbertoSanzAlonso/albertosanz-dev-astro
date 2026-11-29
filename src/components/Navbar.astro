@@ -1,0 +1,146 @@
+---
+import ThemeSelector from './ThemeSelector';
+import { useTranslations, getRouteForLang, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  currentPath?: string;
+}
+
+const { lang, currentPath = Astro.url.pathname } = Astro.props;
+const t = useTranslations(lang);
+
+const otherLang: Lang = lang === 'en' ? 'es' : 'en';
+const targetLangUrl = getRouteForLang(currentPath, otherLang);
+
+const navLinks = [
+  { path: `/${lang}`, label: t('nav.home') },
+  { path: `/${lang}/about`, label: t('nav.about') },
+  { path: `/${lang}/projects`, label: t('nav.projects') },
+  { path: `/${lang}/contact`, label: t('nav.contact') },
+];
+
+const normalize = (p: string) => p.replace(/\/$/, '') || '/';
+const currentNorm = normalize(currentPath);
+
+const isActive = (path: string) => {
+  return normalize(path) === currentNorm;
+};
+---
+
+<nav class="fixed top-0 left-0 right-0 z-50 bg-surface/95 backdrop-blur-sm border-b border-border">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-32">
+      <!-- Logo -->
+      <a href={`/${lang}`} class="flex items-center">
+        <img
+          src="/solo asanzdev transparente.png"
+          alt="asanzdev logo"
+          class="h-28 w-auto object-contain"
+        />
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center space-x-8">
+        {
+          navLinks.map((link) => (
+            <a
+              href={link.path}
+              class={`transition-colors duration-200 ${
+                isActive(link.path)
+                  ? 'text-primary font-medium'
+                  : 'text-text-secondary hover:text-text'
+              }`}
+            >
+              {link.label}
+            </a>
+          ))
+        }
+      </div>
+
+      <!-- Theme & Language Selectors (Desktop) -->
+      <div class="hidden md:flex items-center space-x-4">
+        <ThemeSelector client:load align="right" selectLabel={t('theme.select')} />
+        <a
+          href={targetLangUrl}
+          class="px-3 py-1.5 rounded-md bg-surface hover:bg-border transition-colors duration-200 text-sm font-medium text-text cursor-pointer"
+        >
+          {otherLang.toUpperCase()}
+        </a>
+      </div>
+
+      <!-- Mobile Language Button (Visible on Mobile) -->
+      <a
+        href={targetLangUrl}
+        class="md:hidden mr-2 px-3 py-1.5 rounded-md bg-surface hover:bg-border transition-colors duration-200 text-sm font-medium text-text"
+      >
+        {otherLang.toUpperCase()}
+      </a>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Toggle menu"
+        class="md:hidden p-2 rounded-md text-text hover:bg-surface transition-colors cursor-pointer"
+      >
+        <svg
+          class="w-6 h-6"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            id="mobile-menu-icon"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16"
+          ></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden md:hidden bg-surface border-t border-border">
+    <div class="px-4 py-4 space-y-3">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.path}
+            class={`block py-2 transition-colors duration-200 ${
+              isActive(link.path)
+                ? 'text-primary font-medium'
+                : 'text-text-secondary hover:text-text'
+            }`}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <div class="flex items-center space-x-3 pt-3 border-t border-border">
+        <ThemeSelector client:load align="left" selectLabel={t('theme.select')} />
+      </div>
+    </div>
+  </div>
+</nav>
+
+<script>
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const icon = document.getElementById('mobile-menu-icon');
+
+  if (menuBtn && menu && icon) {
+    menuBtn.addEventListener('click', () => {
+      const isHidden = menu.classList.contains('hidden');
+      if (isHidden) {
+        menu.classList.remove('hidden');
+        icon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+      } else {
+        menu.classList.add('hidden');
+        icon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+      }
+    });
+  }
+</script>

@@ -1,147 +1,47 @@
-# albertosanzdev Portfolio
+# albertosanz-dev-astro
 
-Professional portfolio website for albertosanzdev - Full-Stack Developer
+Clon exacto y optimizado para SEO del portfolio profesional de **albertosanzdev** construido con **Astro 5**, **React**, y **Tailwind CSS**.
 
-## Features
+## 🚀 Mejoras de SEO y Rendimiento
 
-- 🎨 **5 IDE-Inspired Themes**: VS Code Dark+, Monokai, Dracula, GitHub Dark, Nord
-- 🌍 **Internationalization**: English and Spanish support
-- 📱 **Responsive Design**: Mobile-first, works on all devices
-- ⚡ **Modern Stack**: React, TypeScript, Tailwind CSS, Vite
-- 🎭 **Smooth Animations**: Subtle animations and transitions
-- 📧 **Contact Form**: EmailJS integration for contact functionality
-- 🎯 **SEO Optimized**: Meta tags and semantic HTML
-- 🚀 **Live Demo**: [https://albertosanzdev-seven.vercel.app/](https://albertosanzdev-seven.vercel.app/)
+- ⚡ **SSG (Static Site Generation)**: Cero HTML vacío. Todo el contenido y las fichas de proyectos vienen pre-renderizados en el servidor.
+- 🌍 **Internacionalización Real (i18n)**: Rutas dedicadas `/es/` y `/en/` con etiquetas `<link rel="alternate" hreflang="...">` automáticas y sitemap multilingüe.
+- 🎯 **Metadata y Open Graph Dinámico**: Meta tags, Twitter Cards e imágenes Open Graph personalizadas por ruta y por idioma.
+- 📊 **Datos Estructurados (Schema.org / JSON-LD)**: Schema tipo `Person` y `WebSite` para indexación de Google y motores de búsqueda con IA.
+- 🎨 **5 Temas estilo IDE**: VS Code Dark+, Monokai, Dracula, GitHub Dark y Nord con inyección de variables CSS en `<head>` para evitar parpadeos (FOUC).
+- 📧 **Formulario de Contacto**: Integrado con EmailJS en una isla React interactiva (`client:visible`).
+- 🤖 **robots.txt y sitemap-index.xml**: Generación automática mediante `@astrojs/sitemap`.
 
-## Tech Stack
+## 🛠️ Stack Tecnológico
 
-- **Frontend**: React 18, TypeScript
-- **Styling**: Tailwind CSS
-- **Routing**: React Router v6
-- **Internationalization**: react-i18next
-- **Email**: EmailJS
-- **Build Tool**: Vite
+- **Framework**: [Astro 5](https://astro.build/)
+- **Componentes Interactivos**: React 18
+- **Estilos**: Tailwind CSS
+- **Sitemap & SEO**: `@astrojs/sitemap`
+- **Email**: EmailJS (`@emailjs/browser`)
 
-## Getting Started
+## 💻 Desarrollo Local
 
-### Prerequisites
-
-- Node.js (v16 or higher)
-- npm or yarn
-
-### Installation
-
-1. Install dependencies:
 ```bash
+# Instalar dependencias
 npm install
-```
 
-2. Configure EmailJS (for contact form):
-   - Sign up at [EmailJS](https://www.emailjs.com/)
-   - Create a service and template
-   - Update credentials in `src/pages/Contact.tsx`:
-     - `serviceId`
-     - `templateId`
-     - `publicKey`
-
-3. Run development server:
-```bash
+# Iniciar servidor de desarrollo
 npm run dev
-```
 
-4. Build for production:
-```bash
+# Compilar para producción (SSG)
 npm run build
-```
 
-5. Preview production build:
-```bash
+# Previsualizar el build
 npm run preview
 ```
 
-## Project Structure
+## ⚙️ Variables de Entorno
 
+Crea un archivo `.env` en la raíz (ver `.env.example`):
+
+```env
+PUBLIC_EMAILJS_SERVICE_ID=tu_service_id
+PUBLIC_EMAILJS_TEMPLATE_ID=tu_template_id
+PUBLIC_EMAILJS_PUBLIC_KEY=tu_public_key
 ```
-src/
-├── components/          # Reusable components
-│   ├── Navbar.tsx
-│   ├── Footer.tsx
-│   ├── ThemeSelector.tsx
-│   └── AnimatedBackground.tsx
-├── pages/              # Page components
-│   ├── Home.tsx
-│   ├── About.tsx
-│   ├── Projects.tsx
-│   └── Contact.tsx
-├── contexts/           # React contexts
-│   └── ThemeContext.tsx
-├── config/             # Configuration files
-│   ├── themes.ts
-│   └── projects.ts
-├── locales/            # Translation files
-│   ├── en.json
-│   └── es.json
-├── App.tsx             # Main app component
-├── main.tsx            # Entry point
-├── i18n.ts             # i18n configuration
-└── index.css           # Global styles
-```
-
-## Customization
-
-### Adding Projects
-
-Edit `src/config/projects.ts` to add or modify projects:
-
-```typescript
-{
-  id: 4,
-  title: 'Your Project',
-  titleEs: 'Tu Proyecto',
-  description: 'Project description',
-  descriptionEs: 'Descripción del proyecto',
-  technologies: ['React', 'Node.js'],
-  image: '/projects/image.jpg',
-  demoUrl: 'https://demo.com',
-  githubUrl: 'https://github.com/username/repo',
-}
-```
-
-### Changing Themes
-
-Themes are defined in `src/config/themes.ts`. You can modify existing themes or add new ones.
-
-### Updating Translations
-
-Edit `src/locales/en.json` and `src/locales/es.json` to update translations.
-
-### Social Links
-
-Update social media links in:
-- `src/components/Footer.tsx`
-- `src/pages/Contact.tsx`
-
-## EmailJS Setup
-
-1. Create an account at [emailjs.com](https://www.emailjs.com/)
-2. Create an email service (Gmail, Outlook, etc.)
-3. Create an email template with these variables:
-   - `{{from_name}}`
-   - `{{from_email}}`
-   - `{{message}}`
-   - `{{to_email}}`
-4. Get your credentials:
-   - Service ID
-   - Template ID
-   - Public Key
-5. Update `src/pages/Contact.tsx` with your credentials
-
-## License
-
-© 2024 albertosanzdev. All rights reserved.
-
-## Contact
-
-- Email: albertosanzdev@gmail.com
-- GitHub: [@albertosanzdev](https://github.com/albertosanzdev)
-- LinkedIn: [albertosanzdev](https://linkedin.com/in/albertosanzdev)

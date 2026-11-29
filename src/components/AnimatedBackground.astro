@@ -1,0 +1,88 @@
+---
+// AnimatedBackground.astro
+---
+<canvas id="bg-canvas" class="fixed inset-0 pointer-events-none z-0 w-full h-full"></canvas>
+
+<script>
+    function initCanvas() {
+        const canvas = document.getElementById('bg-canvas') as HTMLCanvasElement | null;
+        if (!canvas) return;
+
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        const resizeCanvas = () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        };
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const codeLines = [
+            'const developer = "albertosanzdev";',
+            'function solve(problem) {',
+            '  return simpleSolution;',
+            '}',
+            'import { innovation } from "tech";',
+            'while (learning) { grow(); }',
+        ];
+
+        class CodeParticle {
+            x: number;
+            y: number;
+            text: string;
+            speed: number;
+            opacity: number;
+
+            constructor() {
+                this.x = Math.random() * (canvas?.width || window.innerWidth);
+                this.y = Math.random() * (canvas?.height || window.innerHeight);
+                this.text = codeLines[Math.floor(Math.random() * codeLines.length)];
+                this.speed = 0.2 + Math.random() * 0.3;
+                this.opacity = 0.5 + Math.random() * 0.5;
+            }
+
+            update() {
+                this.y -= this.speed;
+                if (this.y < -20) {
+                    this.y = (canvas?.height || window.innerHeight) + 20;
+                    this.x = Math.random() * (canvas?.width || window.innerWidth);
+                }
+            }
+
+            draw(context: CanvasRenderingContext2D) {
+                context.save();
+                context.globalAlpha = this.opacity;
+                context.fillStyle = getComputedStyle(document.documentElement)
+                    .getPropertyValue('--color-primary').trim() || '#007ACC';
+                context.font = '14px "Fira Code", monospace';
+                context.fillText(this.text, this.x, this.y);
+                context.restore();
+            }
+        }
+
+        const particles: CodeParticle[] = [];
+        const particleCount = Math.min(Math.floor(window.innerWidth / 100), 20);
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new CodeParticle());
+        }
+
+        let animationFrameId: number;
+        const animate = () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((particle) => {
+                particle.update();
+                particle.draw(ctx);
+            });
+            animationFrameId = requestAnimationFrame(animate);
+        };
+
+        animate();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initCanvas);
+    } else {
+        initCanvas();
+    }
+</script>
