@@ -17,8 +17,8 @@ export const ui = {
 
 export function getLangFromUrl(url: URL): Lang {
   const [, lang] = url.pathname.split('/');
-  if (lang in languages) return lang as Lang;
-  return defaultLang;
+  if (lang === 'en') return 'en';
+  return 'es';
 }
 
 export function useTranslations(lang: Lang) {
@@ -45,11 +45,18 @@ export function useTranslations(lang: Lang) {
 }
 
 export function getRouteForLang(currentPathname: string, targetLang: Lang): string {
-  const parts = currentPathname.split('/').filter(Boolean);
-  if (parts.length === 0) return `/${targetLang}`;
-  if (parts[0] === 'es' || parts[0] === 'en') {
-    parts[0] = targetLang;
-    return '/' + parts.join('/');
+  const normalized = currentPathname.replace(/\/$/, '') || '/';
+
+  if (targetLang === 'en') {
+    if (normalized === '/') return '/en';
+    if (normalized.startsWith('/en')) return normalized;
+    return `/en${normalized}`;
+  } else {
+    // Default language (es) without prefix
+    if (normalized === '/en') return '/';
+    if (normalized.startsWith('/en/')) {
+      return normalized.replace(/^\/en/, '') || '/';
+    }
+    return normalized;
   }
-  return `/${targetLang}/${parts.join('/')}`;
 }

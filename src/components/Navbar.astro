@@ -13,11 +13,13 @@ const t = useTranslations(lang);
 const otherLang: Lang = lang === 'en' ? 'es' : 'en';
 const targetLangUrl = getRouteForLang(currentPath, otherLang);
 
+const prefix = lang === 'es' ? '' : '/en';
+
 const navLinks = [
-  { path: `/${lang}`, label: t('nav.home') },
-  { path: `/${lang}/about`, label: t('nav.about') },
-  { path: `/${lang}/projects`, label: t('nav.projects') },
-  { path: `/${lang}/contact`, label: t('nav.contact') },
+  { path: prefix || '/', label: t('nav.home') },
+  { path: `${prefix}/about`, label: t('nav.about') },
+  { path: `${prefix}/projects`, label: t('nav.projects') },
+  { path: `${prefix}/contact`, label: t('nav.contact') },
 ];
 
 const normalize = (p: string) => p.replace(/\/$/, '') || '/';
@@ -32,7 +34,7 @@ const isActive = (path: string) => {
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-32">
       <!-- Logo -->
-      <a href={`/${lang}`} class="flex items-center">
+      <a href={prefix || '/'} class="flex items-center">
         <img
           src="/solo asanzdev transparente.png"
           alt="asanzdev logo"

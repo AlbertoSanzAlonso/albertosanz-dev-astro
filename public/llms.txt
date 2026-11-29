@@ -29,13 +29,13 @@
 - [RUOK (R U OK?)](https://ruok-nu.vercel.app/login): Digital health self-assessment platform designed for extreme isolated habitats (ISS, Moon, Mars) and terrestrial critical environments. Built with FastAPI, SQLModel, SSE, and IndexedDB.
 
 ## Website Navigation
-- [Inicio / Home (ES)](https://albertosanz.dev/es): Versión en español del portfolio.
+- [Inicio / Home (ES)](https://albertosanz.dev/): Versión principal en español del portfolio.
 - [Home (EN)](https://albertosanz.dev/en): English version of the portfolio.
-- [Sobre Mí / About (ES)](https://albertosanz.dev/es/about): Perfil, habilidades técnicas y valores.
+- [Sobre Mí / About (ES)](https://albertosanz.dev/about): Perfil, habilidades técnicas y valores.
 - [About Me (EN)](https://albertosanz.dev/en/about): Background, technical capabilities, and philosophy.
-- [Proyectos / Projects (ES)](https://albertosanz.dev/es/projects): Catálogo interactivo de proyectos Full-Stack y Backend.
+- [Proyectos / Projects (ES)](https://albertosanz.dev/projects): Catálogo interactivo de proyectos Full-Stack y Backend.
 - [Projects (EN)](https://albertosanz.dev/en/projects): Full project catalog with live demos and repositories.
-- [Contacto / Contact (ES)](https://albertosanz.dev/es/contact): Formulario de contacto y canales de comunicación.
+- [Contacto / Contact (ES)](https://albertosanz.dev/contact): Formulario de contacto y canales de comunicación.
 - [Contact (EN)](https://albertosanz.dev/en/contact): Direct contact form and social channels.
 
 ## Full LLM Documentation

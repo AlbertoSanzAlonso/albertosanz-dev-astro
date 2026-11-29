@@ -119,8 +119,8 @@ Alberto Sanz is a Full-Stack Developer specialized in Backend architecture, asyn
 
 ## 3. Contact & Connectivity
 
-- **Portfolio URL**: https://albertosanz.dev
-- **Spanish Entry**: https://albertosanz.dev/es
+- **Portfolio URL**: https://albertosanz.dev/
+- **Spanish Entry**: https://albertosanz.dev/
 - **English Entry**: https://albertosanz.dev/en
 - **Direct Email**: albertosanzdev@gmail.com
 - **GitHub**: https://github.com/AlbertoSanzAlonso/
