@@ -16,6 +16,108 @@ export interface Project {
 
 export const projects: Project[] = [
     {
+        id: 8,
+        title: 'RUOK (R U OK?)',
+        titleEs: 'RUOK (R U OK?)',
+        description: 'Digital healthcare self-assessment and telemetry monitoring platform engineered for extreme isolated environments (ISS, Moon, Mars) and mission-critical terrestrial settings.',
+        descriptionEs: 'Solución digital y asistencial de autoevaluación y monitorización de salud diseñada específicamente para entornos extremos y aislados (ISS, Luna, Marte) y entornos críticos terrestres.',
+        technologies: ['React 19', 'TypeScript', 'FastAPI', 'Python 3.12+', 'SQLModel', 'SSE-Starlette', 'IndexedDB', 'Docker', 'Tailwind CSS'],
+        image: '/projects/ruok.webp',
+        demoUrl: 'https://ruok-nu.vercel.app/login',
+        githubUrl: 'https://github.com/AlbertoSanzAlonso/ruok',
+        category: 'Full Stack',
+        details: `
+            <div class="space-y-6">
+                <p class="text-lg leading-relaxed">
+                    RUOK (R U OK?) is a digital healthcare self-assessment and monitoring solution designed specifically for extreme and isolated environments (space missions on the ISS, Moon, and Mars), extensible to mission-critical terrestrial environments (hospitals, geriatrics, and remote areas). The project fuses a haptic and immersive user interface adapted to microgravity and cognitive stress conditions with a local clinical engine for continuous evaluation and real-time triage.
+                </p>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Key Features</h4>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Environment-Adaptive Self-Assessment:</strong> Dynamic daily clinical check-ins recalculating baseline thresholds and biomarkers according to gravity and operational environment (ISS, Moon, Mars, Earth).</li>
+                        <li><strong>Flight Surgeon Control Center:</strong> Centralized real-time crew health monitoring powered by Server-Sent Events (SSE), aggregated telemetry, and rapid-response protocol orchestration.</li>
+                        <li><strong>Emergency Protocols & Offline SOS:</strong> Immediate activation of life-support alerts and medical contingencies accessible without prior authentication under zero connectivity.</li>
+                        <li><strong>Haptic & Accessible User Experience:</strong> High-contrast mobile-first interface optimized for touchscreens under intense vibrations, contextual multi-language support, and cognitive-error-tolerant UI.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Tech Stack</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h5 class="font-semibold mb-1">Frontend (Client-Side)</h5>
+                            <p class="text-sm">React 19, TypeScript, Vite, Tailwind CSS, React Router, TanStack Query, Lucide Icons, Canvas-Confetti.</p>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-1">Backend (Server-Side)</h5>
+                            <p class="text-sm">FastAPI, Python 3.12+, SQLModel, SQLite (WAL mode), Pydantic v2, SSE-Starlette.</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <h5 class="font-semibold mb-1">Infrastructure & DevOps</h5>
+                            <p class="text-sm">Docker & Docker Compose, Uvicorn, Vercel (Showcase & Demo mode), GitHub Actions (multi-job CI with OpenAPI/TS contract validation), Ruff, Pytest.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-surface-opt p-4 rounded-lg border border-border">
+                    <h4 class="text-lg font-bold mb-2 text-accent">Engineering Highlights</h4>
+                    <ul class="list-disc pl-5 space-y-2 text-sm">
+                        <li><strong>Local-First & Zero-Data-Loss:</strong> 100% autonomous operation without cloud or CDN dependencies, client storage in IndexedDB with synchronized outbox and idempotent UUIDs.</li>
+                        <li><strong>Contract-First Architecture:</strong> End-to-end typed API governed by OpenAPI specification automatically synchronized to TypeScript schemas and synthetic mocks (types.gen.ts).</li>
+                        <li><strong>Deterministic Temporal Simulator:</strong> Injectable clock engine for deep-space latency testing (Earth-Mars transmission delays) and synthetic medical test suites.</li>
+                        <li><strong>Decoupled Configuration Engine:</strong> Modular clinical protocols, thresholds, and environmental vocabularies managed via JSON schemas without engine recompilation.</li>
+                    </ul>
+                </div>
+            </div>
+        `,
+        detailsEs: `
+            <div class="space-y-6">
+                <p class="text-lg leading-relaxed">
+                    RUOK (R U OK?) es una solución digital y asistencial de autoevaluación y monitorización de salud diseñada específicamente para entornos extremos y aislados (misiones espaciales en ISS, Luna y Marte), extensible a entornos críticos terrestres (hospitales, geriatría y zonas remotas). El proyecto fusiona una interfaz de usuario háptica e inmersiva adaptada a condiciones de microgravedad y estrés cognitivo con un motor clínico local de evaluación continua y triaje en tiempo real.
+                </p>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Funcionalidades Clave</h4>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Autoevaluación Adaptativa por Entorno:</strong> Check-ins clínicos diarios dinámicos que recalculan umbrales basales y biomarcadores según la gravedad y el entorno operativo (ISS, Luna, Marte, Tierra).</li>
+                        <li><strong>Centro de Control & Panel Médico (Flight Surgeon):</strong> Monitorización centralizada en tiempo real del estado de la tripulación mediante Server-Sent Events (SSE), telemetría agregada y gestión de protocolos de respuesta rápida.</li>
+                        <li><strong>Protocolos de Emergencia & SOS Offline:</strong> Activación inmediata de alertas de soporte vital y contingencias médicas accesible sin autenticación previa y operativa bajo desconexión total.</li>
+                        <li><strong>Experiencia de Usuario Háptica & Accesible:</strong> Interfaz mobile-first de alto contraste optimizada para pantallas táctiles bajo vibraciones, soporte multilenguaje contextual y diseño con tolerancia a errores cognitivos.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Tech Stack</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h5 class="font-semibold mb-1">Frontend (Client-Side)</h5>
+                            <p class="text-sm">React 19, TypeScript, Vite, Tailwind CSS (Utility-first), React Router, TanStack Query, Lucide Icons, Canvas-Confetti.</p>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-1">Backend (Server-Side)</h5>
+                            <p class="text-sm">FastAPI, Python 3.12+, SQLModel, SQLite (WAL mode), Pydantic v2, SSE-Starlette.</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <h5 class="font-semibold mb-1">Infraestructura & DevOps</h5>
+                            <p class="text-sm">Docker & Docker Compose, Uvicorn, Vercel (Showcase & Demo mode), GitHub Actions (CI multi-job con validación de contrato OpenAPI/TS), Ruff, Pytest.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-surface-opt p-4 rounded-lg border border-border">
+                    <h4 class="text-lg font-bold mb-2 text-accent">Aspectos Destacados de Ingeniería</h4>
+                    <ul class="list-disc pl-5 space-y-2 text-sm">
+                        <li><strong>Filosofía Local-First & Zero-Data-Loss:</strong> Operación 100 % autónoma sin dependencia de nube ni CDNs, almacenamiento cliente en IndexedDB con outbox sincronizado y peticiones idempotentes vía UUIDs cliente.</li>
+                        <li><strong>Diseño Contract-First:</strong> API tipada de extremo a extremo gobernada por OpenAPI y sincronizada automáticamente hacia esquemas TypeScript y mocks sintéticos (types.gen.ts).</li>
+                        <li><strong>Simulador Temporal & Aislamiento Determinista:</strong> Reloj inyectable para pruebas de latencia en espacio profundo (demoras Tierra-Marte) y suite de datos de prueba médicos totalmente sintéticos.</li>
+                        <li><strong>Configuración desacoplada del código:</strong> Protocolos clínicos, umbrales y vocabulario ambiental gestionados de forma modular en esquemas JSON sin recompilación del motor.</li>
+                    </ul>
+                </div>
+            </div>
+        `,
+    },
+    {
         id: 1,
         title: 'Arunachala Yoga Center',
         titleEs: 'Centro de Yoga Arunachala',
@@ -109,6 +211,108 @@ export const projects: Project[] = [
                     <p class="text-sm">
                         Arquitectura RAG para respuestas precisas basadas en hechos reales. Optimización de rendimiento con Code Splitting y Lazy Loading. Diseño modular separando servicios, routers y UI.
                     </p>
+                </div>
+            </div>
+        `,
+    },
+    {
+        id: 3,
+        title: 'Web Semantic Constellation',
+        titleEs: 'Web Semantic Constellation',
+        description: 'Advanced semantic search tool that transforms any website into an interactive real-time knowledge base using RAG.',
+        descriptionEs: 'Avanzada herramienta de búsqueda semántica que permite transformar cualquier sitio web en una base de conocimientos interactiva en tiempo real utilizando RAG.',
+        technologies: ['FastAPI', 'React', 'LangChain', 'Pinecone', 'FAISS', 'Groq', 'Llama 3'],
+        image: '/projects/web-rag.webp',
+        demoUrl: 'https://web-rag-git-main-albertosanzdevs-projects.vercel.app/',
+        githubUrl: 'https://github.com/AlbertoSanzAlonso/web-rag',
+        category: 'Backend',
+        details: `
+            <div class="space-y-6">
+                <p class="text-lg leading-relaxed">
+                    Web Semantic Constellation is an advanced semantic search tool that allows transforming any website into an interactive real-time knowledge base. Using RAG (Retrieval-Augmented Generation) architecture, the system "understands" the content of a URL and allows chatting with it with surgical precision.
+                </p>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Key Features</h4>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Dynamic Web-to-RAG Pipeline:</strong> Intelligent crawler capable of navigating, extracting, and segmenting content from any URL on demand for immediate vectorization.</li>
+                        <li><strong>Knowledge Nebula (Vector Visualization):</strong> Experimental interface that projects the latent space of the data onto an interactive 2D map (PCA), allowing the user to physically visualize how the AI organizes and retrieves information.</li>
+                        <li><strong>High-Performance AI (Multi-Provider):</strong> Seamless integration with state-of-the-art models from Groq (Llama 3), OpenAI, Gemini, and Anthropic.</li>
+                        <li><strong>Hybrid Persistence Engine:</strong> Intelligent storage system using Pinecone (Cloud) for global persistence or FAISS (Local) for lightweight deployments.</li>
+                        <li><strong>Instant Response Streaming:</strong> SSE (Server-Sent Events) implementation for a fluid, zero-latency conversational chat experience.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Tech Stack</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h5 class="font-semibold mb-1">Frontend</h5>
+                            <p class="text-sm">React 18, TypeScript, Vite, Tailwind CSS, Framer Motion, Lucide React.</p>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-1">Backend</h5>
+                            <p class="text-sm">FastAPI (Python), LangChain, Beautiful Soup, NumPy.</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <h5 class="font-semibold mb-1">Infrastructure & AI</h5>
+                            <p class="text-sm">Pinecone Cloud, FAISS, FastEmbed, Groq (Llama 3), OpenAI, Gemini, Anthropic.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-surface-opt p-4 rounded-lg border border-border">
+                    <h4 class="text-lg font-bold mb-2 text-accent">Engineering Highlights</h4>
+                    <ul class="list-disc pl-5 space-y-2 text-sm">
+                        <li><strong>Memory-First Architecture:</strong> Designed for limited resource environments (512MB RAM) with Singleton patterns and aggressive GC.</li>
+                        <li><strong>Client-Side Mathematics:</strong> Efficient eigenvalue projection calculated with NumPy ( eigenvalue decomposition) to reduce dimensions from 1536 to 2.</li>
+                        <li><strong>Grounded AI:</strong> Advanced Prompt Engineering with strict context injection to eliminate hallucinations.</li>
+                    </ul>
+                </div>
+            </div>
+        `,
+        detailsEs: `
+            <div class="space-y-6">
+                <p class="text-lg leading-relaxed">
+                    Web Semantic Constellation es una avanzada herramienta de búsqueda semántica que permite transformar cualquier sitio web en una base de conocimientos interactiva en tiempo real. Utilizando arquitectura RAG (Retrieval-Augmented Generation), el sistema "entiende" el contenido de una URL y permite chatear con ella con una precisión quirúrgica.
+                </p>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Funcionalidades Clave</h4>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Dynamic Web-to-RAG Pipeline:</strong> Crawler inteligente capaz de navegar, extraer y segmentar contenido de cualquier URL bajo demanda para su inmediata vectorización.</li>
+                        <li><strong>Knowledge Nebula (Visualización Vectorial):</strong> Interfaz experimental que proyecta el espacio latente de los datos en un mapa 2D interactivo (PCA), permitiendo al usuario visualizar físicamente cómo la IA organiza y recupera la información.</li>
+                        <li><strong>IA de Alto Rendimiento (Multi-Provider):</strong> Integración fluida con modelos de última generación de Groq (Llama 3), OpenAI, Gemini y Anthropic.</li>
+                        <li><strong>Hybrid Persistence Engine:</strong> Sistema inteligente de almacenamiento que utiliza Pinecone (Cloud) para persistencia global o FAISS (Local) para despliegues ligeros.</li>
+                        <li><strong>Streaming de Respuesta Instantánea:</strong> Implementación de SSE (Server-Sent Events) para una experiencia de chat conversacional fluida y sin latencia.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Tech Stack</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h5 class="font-semibold mb-1">Frontend (Client-Side)</h5>
+                            <p class="text-sm">React 18, TypeScript, Vite, Tailwind CSS, Framer Motion, Lucide React.</p>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-1">Backend (Server-Side)</h5>
+                            <p class="text-sm">FastAPI (Python), LangChain, Beautiful Soup, NumPy.</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <h5 class="font-semibold mb-1">Infraestructura & IA</h5>
+                            <p class="text-sm">Pinecone Cloud, FAISS, FastEmbed, Groq, OpenAI, Gemini, Anthropic, Render, Vercel.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-surface-opt p-4 rounded-lg border border-border">
+                    <h4 class="text-lg font-bold mb-2 text-accent">Aspectos Destacados de Ingeniería</h4>
+                    <ul class="list-disc pl-5 space-y-2 text-sm">
+                        <li><strong>Memory-First Architecture:</strong> Diseñado para entornos de recursos limitados (512MB RAM) con patrones Singleton y recolección de basura agresiva.</li>
+                        <li><strong>Matemática en el Cliente:</strong> Proyección de autovalores propia calculada con NumPy para reducir dimensiones de 1536 a 2 de forma ultra-eficiente.</li>
+                        <li><strong>Grounded AI (Inyección de Contexto):</strong> Prompt Engineering avanzado con inyección de contexto estricto para eliminar alucinaciones.</li>
+                    </ul>
                 </div>
             </div>
         `,
@@ -618,210 +822,6 @@ export const projects: Project[] = [
                         <li><strong>SEO de producción:</strong> HTML por ruta, Open Graph y datos estructurados.</li>
                         <li><strong>Diseño modular:</strong> Separación de servicios, workers, datos y UI.</li>
                         <li><strong>Optimización de imágenes:</strong> WebP, lazy loading y respeto a prefers-reduced-motion.</li>
-                    </ul>
-                </div>
-            </div>
-        `,
-    },
-    {
-        id: 8,
-        title: 'RUOK (R U OK?)',
-        titleEs: 'RUOK (R U OK?)',
-        description: 'Digital healthcare self-assessment and telemetry monitoring platform engineered for extreme isolated environments (ISS, Moon, Mars) and mission-critical terrestrial settings.',
-        descriptionEs: 'Solución digital y asistencial de autoevaluación y monitorización de salud diseñada específicamente para entornos extremos y aislados (ISS, Luna, Marte) y entornos críticos terrestres.',
-        technologies: ['React 19', 'TypeScript', 'FastAPI', 'Python 3.12+', 'SQLModel', 'SSE-Starlette', 'IndexedDB', 'Docker', 'Tailwind CSS'],
-        image: '/projects/ruok.webp',
-        demoUrl: 'https://ruok-nu.vercel.app/login',
-        githubUrl: 'https://github.com/AlbertoSanzAlonso/ruok',
-        category: 'Full Stack',
-        details: `
-            <div class="space-y-6">
-                <p class="text-lg leading-relaxed">
-                    RUOK (R U OK?) is a digital healthcare self-assessment and monitoring solution designed specifically for extreme and isolated environments (space missions on the ISS, Moon, and Mars), extensible to mission-critical terrestrial environments (hospitals, geriatrics, and remote areas). The project fuses a haptic and immersive user interface adapted to microgravity and cognitive stress conditions with a local clinical engine for continuous evaluation and real-time triage.
-                </p>
-                
-                <div>
-                    <h4 class="text-xl font-bold mb-2 text-primary">Key Features</h4>
-                    <ul class="list-disc pl-5 space-y-2">
-                        <li><strong>Environment-Adaptive Self-Assessment:</strong> Dynamic daily clinical check-ins recalculating baseline thresholds and biomarkers according to gravity and operational environment (ISS, Moon, Mars, Earth).</li>
-                        <li><strong>Flight Surgeon Control Center:</strong> Centralized real-time crew health monitoring powered by Server-Sent Events (SSE), aggregated telemetry, and rapid-response protocol orchestration.</li>
-                        <li><strong>Emergency Protocols & Offline SOS:</strong> Immediate activation of life-support alerts and medical contingencies accessible without prior authentication under zero connectivity.</li>
-                        <li><strong>Haptic & Accessible User Experience:</strong> High-contrast mobile-first interface optimized for touchscreens under intense vibrations, contextual multi-language support, and cognitive-error-tolerant UI.</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h4 class="text-xl font-bold mb-2 text-primary">Tech Stack</h4>
-                    <div class="grid md:grid-cols-2 gap-4">
-                        <div>
-                            <h5 class="font-semibold mb-1">Frontend (Client-Side)</h5>
-                            <p class="text-sm">React 19, TypeScript, Vite, Tailwind CSS, React Router, TanStack Query, Lucide Icons, Canvas-Confetti.</p>
-                        </div>
-                        <div>
-                            <h5 class="font-semibold mb-1">Backend (Server-Side)</h5>
-                            <p class="text-sm">FastAPI, Python 3.12+, SQLModel, SQLite (WAL mode), Pydantic v2, SSE-Starlette.</p>
-                        </div>
-                        <div class="md:col-span-2">
-                            <h5 class="font-semibold mb-1">Infrastructure & DevOps</h5>
-                            <p class="text-sm">Docker & Docker Compose, Uvicorn, Vercel (Showcase & Demo mode), GitHub Actions (multi-job CI with OpenAPI/TS contract validation), Ruff, Pytest.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-surface-opt p-4 rounded-lg border border-border">
-                    <h4 class="text-lg font-bold mb-2 text-accent">Engineering Highlights</h4>
-                    <ul class="list-disc pl-5 space-y-2 text-sm">
-                        <li><strong>Local-First & Zero-Data-Loss:</strong> 100% autonomous operation without cloud or CDN dependencies, client storage in IndexedDB with synchronized outbox and idempotent UUIDs.</li>
-                        <li><strong>Contract-First Architecture:</strong> End-to-end typed API governed by OpenAPI specification automatically synchronized to TypeScript schemas and synthetic mocks (types.gen.ts).</li>
-                        <li><strong>Deterministic Temporal Simulator:</strong> Injectable clock engine for deep-space latency testing (Earth-Mars transmission delays) and synthetic medical test suites.</li>
-                        <li><strong>Decoupled Configuration Engine:</strong> Modular clinical protocols, thresholds, and environmental vocabularies managed via JSON schemas without engine recompilation.</li>
-                    </ul>
-                </div>
-            </div>
-        `,
-        detailsEs: `
-            <div class="space-y-6">
-                <p class="text-lg leading-relaxed">
-                    RUOK (R U OK?) es una solución digital y asistencial de autoevaluación y monitorización de salud diseñada específicamente para entornos extremos y aislados (misiones espaciales en ISS, Luna y Marte), extensible a entornos críticos terrestres (hospitales, geriatría y zonas remotas). El proyecto fusiona una interfaz de usuario háptica e inmersiva adaptada a condiciones de microgravedad y estrés cognitivo con un motor clínico local de evaluación continua y triaje en tiempo real.
-                </p>
-                
-                <div>
-                    <h4 class="text-xl font-bold mb-2 text-primary">Funcionalidades Clave</h4>
-                    <ul class="list-disc pl-5 space-y-2">
-                        <li><strong>Autoevaluación Adaptativa por Entorno:</strong> Check-ins clínicos diarios dinámicos que recalculan umbrales basales y biomarcadores según la gravedad y el entorno operativo (ISS, Luna, Marte, Tierra).</li>
-                        <li><strong>Centro de Control & Panel Médico (Flight Surgeon):</strong> Monitorización centralizada en tiempo real del estado de la tripulación mediante Server-Sent Events (SSE), telemetría agregada y gestión de protocolos de respuesta rápida.</li>
-                        <li><strong>Protocolos de Emergencia & SOS Offline:</strong> Activación inmediata de alertas de soporte vital y contingencias médicas accesible sin autenticación previa y operativa bajo desconexión total.</li>
-                        <li><strong>Experiencia de Usuario Háptica & Accesible:</strong> Interfaz mobile-first de alto contraste optimizada para pantallas táctiles bajo vibraciones, soporte multilenguaje contextual y diseño con tolerancia a errores cognitivos.</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h4 class="text-xl font-bold mb-2 text-primary">Tech Stack</h4>
-                    <div class="grid md:grid-cols-2 gap-4">
-                        <div>
-                            <h5 class="font-semibold mb-1">Frontend (Client-Side)</h5>
-                            <p class="text-sm">React 19, TypeScript, Vite, Tailwind CSS (Utility-first), React Router, TanStack Query, Lucide Icons, Canvas-Confetti.</p>
-                        </div>
-                        <div>
-                            <h5 class="font-semibold mb-1">Backend (Server-Side)</h5>
-                            <p class="text-sm">FastAPI, Python 3.12+, SQLModel, SQLite (WAL mode), Pydantic v2, SSE-Starlette.</p>
-                        </div>
-                        <div class="md:col-span-2">
-                            <h5 class="font-semibold mb-1">Infraestructura & DevOps</h5>
-                            <p class="text-sm">Docker & Docker Compose, Uvicorn, Vercel (Showcase & Demo mode), GitHub Actions (CI multi-job con validación de contrato OpenAPI/TS), Ruff, Pytest.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-surface-opt p-4 rounded-lg border border-border">
-                    <h4 class="text-lg font-bold mb-2 text-accent">Aspectos Destacados de Ingeniería</h4>
-                    <ul class="list-disc pl-5 space-y-2 text-sm">
-                        <li><strong>Filosofía Local-First & Zero-Data-Loss:</strong> Operación 100 % autónoma sin dependencia de nube ni CDNs, almacenamiento cliente en IndexedDB con outbox sincronizado y peticiones idempotentes vía UUIDs cliente.</li>
-                        <li><strong>Diseño Contract-First:</strong> API tipada de extremo a extremo gobernada por OpenAPI y sincronizada automáticamente hacia esquemas TypeScript y mocks sintéticos (types.gen.ts).</li>
-                        <li><strong>Simulador Temporal & Aislamiento Determinista:</strong> Reloj inyectable para pruebas de latencia en espacio profundo (demoras Tierra-Marte) y suite de datos de prueba médicos totalmente sintéticos.</li>
-                        <li><strong>Configuración desacoplada del código:</strong> Protocolos clínicos, umbrales y vocabulario ambiental gestionados de forma modular en esquemas JSON sin recompilación del motor.</li>
-                    </ul>
-                </div>
-            </div>
-        `,
-    },
-    {
-        id: 3,
-        title: 'Web Semantic Constellation',
-        titleEs: 'Web Semantic Constellation',
-        description: 'Advanced semantic search tool that transforms any website into an interactive real-time knowledge base using RAG.',
-        descriptionEs: 'Avanzada herramienta de búsqueda semántica que permite transformar cualquier sitio web en una base de conocimientos interactiva en tiempo real utilizando RAG.',
-        technologies: ['FastAPI', 'React', 'LangChain', 'Pinecone', 'FAISS', 'Groq', 'Llama 3'],
-        image: '/projects/web-rag.webp',
-        demoUrl: 'https://web-rag-git-main-albertosanzdevs-projects.vercel.app/',
-        githubUrl: 'https://github.com/AlbertoSanzAlonso/web-rag',
-        category: 'Backend',
-        details: `
-            <div class="space-y-6">
-                <p class="text-lg leading-relaxed">
-                    Web Semantic Constellation is an advanced semantic search tool that allows transforming any website into an interactive real-time knowledge base. Using RAG (Retrieval-Augmented Generation) architecture, the system "understands" the content of a URL and allows chatting with it with surgical precision.
-                </p>
-
-                <div>
-                    <h4 class="text-xl font-bold mb-2 text-primary">Key Features</h4>
-                    <ul class="list-disc pl-5 space-y-2">
-                        <li><strong>Dynamic Web-to-RAG Pipeline:</strong> Intelligent crawler capable of navigating, extracting, and segmenting content from any URL on demand for immediate vectorization.</li>
-                        <li><strong>Knowledge Nebula (Vector Visualization):</strong> Experimental interface that projects the latent space of the data onto an interactive 2D map (PCA), allowing the user to physically visualize how the AI organizes and retrieves information.</li>
-                        <li><strong>High-Performance AI (Multi-Provider):</strong> Seamless integration with state-of-the-art models from Groq (Llama 3), OpenAI, Gemini, and Anthropic.</li>
-                        <li><strong>Hybrid Persistence Engine:</strong> Intelligent storage system using Pinecone (Cloud) for global persistence or FAISS (Local) for lightweight deployments.</li>
-                        <li><strong>Instant Response Streaming:</strong> SSE (Server-Sent Events) implementation for a fluid, zero-latency conversational chat experience.</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h4 class="text-xl font-bold mb-2 text-primary">Tech Stack</h4>
-                    <div class="grid md:grid-cols-2 gap-4">
-                        <div>
-                            <h5 class="font-semibold mb-1">Frontend</h5>
-                            <p class="text-sm">React 18, TypeScript, Vite, Tailwind CSS, Framer Motion, Lucide React.</p>
-                        </div>
-                        <div>
-                            <h5 class="font-semibold mb-1">Backend</h5>
-                            <p class="text-sm">FastAPI (Python), LangChain, Beautiful Soup, NumPy.</p>
-                        </div>
-                        <div class="md:col-span-2">
-                            <h5 class="font-semibold mb-1">Infrastructure & AI</h5>
-                            <p class="text-sm">Pinecone Cloud, FAISS, FastEmbed, Groq (Llama 3), OpenAI, Gemini, Anthropic.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-surface-opt p-4 rounded-lg border border-border">
-                    <h4 class="text-lg font-bold mb-2 text-accent">Engineering Highlights</h4>
-                    <ul class="list-disc pl-5 space-y-2 text-sm">
-                        <li><strong>Memory-First Architecture:</strong> Designed for limited resource environments (512MB RAM) with Singleton patterns and aggressive GC.</li>
-                        <li><strong>Client-Side Mathematics:</strong> Efficient eigenvalue projection calculated with NumPy ( eigenvalue decomposition) to reduce dimensions from 1536 to 2.</li>
-                        <li><strong>Grounded AI:</strong> Advanced Prompt Engineering with strict context injection to eliminate hallucinations.</li>
-                    </ul>
-                </div>
-            </div>
-        `,
-        detailsEs: `
-            <div class="space-y-6">
-                <p class="text-lg leading-relaxed">
-                    Web Semantic Constellation es una avanzada herramienta de búsqueda semántica que permite transformar cualquier sitio web en una base de conocimientos interactiva en tiempo real. Utilizando arquitectura RAG (Retrieval-Augmented Generation), el sistema "entiende" el contenido de una URL y permite chatear con ella con una precisión quirúrgica.
-                </p>
-
-                <div>
-                    <h4 class="text-xl font-bold mb-2 text-primary">Funcionalidades Clave</h4>
-                    <ul class="list-disc pl-5 space-y-2">
-                        <li><strong>Dynamic Web-to-RAG Pipeline:</strong> Crawler inteligente capaz de navegar, extraer y segmentar contenido de cualquier URL bajo demanda para su inmediata vectorización.</li>
-                        <li><strong>Knowledge Nebula (Visualización Vectorial):</strong> Interfaz experimental que proyecta el espacio latente de los datos en un mapa 2D interactivo (PCA), permitiendo al usuario visualizar físicamente cómo la IA organiza y recupera la información.</li>
-                        <li><strong>IA de Alto Rendimiento (Multi-Provider):</strong> Integración fluida con modelos de última generación de Groq (Llama 3), OpenAI, Gemini y Anthropic.</li>
-                        <li><strong>Hybrid Persistence Engine:</strong> Sistema inteligente de almacenamiento que utiliza Pinecone (Cloud) para persistencia global o FAISS (Local) para despliegues ligeros.</li>
-                        <li><strong>Streaming de Respuesta Instantánea:</strong> Implementación de SSE (Server-Sent Events) para una experiencia de chat conversacional fluida y sin latencia.</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h4 class="text-xl font-bold mb-2 text-primary">Tech Stack</h4>
-                    <div class="grid md:grid-cols-2 gap-4">
-                        <div>
-                            <h5 class="font-semibold mb-1">Frontend (Client-Side)</h5>
-                            <p class="text-sm">React 18, TypeScript, Vite, Tailwind CSS, Framer Motion, Lucide React.</p>
-                        </div>
-                        <div>
-                            <h5 class="font-semibold mb-1">Backend (Server-Side)</h5>
-                            <p class="text-sm">FastAPI (Python), LangChain, Beautiful Soup, NumPy.</p>
-                        </div>
-                        <div class="md:col-span-2">
-                            <h5 class="font-semibold mb-1">Infraestructura & IA</h5>
-                            <p class="text-sm">Pinecone Cloud, FAISS, FastEmbed, Groq, OpenAI, Gemini, Anthropic, Render, Vercel.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-surface-opt p-4 rounded-lg border border-border">
-                    <h4 class="text-lg font-bold mb-2 text-accent">Aspectos Destacados de Ingeniería</h4>
-                    <ul class="list-disc pl-5 space-y-2 text-sm">
-                        <li><strong>Memory-First Architecture:</strong> Diseñado para entornos de recursos limitados (512MB RAM) con patrones Singleton y recolección de basura agresiva.</li>
-                        <li><strong>Matemática en el Cliente:</strong> Proyección de autovalores propia calculada con NumPy para reducir dimensiones de 1536 a 2 de forma ultra-eficiente.</li>
-                        <li><strong>Grounded AI (Inyección de Contexto):</strong> Prompt Engineering avanzado con inyección de contexto estricto para eliminar alucinaciones.</li>
                     </ul>
                 </div>
             </div>

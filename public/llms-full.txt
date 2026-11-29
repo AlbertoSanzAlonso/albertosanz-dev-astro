@@ -4,7 +4,7 @@
 > Website: https://albertosanz.dev
 > GitHub: https://github.com/AlbertoSanzAlonso/
 > LinkedIn: https://www.linkedin.com/in/alberto-sanz-dev/
-> Email: albertosanzdev@gmail.com
+> Email: info@albertosanz.dev
 
 ---
 
@@ -122,6 +122,6 @@ Alberto Sanz is a Full-Stack Developer specialized in Backend architecture, asyn
 - **Portfolio URL**: https://albertosanz.dev/
 - **Spanish Entry**: https://albertosanz.dev/
 - **English Entry**: https://albertosanz.dev/en
-- **Direct Email**: albertosanzdev@gmail.com
+- **Direct Email**: info@albertosanz.dev
 - **GitHub**: https://github.com/AlbertoSanzAlonso/
 - **LinkedIn**: https://www.linkedin.com/in/alberto-sanz-dev/

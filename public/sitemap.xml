@@ -16,6 +16,21 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://albertosanz.dev/en/projects/"/>
   </url>
   <url>
+    <loc>https://albertosanz.dev/blog/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albertosanz.dev/blog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albertosanz.dev/en/blog/"/>
+  </url>
+  <url>
+    <loc>https://albertosanz.dev/blog/arquitectura-agentes-ia-backend/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albertosanz.dev/blog/arquitectura-agentes-ia-backend/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albertosanz.dev/en/blog/arquitectura-agentes-ia-backend/"/>
+  </url>
+  <url>
+    <loc>https://albertosanz.dev/blog/optimizando-apis-fastapi-python/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albertosanz.dev/blog/optimizando-apis-fastapi-python/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albertosanz.dev/en/blog/optimizando-apis-fastapi-python/"/>
+  </url>
+  <url>
     <loc>https://albertosanz.dev/contact/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://albertosanz.dev/contact/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://albertosanz.dev/en/contact/"/>
@@ -34,6 +49,21 @@
     <loc>https://albertosanz.dev/en/projects/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://albertosanz.dev/projects/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://albertosanz.dev/en/projects/"/>
+  </url>
+  <url>
+    <loc>https://albertosanz.dev/en/blog/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albertosanz.dev/blog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albertosanz.dev/en/blog/"/>
+  </url>
+  <url>
+    <loc>https://albertosanz.dev/en/blog/arquitectura-agentes-ia-backend/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albertosanz.dev/blog/arquitectura-agentes-ia-backend/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albertosanz.dev/en/blog/arquitectura-agentes-ia-backend/"/>
+  </url>
+  <url>
+    <loc>https://albertosanz.dev/en/blog/optimizando-apis-fastapi-python/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albertosanz.dev/blog/optimizando-apis-fastapi-python/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albertosanz.dev/en/blog/optimizando-apis-fastapi-python/"/>
   </url>
   <url>
     <loc>https://albertosanz.dev/en/contact/</loc>

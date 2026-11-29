@@ -47,7 +47,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
                     from_name: formData.name,
                     from_email: formData.email,
                     message: formData.message,
-                    to_email: 'albertosanzdev@gmail.com',
+                    to_email: 'info@albertosanz.dev',
                 },
                 publicKey
             );

@@ -8,7 +8,7 @@
 - **Website**: https://albertosanz.dev
 - **GitHub**: https://github.com/AlbertoSanzAlonso/
 - **LinkedIn**: https://www.linkedin.com/in/alberto-sanz-dev/
-- **Email**: albertosanzdev@gmail.com
+- **Email**: info@albertosanz.dev
 - **Languages**: Spanish (Native), English (Professional)
 
 ## Core Technical Stack
