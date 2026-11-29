@@ -1,6 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <sitemap>
-    <loc>https://albertosanz.dev/sitemap-0.xml</loc>
-  </sitemap>
-</sitemapindex>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://albertosanz.dev/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albertosanz.dev/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albertosanz.dev/en/"/>
+  </url>
+  <url>
+    <loc>https://albertosanz.dev/about/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albertosanz.dev/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albertosanz.dev/en/about/"/>
+  </url>
+  <url>
+    <loc>https://albertosanz.dev/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albertosanz.dev/projects/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albertosanz.dev/en/projects/"/>
+  </url>
+  <url>
+    <loc>https://albertosanz.dev/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albertosanz.dev/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albertosanz.dev/en/contact/"/>
+  </url>
+  <url>
+    <loc>https://albertosanz.dev/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albertosanz.dev/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albertosanz.dev/en/"/>
+  </url>
+  <url>
+    <loc>https://albertosanz.dev/en/about/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albertosanz.dev/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albertosanz.dev/en/about/"/>
+  </url>
+  <url>
+    <loc>https://albertosanz.dev/en/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albertosanz.dev/projects/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albertosanz.dev/en/projects/"/>
+  </url>
+  <url>
+    <loc>https://albertosanz.dev/en/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albertosanz.dev/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albertosanz.dev/en/contact/"/>
+  </url>
+</urlset>

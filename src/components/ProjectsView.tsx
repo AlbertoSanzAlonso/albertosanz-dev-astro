@@ -85,7 +85,7 @@ function mapApiProject(p: ApiProject, existingFallback?: Project): Project {
     const category: 'Full Stack' | 'Backend' = p.category === 'backend' ? 'Backend' : 'Full Stack';
 
     return {
-        id: p.id,
+        id: existingFallback ? existingFallback.id : p.id,
         title: p.title,
         titleEs: existingFallback?.titleEs || p.title,
         description: existingFallback?.description || p.description,
@@ -129,7 +129,15 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({ lang }) => {
                     );
                     return mapApiProject(apiItem, fallback);
                 });
-                setProjectList(mapped);
+
+                // Only update if there is a real difference to prevent unneeded re-renders
+                const hasChanges =
+                    mapped.length !== fallbackProjects.length ||
+                    mapped.some((p, i) => p.title !== fallbackProjects[i]?.title);
+
+                if (hasChanges) {
+                    setProjectList(mapped);
+                }
             })
             .catch((err) => {
                 console.warn('Could not load live projects from admin, using fallback:', err);
@@ -153,11 +161,10 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({ lang }) => {
                     Backend
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {projectList.filter(p => p.category === 'Backend').map((project, index) => (
+                    {projectList.filter(p => p.category === 'Backend').map((project) => (
                         <div
                             key={project.id}
-                            className="group bg-surface rounded-lg overflow-hidden border border-border hover:border-primary transition-all duration-300 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-2 animate-fade-in flex flex-col"
-                            style={{ animationDelay: `${index * 100}ms` }}
+                            className="group bg-surface rounded-lg overflow-hidden border border-border hover:border-primary transition-all duration-300 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-2 flex flex-col"
                         >
                             {/* Project Image */}
                             <div className="relative h-48 bg-gradient-to-br from-primary/20 to-accent/20 overflow-hidden shrink-0">
@@ -246,11 +253,10 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({ lang }) => {
                     Full Stack
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {projectList.filter(p => p.category === 'Full Stack').map((project, index) => (
+                    {projectList.filter(p => p.category === 'Full Stack').map((project) => (
                         <div
                             key={project.id}
-                            className="group bg-surface rounded-lg overflow-hidden border border-border hover:border-primary transition-all duration-300 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-2 animate-fade-in flex flex-col"
-                            style={{ animationDelay: `${index * 100}ms` }}
+                            className="group bg-surface rounded-lg overflow-hidden border border-border hover:border-primary transition-all duration-300 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-2 flex flex-col"
                         >
                             {/* Project Image */}
                             <div className="relative h-48 bg-gradient-to-br from-primary/20 to-accent/20 overflow-hidden shrink-0">
