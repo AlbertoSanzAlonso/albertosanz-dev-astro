@@ -1,0 +1,127 @@
+# Alberto Sanz (albertosanzdev) - Comprehensive LLM Profile & Project Archive
+
+> Detailed technical documentation and engineering specifications for the portfolio and projects of Alberto Sanz, Full-Stack Developer & Backend/AI Engineer.
+> Website: https://albertosanz.dev
+> GitHub: https://github.com/AlbertoSanzAlonso/
+> LinkedIn: https://www.linkedin.com/in/alberto-sanz-dev/
+> Email: albertosanzdev@gmail.com
+
+---
+
+## 1. Professional Overview
+
+Alberto Sanz is a Full-Stack Developer specialized in Backend architecture, asynchronous data pipelines, and AI automations. He designs resilient systems using Python (FastAPI, Django), modern React, TypeScript, and vector databases, solving complex technical problems with clean, scalable, and maintainable solutions.
+
+### Technical Proficiencies:
+- **Languages**: Python (3.10+), TypeScript, JavaScript (ESNext), SQL, HTML5, CSS3/Tailwind CSS
+- **Backend Frameworks**: FastAPI, Django, Django REST Framework (DRF), Hono, Node.js
+- **Frontend Ecosystem**: React 18 & 19, Astro 5, Next.js, Vite, Tailwind CSS, Framer Motion, TanStack Query
+- **AI & Retrieval-Augmented Generation (RAG)**: LangChain, Llama-3 (Groq API), OpenAI API, Qdrant Vector DB, Pinecone, FAISS, Xenova client-side embeddings, n8n automations
+- **Databases & ORM**: PostgreSQL, Supabase, MySQL, MongoDB, MariaDB, SQLAlchemy, SQLModel
+- **DevOps, Cloud & Infrastructure**: Docker, Docker Compose, AWS, Vercel, Coolify, GitHub Actions (CI/CD), Server-Sent Events (SSE), WebSockets
+
+---
+
+## 2. In-Depth Project Specifications
+
+### Project 1: Arunachala Yoga Center
+- **Category**: Full Stack
+- **Live Demo**: https://www.yogayterapiasarunachala.es/
+- **Repository**: https://github.com/AlbertoSanzAlonso/arunachala_web
+- **Tech Stack**: React 18, TypeScript, FastAPI (Python), PostgreSQL, SQLAlchemy, OpenAI API, Qdrant Vector Store, n8n, Docker.
+- **Summary**: Comprehensive management platform and user experience for a wellness center, powered by AI.
+- **Key Features**:
+  - **AI RAG Chatbot**: Intelligent assistant powered by OpenAI, Qdrant vector database, and n8n workflows that uses Retrieval-Augmented Generation to answer specific queries regarding schedules, pricing, and center philosophy.
+  - **CMS & Admin Dashboard**: Secure JWT-authenticated administration portal to manage classes, therapies, blog articles, and users.
+  - **Dynamic Gallery**: Dedicated image management system with automated optimization and CDN caching.
+  - **Premium Visual Experience**: Modern responsive design with smooth Framer Motion animations.
+
+### Project 2: Duke Burger Web
+- **Category**: Full Stack / Real-Time Operations
+- **Live Demo**: https://dukeburger-sj.com
+- **Repository**: https://github.com/AlbertoSanzAlonso/duke_web
+- **Tech Stack**: Django 4.2+, Django REST Framework, React 18, TypeScript, PostgreSQL (Supabase), Server-Sent Events (SSE), Llama-3.3-70b (Groq API), Nominatim Geolocation, Coolify, Vercel.
+- **Summary**: High-performance digital solution designed for end-to-end management and operational modernization of a premium burger restaurant.
+- **Key Features**:
+  - **Duke Assist (RAG AI)**: Intelligent assistant powered by Llama-3.3-70b via Groq that uses RAG to extract live operational data from the database (inventory, orders, finances) and restaurant manuals.
+  - **Real-Time POS & Dashboard**: Order processing system utilizing Server-Sent Events (SSE) with exponential backoff reconnects and 15s heartbeats for live kitchen-to-admin synchronization without page reloads.
+  - **Intelligent Automated Logistics**: Delivery cost calculation via Nominatim GPS geolocation, distance validation, and automated zone pricing.
+  - **Sanitary Premium Aesthetics**: High-end brand identity with deep black and vibrant red themes, Bebas Neue typography, and fluid micro-interactions.
+
+### Project 3: Web Semantic Constellation (Web RAG)
+- **Category**: Backend / AI Architecture
+- **Live Demo**: https://web-rag-git-main-albertosanzdevs-projects.vercel.app/
+- **Repository**: https://github.com/AlbertoSanzAlonso/web-rag
+- **Tech Stack**: FastAPI, Python 3.11+, React, LangChain, Pinecone, FAISS, Groq (Llama 3), BeautifulSoup4.
+- **Summary**: Advanced semantic search and knowledge ingestion tool that transforms any public website into an interactive, real-time RAG conversational knowledge base.
+- **Key Features**:
+  - **Automated Web Scraping & Chunking**: Recursive web crawler with text sanitation, dynamic chunking, and metadata attribution.
+  - **Hybrid Vector Storage**: Dual indexing pipeline supporting both Pinecone cloud vector store and local FAISS indices.
+  - **Ultra-Fast LLM Inference**: Streaming responses via Groq-accelerated Llama-3 inference with citation tracking and source attribution.
+  - **Interactive Visual Constellation**: Force-directed semantic node graph mapping extracted concepts and query similarity.
+
+### Project 4: CECSA Pest Control Web
+- **Category**: Full Stack
+- **Live Demo**: https://cucarachasbarcelona.cat
+- **Repository**: https://github.com/AlbertoSanzAlonso/cucarachas_web
+- **Tech Stack**: React 19, TypeScript, Django, Django REST Framework, PostgreSQL, RTK Query, i18next, Framer Motion.
+- **Summary**: Specialized digital platform designed for technical pest control management in Barcelona and Catalunya.
+- **Key Features**:
+  - **Fast Lead Generation**: Emergency dispatch inquiry forms with automatic geographic routing and email/SMS alerts.
+  - **Bilingual Interface**: Native Spanish and Catalan multi-language support configured with dynamic i18n routing.
+  - **Optimized SEO for Local Search**: High-ranking technical pages for pest treatments across distinct municipalities.
+
+### Project 5: Me Lo Merezco
+- **Category**: Full Stack / E-Commerce
+- **Live Demo**: https://www.modasmelomerezco.es/
+- **Repository**: https://github.com/AlbertoSanzAlonso/me-lo-merezco
+- **Tech Stack**: React 19, TypeScript, Supabase (PostgreSQL + Auth + Storage), TanStack Query, Zustand, Xenova (Transformers.js), Groq.
+- **Summary**: Premium women's fashion e-commerce platform with client-side semantic vector search and serverless architecture.
+- **Key Features**:
+  - **Client-Side Semantic Search**: Uses Xenova Transformers.js embeddings directly in the browser to perform semantic product search without server costs.
+  - **Instant Filtering & Cart**: Ultra-responsive catalog powered by Zustand state management and TanStack Query optimistic updates.
+  - **Supabase Realtime**: Live stock synchronization and secure checkout workflows.
+
+### Project 6: Superpelu Hair Studio
+- **Category**: Full Stack / Single-Container Architecture
+- **Live Demo**: https://superpelubenalmadena.es
+- **Repository**: Private / Client Delivery
+- **Tech Stack**: React 19, TypeScript, Hono (Node.js runtime), PostgreSQL, OpenWA (WhatsApp Automation), Docker, Tailwind CSS.
+- **Summary**: All-in-one digital platform for a hair & beauty salon combining a public bilingual showcase website, internal staff agenda, appointments calendar, and automated WhatsApp reminder notifications in a single lightweight Docker container.
+- **Key Features**:
+  - **Single Docker Container Architecture**: Both frontend assets and Hono API server run in one lightweight container for minimal hosting overhead.
+  - **Automated WhatsApp Notifications**: Direct confirmation and reminder messaging using OpenWA integration.
+  - **Internal Booking & Customer History**: Staff calendar with real-time slot conflict resolution.
+
+### Project 7: GastroMenú Premium
+- **Category**: Full Stack / Serverless
+- **Live Demo**: https://gastrov4.vercel.app/
+- **Repository**: Private / Client Delivery
+- **Tech Stack**: React 19, TypeScript, Vite, Tailwind CSS, Cloudflare Workers, Supabase.
+- **Summary**: Immersive platform for an artisan manufacturer of custom luxury restaurant menu holders, lecterns, and hospitality leather goods, featuring a private secure CMS and high-performance public showcase.
+- **Key Features**:
+  - **Material & Finish Customizer**: Interactive 3D/canvas preview of custom leathers, embossing, and format options.
+  - **Edge-Cached Portfolio**: Assets distributed via Cloudflare Workers for sub-50ms global response times.
+  - **Role-Based Admin Panel**: Secure portal for updating seasonal collections, catalogs, and customer quotes.
+
+### Project 8: RUOK (R U OK?)
+- **Category**: Full Stack / Extreme Habitat Health Platform
+- **Live Demo**: https://ruok-nu.vercel.app/login
+- **Repository**: https://github.com/AlbertoSanzAlonso/ruok
+- **Tech Stack**: React 19, TypeScript, FastAPI, Python 3.12+, SQLModel, SSE-Starlette, IndexedDB (offline-first), Docker, Tailwind CSS.
+- **Summary**: Digital health assessment and crew wellbeing monitoring platform engineered specifically for isolated and extreme environments (International Space Station, Lunar/Martian bases) as well as terrestrial mission-critical teams.
+- **Key Features**:
+  - **Offline-First Resilience**: Full IndexedDB local storage synchronization ensuring zero data loss during mission communication blackouts.
+  - **Biometric & Psychometric Assessment Pipelines**: Standardized crew questionnaires, mood tracking, and anomaly detection algorithms.
+  - **Streaming Status Monitoring**: Real-time crew telemetry feeds using SSE-Starlette with automatic reconnection.
+
+---
+
+## 3. Contact & Connectivity
+
+- **Portfolio URL**: https://albertosanz.dev
+- **Spanish Entry**: https://albertosanz.dev/es
+- **English Entry**: https://albertosanz.dev/en
+- **Direct Email**: albertosanzdev@gmail.com
+- **GitHub**: https://github.com/AlbertoSanzAlonso/
+- **LinkedIn**: https://www.linkedin.com/in/alberto-sanz-dev/

@@ -1,0 +1,42 @@
+# Alberto Sanz (albertosanzdev)
+
+> Full-Stack Developer specialized in robust Backend architectures, Python (FastAPI, Django), React, and AI-powered automation solutions. Builds high-performance, real-world digital platforms with focus on speed, scalability, and clean engineering.
+
+## Developer Profile
+- **Name**: Alberto Sanz
+- **Role**: Full-Stack & Backend Developer / AI Solutions Engineer
+- **Website**: https://albertosanz.dev
+- **GitHub**: https://github.com/AlbertoSanzAlonso/
+- **LinkedIn**: https://www.linkedin.com/in/alberto-sanz-dev/
+- **Email**: albertosanzdev@gmail.com
+- **Languages**: Spanish (Native), English (Professional)
+
+## Core Technical Stack
+- **Backend**: Python, FastAPI, Django, Django REST Framework, Node.js, Hono, LangChain, Server-Sent Events (SSE)
+- **Frontend**: React 18 & 19, TypeScript, Astro, Next.js, Tailwind CSS, Framer Motion, HTML5, CSS3
+- **Databases & Vector Stores**: PostgreSQL, Supabase, MySQL, MongoDB, Qdrant, Pinecone, FAISS
+- **AI & Automations**: Retrieval-Augmented Generation (RAG), OpenAI API, Groq, Llama-3, n8n, LangChain
+- **DevOps & Infrastructure**: Docker, AWS, Vercel, Coolify, GitHub Actions, CI/CD
+
+## Featured Projects
+- [Arunachala Yoga Center](https://www.yogayterapiasarunachala.es/): Wellness management platform with AI RAG Chatbot (OpenAI + Qdrant + n8n) and private JWT CMS. Built with React, FastAPI, and PostgreSQL.
+- [Duke Burger Web](https://dukeburger-sj.com): High-performance digital ecosystem for a premium burger franchise with real-time SSE order management and RAG assistant (Llama-3.3 on Groq). Built with Django, React, and PostgreSQL.
+- [Web Semantic Constellation](https://web-rag-git-main-albertosanzdevs-projects.vercel.app/): Real-time website knowledge ingestion and semantic RAG search system using FastAPI, React, LangChain, Pinecone, and Groq.
+- [CECSA Pest Control Web](https://cucarachasbarcelona.cat): Specialized pest management platform in Barcelona using React 19, Django, PostgreSQL, and i18n.
+- [Me Lo Merezco](https://www.modasmelomerezco.es/): Premium e-commerce platform with hybrid semantic search and serverless architecture using React 19, TypeScript, Supabase, and Xenova embeddings.
+- [Superpelu Hair Studio](https://superpelubenalmadena.es): All-in-one salon platform combining public bilingual website, internal booking agenda, and automated WhatsApp notifications in a single Node/Hono container.
+- [GastroMenú Premium](https://gastrov4.vercel.app/): Immersive platform and secure CMS for custom hospitality menu covers using React 19, Cloudflare Workers, and Supabase.
+- [RUOK (R U OK?)](https://ruok-nu.vercel.app/login): Digital health self-assessment platform designed for extreme isolated habitats (ISS, Moon, Mars) and terrestrial critical environments. Built with FastAPI, SQLModel, SSE, and IndexedDB.
+
+## Website Navigation
+- [Inicio / Home (ES)](https://albertosanz.dev/es): Versión en español del portfolio.
+- [Home (EN)](https://albertosanz.dev/en): English version of the portfolio.
+- [Sobre Mí / About (ES)](https://albertosanz.dev/es/about): Perfil, habilidades técnicas y valores.
+- [About Me (EN)](https://albertosanz.dev/en/about): Background, technical capabilities, and philosophy.
+- [Proyectos / Projects (ES)](https://albertosanz.dev/es/projects): Catálogo interactivo de proyectos Full-Stack y Backend.
+- [Projects (EN)](https://albertosanz.dev/en/projects): Full project catalog with live demos and repositories.
+- [Contacto / Contact (ES)](https://albertosanz.dev/es/contact): Formulario de contacto y canales de comunicación.
+- [Contact (EN)](https://albertosanz.dev/en/contact): Direct contact form and social channels.
+
+## Full LLM Documentation
+- [Comprehensive Project Details](https://albertosanz.dev/llms-full.txt): Detailed architecture, tech stacks, and engineering highlights for all projects.

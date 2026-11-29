@@ -7,6 +7,14 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
+      filter: (page) => {
+        try {
+          const url = new URL(page);
+          return url.pathname !== '/' && url.pathname !== '';
+        } catch {
+          return true;
+        }
+      },
       i18n: {
         defaultLocale: 'es',
         locales: {
