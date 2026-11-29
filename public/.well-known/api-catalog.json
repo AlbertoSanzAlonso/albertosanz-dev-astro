@@ -1,0 +1,49 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://albertosanz.dev/.well-known/api-catalog",
+      "item": [
+        {
+          "href": "https://albertosanz.dev/llms.txt",
+          "type": "text/plain",
+          "title": "LLM Context and Project Manifest"
+        },
+        {
+          "href": "https://albertosanz.dev/llms-full.txt",
+          "type": "text/plain",
+          "title": "Full LLM Developer Dossier"
+        },
+        {
+          "href": "https://albertosanz.dev/.well-known/ai-catalog.json",
+          "type": "application/json",
+          "title": "Agentic Resource Discovery (ARD) Catalog"
+        },
+        {
+          "href": "https://albertosanz.dev/.well-known/mcp.json",
+          "type": "application/json",
+          "title": "MCP Server Card"
+        },
+        {
+          "href": "https://albertosanz.dev/.well-known/agent.json",
+          "type": "application/json",
+          "title": "A2A Agent Card"
+        }
+      ]
+    },
+    {
+      "anchor": "https://albertosanz.dev/",
+      "service-desc": [
+        {
+          "href": "https://albertosanz.dev/llms-full.txt",
+          "type": "text/plain"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://albertosanz.dev/projects",
+          "type": "text/html"
+        }
+      ]
+    }
+  ]
+}

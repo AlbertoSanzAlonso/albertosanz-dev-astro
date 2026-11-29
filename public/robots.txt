@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://albertosanz.dev/sitemap.xml
 Sitemap: https://albertosanz.dev/sitemap-index.xml
+Agentmap: https://albertosanz.dev/.well-known/ai-catalog.json

@@ -1,0 +1,69 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "identifier": "albertosanz.dev",
+    "displayName": "albertosanzdev"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:albertosanz.dev:llms:context",
+      "displayName": "LLM Context Manifest",
+      "type": "text/plain",
+      "url": "https://albertosanz.dev/llms.txt",
+      "description": "Standardized markdown manifest for LLMs describing developer bio, technical skills, and project links.",
+      "representativeQueries": [
+        "Who is Alberto Sanz?",
+        "What are Alberto Sanz's developer skills?",
+        "What technologies does albertosanzdev use?"
+      ]
+    },
+    {
+      "identifier": "urn:air:albertosanz.dev:llms:full",
+      "displayName": "Full LLM Developer Dossier",
+      "type": "text/plain",
+      "url": "https://albertosanz.dev/llms-full.txt",
+      "description": "Exhaustive developer portfolio dossier with architecture breakdowns for all projects.",
+      "representativeQueries": [
+        "Show me all projects built by Alberto Sanz",
+        "Technical architecture of Alberto Sanz's apps",
+        "Full resume and dossier of Alberto Sanz"
+      ]
+    },
+    {
+      "identifier": "urn:air:albertosanz.dev:mcp:server-card",
+      "displayName": "MCP Server Card",
+      "type": "application/mcp-server-card+json",
+      "url": "https://albertosanz.dev/.well-known/mcp.json",
+      "description": "Model Context Protocol (MCP) server card declaring remote tools and endpoints.",
+      "representativeQueries": [
+        "Connect to Alberto Sanz's MCP server",
+        "MCP tool discovery for albertosanz.dev",
+        "Model Context Protocol capabilities of albertosanzdev"
+      ]
+    },
+    {
+      "identifier": "urn:air:albertosanz.dev:agent:card",
+      "displayName": "A2A Agent Card",
+      "type": "application/agent-card+json",
+      "url": "https://albertosanz.dev/.well-known/agent.json",
+      "description": "A2A compliant Agent Card defining identity, skills, and delegation capabilities.",
+      "representativeQueries": [
+        "Talk to Alberto Sanz portfolio agent",
+        "Query Alberto Sanz agent skills",
+        "A2A agent delegation for Alberto Sanz"
+      ]
+    },
+    {
+      "identifier": "urn:air:albertosanz.dev:api:catalog",
+      "displayName": "RFC 9727 API Catalog",
+      "type": "application/linkset+json",
+      "url": "https://albertosanz.dev/.well-known/api-catalog",
+      "description": "Standardized RFC 9727 linkset catalog pointing to all machine-readable contracts and APIs.",
+      "representativeQueries": [
+        "Discover APIs for albertosanz.dev",
+        "RFC 9727 linkset catalog for albertosanz.dev",
+        "API contracts for Alberto Sanz portfolio"
+      ]
+    }
+  ]
+}

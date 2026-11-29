@@ -1,0 +1,17 @@
+{
+  "name": "dev.albertosanz.mcp",
+  "version": "1.0.0",
+  "description": "Model Context Protocol server card for Alberto Sanz (albertosanzdev) portfolio, technical profile, and projects.",
+  "url": "https://albertosanz.dev",
+  "transports": [
+    {
+      "type": "http",
+      "url": "https://albertosanz.dev/llms.txt"
+    }
+  ],
+  "capabilities": {
+    "tools": true,
+    "resources": true,
+    "prompts": false
+  }
+}

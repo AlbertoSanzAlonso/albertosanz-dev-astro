@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0",
+  "humanReadableId": "albertosanzdev/portfolio-agent",
+  "agentVersion": "1.0.0",
+  "name": "Alberto Sanz Portfolio Agent",
+  "description": "Autonomous portfolio and technical profile agent for Alberto Sanz, Full-Stack Developer specializing in Python, Django, FastAPI, React, and AI Automations.",
+  "url": "https://albertosanz.dev",
+  "provider": {
+    "name": "Alberto Sanz",
+    "url": "https://albertosanz.dev",
+    "support_contact": "albertosanzdev@gmail.com"
+  },
+  "capabilities": {
+    "a2aVersion": "1.0",
+    "supportedMessageParts": [
+      "text"
+    ]
+  },
+  "skills": [
+    {
+      "id": "portfolio.query_profile",
+      "name": "Query Developer Profile",
+      "description": "Returns bio, tech stack, and background for Alberto Sanz.",
+      "tags": [
+        "developer",
+        "backend",
+        "fullstack",
+        "ai"
+      ]
+    },
+    {
+      "id": "portfolio.list_projects",
+      "name": "List Projects",
+      "description": "Returns showcased software projects and architectural details.",
+      "tags": [
+        "projects",
+        "react",
+        "python",
+        "fastapi"
+      ]
+    }
+  ]
+}
