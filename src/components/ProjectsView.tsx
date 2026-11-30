@@ -130,14 +130,9 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({ lang }) => {
                     return mapApiProject(apiItem, fallback);
                 });
 
-                // Only update if there is a real difference to prevent unneeded re-renders
-                const hasChanges =
-                    mapped.length !== fallbackProjects.length ||
-                    mapped.some((p, i) => p.title !== fallbackProjects[i]?.title);
-
-                if (hasChanges) {
-                    setProjectList(mapped);
-                }
+                // Always apply live data: comparing only titles ignored edits to
+                // URLs, descriptions, images, etc.
+                setProjectList(mapped);
             })
             .catch((err) => {
                 console.warn('Could not load live projects from admin, using fallback:', err);
