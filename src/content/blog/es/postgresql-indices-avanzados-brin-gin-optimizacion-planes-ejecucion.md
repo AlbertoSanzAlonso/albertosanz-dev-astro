@@ -4,9 +4,9 @@ description: "Explora los índices avanzados BRIN y GIN en PostgreSQL y cómo op
 pubDate: 2026-11-29
 author: "Alberto Sanz"
 authorRole: "Full-Stack Developer | Backend & IA"
-tags: ["PostgreSQL", "Índices", "Rendimiento", "Optimización", "Backend"]
+tags: ["PostgreSQL","Índices","Rendimiento","Optimización","Backend"]
 featured: false
-image: "/solo asanzdev transparente.webp"
+image: "https://www.albertosanz.dev/solo%20asanzdev%20transparente.webp"
 imageAlt: "PostgreSQL: Índices avanzados (BRIN, GIN) y optimización de planes de ejecución"
 ---
 
