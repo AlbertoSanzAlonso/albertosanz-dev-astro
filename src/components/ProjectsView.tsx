@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { projects as fallbackProjects, type Project } from '../config/projects';
 import { fetchLiveProjects } from '../utils/projects';
 import Modal from './Modal';
@@ -19,6 +20,7 @@ interface ProjectsViewProps {
 
 export const ProjectsView: React.FC<ProjectsViewProps> = ({ lang, initialProjects }) => {
     const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+    const [previewImage, setPreviewImage] = useState<{ src: string; alt: string } | null>(null);
     const [projectList, setProjectList] = useState<Project[]>(
         initialProjects && initialProjects.length > 0 ? initialProjects : fallbackProjects
     );
@@ -43,46 +45,75 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({ lang, initialProject
         };
     }, []);
 
+    useEffect(() => {
+        if (!previewImage) return;
+        const prevOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') setPreviewImage(null);
+        };
+        window.addEventListener('keydown', handleKeyDown);
+
+        return () => {
+            document.body.style.overflow = prevOverflow || 'unset';
+            window.removeEventListener('keydown', handleKeyDown);
+        };
+    }, [previewImage]);
+
     const getProjectDetails = (project: Project) => {
         return isEs ? project.detailsEs : project.details;
     };
 
     const renderProjectCard = (project: Project) => {
         const hasDetails = Boolean(project.details || project.detailsEs);
+        const projectTitle = isEs ? project.titleEs : project.title;
 
         return (
             <div
                 key={project.id}
-                role={hasDetails ? 'button' : undefined}
-                tabIndex={hasDetails ? 0 : undefined}
-                onClick={() => hasDetails && setSelectedProject(project)}
-                onKeyDown={(e) => {
-                    if (hasDetails && (e.key === 'Enter' || e.key === ' ')) {
-                        e.preventDefault();
-                        setSelectedProject(project);
-                    }
-                }}
-                className={`group bg-surface rounded-lg overflow-hidden border border-border hover:border-primary transition-all duration-300 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-1.5 flex flex-col text-left ${
-                    hasDetails ? 'cursor-pointer' : ''
-                }`}
+                className="group bg-surface rounded-lg overflow-hidden border border-border hover:border-primary transition-all duration-300 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-1.5 flex flex-col"
             >
-                {/* Project Image */}
-                <div className="relative h-24 bg-gradient-to-br from-primary/20 to-accent/20 overflow-hidden shrink-0">
+                {/* Project Image - Click to enlarge */}
+                <button
+                    type="button"
+                    onClick={() => setPreviewImage({ src: project.image, alt: projectTitle })}
+                    aria-label={isEs ? `Ampliar imagen de ${projectTitle}` : `Enlarge ${projectTitle} image`}
+                    className="relative h-24 w-full bg-gradient-to-br from-primary/20 to-accent/20 overflow-hidden shrink-0 cursor-zoom-in block focus:outline-none"
+                >
                     <img
                         src={project.image}
-                        alt={project.title}
+                        alt={projectTitle}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                         loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-background/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                </div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <span className="p-1.5 rounded-full bg-background/80 text-text border border-border/80 shadow">
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+                            </svg>
+                        </span>
+                    </div>
+                </button>
 
                 {/* Project Content */}
                 <div className="p-3 flex flex-col flex-1">
                     <div className="mb-1.5">
-                        <h3 className="text-sm sm:text-base font-bold text-text mb-0.5 group-hover:text-primary transition-colors line-clamp-1">
-                            {isEs ? project.titleEs : project.title}
-                        </h3>
+                        {hasDetails ? (
+                            <button
+                                type="button"
+                                onClick={() => setSelectedProject(project)}
+                                className="text-left w-full cursor-pointer focus:outline-none"
+                            >
+                                <h3 className="text-sm sm:text-base font-bold text-text mb-0.5 hover:text-primary group-hover:text-primary transition-colors line-clamp-1">
+                                    {projectTitle}
+                                </h3>
+                            </button>
+                        ) : (
+                            <h3 className="text-sm sm:text-base font-bold text-text mb-0.5 transition-colors line-clamp-1">
+                                {projectTitle}
+                            </h3>
+                        )}
                         <p className="text-text-secondary text-xs leading-snug line-clamp-2">
                             {isEs ? project.descriptionEs : project.description}
                         </p>
@@ -90,10 +121,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({ lang, initialProject
                         {hasDetails && (
                             <button
                                 type="button"
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    setSelectedProject(project);
-                                }}
+                                onClick={() => setSelectedProject(project)}
                                 className="text-primary text-[11px] font-medium mt-1 hover:underline flex items-center gap-1 cursor-pointer"
                             >
                                 + {moreInfoLabel}
@@ -124,7 +152,6 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({ lang, initialProject
                             href={project.demoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
                             className="flex-1 flex items-center justify-center gap-1.5 px-2.5 py-1 bg-primary text-white rounded-md text-xs font-medium hover:bg-primary/90 transition-colors"
                         >
                             <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -136,7 +163,6 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({ lang, initialProject
                             href={project.githubUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
                             className="flex items-center justify-center px-2.5 py-1 border border-border hover:border-primary text-text hover:text-primary rounded-md transition-colors"
                             aria-label="GitHub"
                         >
@@ -272,6 +298,36 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({ lang, initialProject
                     />
                 </Modal>
             )}
+
+            {/* Lightbox for Enlarged Project Image */}
+            {previewImage &&
+                createPortal(
+                    <div
+                        className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 animate-fade-in"
+                        onClick={() => setPreviewImage(null)}
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label={previewImage.alt}
+                    >
+                        <button
+                            type="button"
+                            onClick={() => setPreviewImage(null)}
+                            aria-label={isEs ? 'Cerrar imagen' : 'Close image'}
+                            className="absolute top-4 right-4 p-2 rounded-full bg-surface/90 text-text hover:text-primary border border-border transition-colors cursor-pointer"
+                        >
+                            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                        <img
+                            src={previewImage.src}
+                            alt={previewImage.alt}
+                            onClick={(e) => e.stopPropagation()}
+                            className="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl border border-border"
+                        />
+                    </div>,
+                    document.body
+                )}
         </div>
     );
 };
