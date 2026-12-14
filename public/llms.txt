@@ -22,7 +22,7 @@
 - [Arunachala Yoga Center](https://www.yogayterapiasarunachala.es/): Wellness management platform with AI RAG Chatbot (OpenAI + Qdrant + n8n) and private JWT CMS. Built with React, FastAPI, and PostgreSQL.
 - [Duke Burger Web](https://dukeburger-sj.com): High-performance digital ecosystem for a premium burger franchise with real-time SSE order management and RAG assistant (Llama-3.3 on Groq). Built with Django, React, and PostgreSQL.
 - [Web Semantic Constellation](https://web-rag-git-main-albertosanzdevs-projects.vercel.app/): Real-time website knowledge ingestion and semantic RAG search system using FastAPI, React, LangChain, Pinecone, and Groq.
-- [CECSA Pest Control Web](https://cucarachasbarcelona.cat): Specialized pest management platform in Barcelona using React 19, Django, PostgreSQL, and i18n.
+- [CECSA Pest Control Web](https://cucarachas-web.vercel.app/): Specialized pest management platform in Barcelona using React 19, Django, PostgreSQL, and i18n.
 - [Me Lo Merezco](https://www.modasmelomerezco.es/): Premium e-commerce platform with hybrid semantic search and serverless architecture using React 19, TypeScript, Supabase, and Xenova embeddings.
 - [Superpelu Hair Studio](https://superpelubenalmadena.es): All-in-one salon platform combining public bilingual website, internal booking agenda, and automated WhatsApp notifications in a single Node/Hono container.
 - [GastroMenú Premium](https://gastrov4.vercel.app/): Immersive platform and secure CMS for custom hospitality menu covers using React 19, Cloudflare Workers, and Supabase.

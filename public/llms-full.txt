@@ -62,7 +62,7 @@ Alberto Sanz is a Full-Stack Developer specialized in Backend architecture, asyn
 
 ### Project 4: CECSA Pest Control Web
 - **Category**: Full Stack
-- **Live Demo**: https://cucarachasbarcelona.cat
+- **Live Demo**: https://cucarachas-web.vercel.app/
 - **Repository**: https://github.com/AlbertoSanzAlonso/cucarachas_web
 - **Tech Stack**: React 19, TypeScript, Django, Django REST Framework, PostgreSQL, RTK Query, i18next, Framer Motion.
 - **Summary**: Specialized digital platform designed for technical pest control management in Barcelona and Catalunya.

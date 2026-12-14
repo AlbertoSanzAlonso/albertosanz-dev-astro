@@ -86,7 +86,7 @@ function mapApiProject(p: ApiProject, existingFallback?: Project): Project {
 
     return {
         id: existingFallback ? existingFallback.id : p.id,
-        title: p.title,
+        title: existingFallback?.title || p.title,
         titleEs: existingFallback?.titleEs || p.title,
         description: existingFallback?.description || p.description,
         descriptionEs: p.description,
@@ -125,6 +125,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({ lang }) => {
                     const fallback = fallbackProjects.find(
                         (fb) =>
                             fb.title.toLowerCase() === apiItem.title.toLowerCase() ||
+                            fb.titleEs.toLowerCase() === apiItem.title.toLowerCase() ||
                             (apiItem.slug && fb.demoUrl?.includes(apiItem.slug))
                     );
                     return mapApiProject(apiItem, fallback);

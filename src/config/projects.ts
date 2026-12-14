@@ -16,6 +16,108 @@ export interface Project {
 
 export const projects: Project[] = [
     {
+        id: 9,
+        title: 'Pepa Fuentes · Tarot & Reiki',
+        titleEs: 'Pepa Fuentes · Tarot y Reiki',
+        description: 'Digital holistic services and booking platform for Tarot consultations (online and in-person), Reiki sessions, and workshops, featuring a geo-aware SSR engine that adapts pricing, currencies, timezones, and payment methods by visitor country.',
+        descriptionEs: 'Pepa Fuentes · Tarot y Reiki es una plataforma web digital de servicios holísticos y reservas diseñada para consultas de Tarot (online y presenciales en Alhaurín de la Torre), sesiones presenciales de Reiki y gestión de talleres formativos. El proyecto combina una estética editorial e inmersiva con un motor SSR geolocalizado que adapta automáticamente tarifas, divisas, franjas horarias y métodos de pago según el país de procedencia del visitante.',
+        technologies: ['Astro 5', 'Astro SSR', 'Tailwind CSS v4', 'TypeScript', 'Redsys', 'Node.js crypto', 'Vercel'],
+        image: 'https://admin.albertosanz.dev/api/projects/0450cf0b-6c68-47b4-a25c-88105c70b4be/image',
+        demoUrl: 'https://pepafuentes-tarot-reiki.vercel.app/',
+        githubUrl: '#',
+        category: 'Full Stack',
+        details: `
+            <div class="space-y-6">
+                <p class="text-lg leading-relaxed">
+                    Pepa Fuentes · Tarot & Reiki is a digital holistic services and booking web platform designed for Tarot consultations (online and in-person in Alhaurín de la Torre), in-person Reiki sessions, and training workshop management. The project combines an immersive editorial aesthetic with a geo-aware SSR engine that automatically adapts pricing, currencies, time slots, and payment methods based on the visitor's country.
+                </p>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Key Features</h4>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Geo-Located Pricing & Currencies:</strong> Server-side automatic country detection via the <code>x-vercel-ip-country</code> header (with a manual <code>?country=XX</code> selector for VPN or testing) that adapts pricing between Spain and international markets (Latin America and the US), calculates indicative local currency equivalents (ARS, MXN, COP, PEN, CLP, UYU, USD), and adjusts visible payment methods (Bizum, Card, PayPal, and Bank Transfer in Spain; Card and PayPal only outside Spain).</li>
+                        <li><strong>Booking Engine & Automatic Timezone Conversion:</strong> Interactive booking widget with service and modality selection, 14-day calendar (excluding Sundays), automatic 15-minute buffers between sessions, configurable minimum lead time (4h online, 24h in-person), and real-time conversion of Europe/Madrid time slots to the browser's local timezone via <code>Intl.DateTimeFormat</code>.</li>
+                        <li><strong>Interactive 3D Oracle & Editorial Experience:</strong> Interactive Tarot card reading with 3D animation, biographical storytelling, informational sections, and visual design backed by self-hosted typography and responsive watermarks.</li>
+                        <li><strong>Services Catalog, Workshops & Legal Notices:</strong> Modular management of Tarot consultations (1h and 30 min), in-person Reiki sessions (75 min), 2027 monthly workshop cycle (The Journey of the 6 Arcana), FAQs, and contextual tax notices (such as the legal notice for card payments in Argentina).</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Tech Stack</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h5 class="font-semibold mb-1">Frontend (Client-Side)</h5>
+                            <p class="text-sm">Astro 5, Tailwind CSS v4, @tailwindcss/vite, TypeScript, HTML/CSS, Vanilla JavaScript, Intl.DateTimeFormat.</p>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-1">Backend (Server-Side)</h5>
+                            <p class="text-sm">Astro SSR, @astrojs/vercel, @astrojs/node, Node.js crypto, Redsys (3DES-CBC + HMAC-SHA256), open.er-api.com.</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <h5 class="font-semibold mb-1">Infrastructure & DevOps</h5>
+                            <p class="text-sm">Vercel, Vite, Self-hosted woff2 fonts, AI-Ready well-known endpoints.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-surface-opt p-4 rounded-lg border border-border">
+                    <h4 class="text-lg font-bold mb-2 text-accent">Engineering Highlights</h4>
+                    <ul class="list-disc pl-5 space-y-2 text-sm">
+                        <li><strong>Geo-Aware SSR & Exchange Rate Resilience:</strong> Per-request server-side rendering to resolve country, pricing, and payment methods before first paint, backed by a 12-hour in-memory cache for EUR rates and automatic fallback to reference values if the external API is unreachable.</li>
+                        <li><strong>Semantic Discovery & AI-Ready Standards:</strong> Structured exposure of the site and its catalog for agents and integrations via <code>llms.txt</code>, <code>/.well-known/ai-catalog.json</code>, <code>/.well-known/agent.json</code>, <code>/.well-known/api-catalog</code> (<code>application/linkset+json</code>), <code>/.well-known/mcp/server-card.json</code>, and HTTP Link headers configured in <code>vercel.json</code> and <code>Layout.astro</code>.</li>
+                        <li><strong>Performance & Critical Load Optimization:</strong> Automatic stylesheet inlining (<code>inlineStylesheets: 'always'</code>), preloading of self-hosted woff2 fonts (Cormorant Garamond and Plus Jakarta Sans), WebP images with adaptive srcset, and zero heavy client-side framework bundles.</li>
+                        <li><strong>Decoupled Business Logic & Payment Gateway Readiness:</strong> Clean separation between catalog (<code>src/data/catalog.ts</code>), regional pricing rules (<code>src/lib/geoPricing.ts</code>), currency conversion (<code>src/lib/exchangeRates.ts</code>), and cryptographic parameter and signature generation for Redsys Virtual POS (<code>src/lib/redsys.ts</code>).</li>
+                    </ul>
+                </div>
+            </div>
+        `,
+        detailsEs: `
+            <div class="space-y-6">
+                <p class="text-lg leading-relaxed">
+                    Pepa Fuentes · Tarot y Reiki es una plataforma web digital de servicios holísticos y reservas diseñada para consultas de Tarot (online y presenciales en Alhaurín de la Torre), sesiones presenciales de Reiki y gestión de talleres formativos. El proyecto combina una estética editorial e inmersiva con un motor SSR geolocalizado que adapta automáticamente tarifas, divisas, franjas horarias y métodos de pago según el país de procedencia del visitante.
+                </p>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Funcionalidades Clave</h4>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Tarificación y Divisas Geolocalizadas:</strong> Detección automática del país en servidor mediante la cabecera <code>x-vercel-ip-country</code> (con selector manual <code>?country=XX</code> para VPN o pruebas) que adapta las tarifas entre España y mercados internacionales (Latinoamérica y EE. UU.), calcula equivalentes orientativos en moneda local (ARS, MXN, COP, PEN, CLP, UYU, USD) y ajusta los métodos de pago visibles (Bizum, Tarjeta, PayPal y Transferencia en España; solo Tarjeta y PayPal fuera de España).</li>
+                        <li><strong>Motor de Reservas & Conversión Horaria Automática:</strong> Widget interactivo de reservas con selección de servicio, modalidad, calendario de 14 días (excluyendo domingos), descansos automáticos de 15 minutos entre sesiones, antelación mínima configurable (4 h online, 24 h presencial) y conversión en tiempo real de las franjas de Europe/Madrid a la zona horaria local del navegador mediante <code>Intl.DateTimeFormat</code>.</li>
+                        <li><strong>Oráculo Interactivo 3D & Experiencia Editorial:</strong> Tirada interactiva de cartas del Tarot con animación 3D, narrativa biográfica, secciones informativas y diseño visual apoyado en tipografías autoalojadas y marcas de agua responsivas.</li>
+                        <li><strong>Catálogo de Servicios, Talleres & Avisos Legales:</strong> Gestión modular de consultas de Tarot (1 h y 30 min), sesiones de Reiki presencial (75 min), ciclo de talleres mensuales 2027 (El Viaje de los 6 Arcanos), preguntas frecuentes (FAQs) y avisos fiscales contextuales (como el aviso legal para pagos con tarjeta en Argentina).</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Tech Stack</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h5 class="font-semibold mb-1">Frontend (Client-Side)</h5>
+                            <p class="text-sm">Astro 5, Tailwind CSS v4, @tailwindcss/vite, TypeScript, HTML/CSS, Vanilla JavaScript, Intl.DateTimeFormat.</p>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-1">Backend (Server-Side)</h5>
+                            <p class="text-sm">Astro SSR, @astrojs/vercel, @astrojs/node, Node.js crypto, Redsys (3DES-CBC + HMAC-SHA256), open.er-api.com.</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <h5 class="font-semibold mb-1">Infraestructura & DevOps</h5>
+                            <p class="text-sm">Vercel, Vite, tipografías woff2 autoalojadas, endpoints well-known AI-Ready.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-surface-opt p-4 rounded-lg border border-border">
+                    <h4 class="text-lg font-bold mb-2 text-accent">Aspectos Destacados de Ingeniería</h4>
+                    <ul class="list-disc pl-5 space-y-2 text-sm">
+                        <li><strong>SSR Geo-Aware & Resiliencia de Tipos de Cambio:</strong> Renderizado en servidor por petición para resolver país, tarifa y métodos de pago antes del primer pintado, apoyado por una caché en memoria de 12 horas sobre tasas EUR y respaldo automático a valores de referencia si la API externa no responde.</li>
+                        <li><strong>Descubrimiento Semántico & Estándares AI-Ready:</strong> Exposición estructurada del sitio y su catálogo para agentes e integraciones mediante <code>llms.txt</code>, <code>/.well-known/ai-catalog.json</code>, <code>/.well-known/agent.json</code>, <code>/.well-known/api-catalog</code> (<code>application/linkset+json</code>), <code>/.well-known/mcp/server-card.json</code> y cabeceras HTTP Link configuradas en <code>vercel.json</code> y <code>Layout.astro</code>.</li>
+                        <li><strong>Rendimiento & Carga Crítica Optimizada:</strong> Inlineado automático de hojas de estilo (<code>inlineStylesheets: 'always'</code>), precarga (preload) de tipografías woff2 autoalojadas (Cormorant Garamond y Plus Jakarta Sans), imágenes WebP con srcset adaptativo y ausencia de bundles pesados de frameworks en cliente.</li>
+                        <li><strong>Lógica de Negocio Desacoplada & Preparada para Pasarela Bancaria:</strong> Separación clara entre catálogo (<code>src/data/catalog.ts</code>), reglas de precios regionales (<code>src/lib/geoPricing.ts</code>), conversión de divisas (<code>src/lib/exchangeRates.ts</code>) y generación criptográfica de parámetros y firmas para TPV Virtual Redsys (<code>src/lib/redsys.ts</code>).</li>
+                    </ul>
+                </div>
+            </div>
+        `,
+    },
+    {
         id: 8,
         title: 'RUOK (R U OK?)',
         titleEs: 'RUOK (R U OK?)',
@@ -425,7 +527,7 @@ export const projects: Project[] = [
         descriptionEs: 'Plataforma digital técnica diseñada para la gestión especializada y el control de plagas en el área de Barcelona y Catalunya.',
         technologies: ['React 19', 'Django', 'PostgreSQL', 'RTK Query', 'i18next', 'Framer Motion'],
         image: '/projects/ceca-pest-control.webp',
-        demoUrl: 'https://cucarachasbarcelona.cat',
+        demoUrl: 'https://cucarachas-web.vercel.app/',
         githubUrl: 'https://github.com/AlbertoSanzAlonso/cucarachas_web',
         category: 'Full Stack',
         details: `
