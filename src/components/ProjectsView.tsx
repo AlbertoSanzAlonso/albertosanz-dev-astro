@@ -79,10 +79,18 @@ function buildDetailsHtml(p: ApiProject, isEs: boolean): string {
     `;
 }
 
+const CATEGORY_MAP: Record<ApiProject['category'], Project['category']> = {
+    frontend: 'Frontend',
+    backend: 'Backend',
+    fullstack: 'Full Stack',
+};
+
+const CATEGORIES: Project['category'][] = ['Full Stack', 'Frontend', 'Backend'];
+
 function mapApiProject(p: ApiProject, existingFallback?: Project): Project {
     const rawImage = p.imageUrl || '/projects/code_placeholder.webp';
     const image = rawImage.startsWith('/api/') ? `${ADMIN_URL}${rawImage}` : rawImage;
-    const category: 'Full Stack' | 'Backend' = p.category === 'backend' ? 'Backend' : 'Full Stack';
+    const category = CATEGORY_MAP[p.category] || 'Full Stack';
 
     return {
         id: existingFallback ? existingFallback.id : p.id,
@@ -107,6 +115,7 @@ interface ProjectsViewProps {
 export const ProjectsView: React.FC<ProjectsViewProps> = ({ lang }) => {
     const [selectedProject, setSelectedProject] = useState<Project | null>(null);
     const [projectList, setProjectList] = useState<Project[]>(fallbackProjects);
+    const [activeCategory, setActiveCategory] = useState<Project['category']>('Full Stack');
 
     const isEs = lang === 'es';
     const demoLabel = isEs ? 'Demo en Vivo' : 'Live Demo';
@@ -234,29 +243,63 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({ lang }) => {
         </div>
     );
 
+    const filteredProjects = projectList.filter((p) => p.category === activeCategory);
+
     return (
         <div>
-            {/* Full Stack Section */}
-            <div className="mb-12">
-                <h2 className="text-2xl font-bold text-text mb-5 flex items-center gap-3">
-                    <span className="w-7 h-1 bg-accent rounded" />
-                    Full Stack
-                </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-                    {projectList.filter(p => p.category === 'Full Stack').map(renderProjectCard)}
+            {/* Category Toggle */}
+            <div className="flex justify-center mb-6">
+                <div
+                    role="tablist"
+                    aria-label={isEs ? 'Categorías de proyectos' : 'Project categories'}
+                    className="inline-flex items-center p-1 rounded-lg bg-surface border border-border gap-1"
+                >
+                    {CATEGORIES.map((cat) => {
+                        const isActive = activeCategory === cat;
+                        const count = projectList.filter((p) => p.category === cat).length;
+                        return (
+                            <button
+                                key={cat}
+                                type="button"
+                                role="tab"
+                                aria-selected={isActive}
+                                onClick={() => setActiveCategory(cat)}
+                                className={`px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
+                                    isActive
+                                        ? 'bg-primary text-white shadow-sm'
+                                        : 'text-text-secondary hover:text-text hover:bg-background/50'
+                                }`}
+                            >
+                                <span>{cat}</span>
+                                <span
+                                    className={`text-[11px] px-1.5 py-0.5 rounded-full leading-none ${
+                                        isActive
+                                            ? 'bg-white/20 text-white'
+                                            : 'bg-border/60 text-text-secondary'
+                                    }`}
+                                >
+                                    {count}
+                                </span>
+                            </button>
+                        );
+                    })}
                 </div>
             </div>
 
-            {/* Backend Section */}
-            <div>
-                <h2 className="text-2xl font-bold text-text mb-5 flex items-center gap-3">
-                    <span className="w-7 h-1 bg-primary rounded" />
-                    Backend
-                </h2>
+            {/* Filtered Projects Grid */}
+            {filteredProjects.length > 0 ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-                    {projectList.filter(p => p.category === 'Backend').map(renderProjectCard)}
+                    {filteredProjects.map(renderProjectCard)}
                 </div>
-            </div>
+            ) : (
+                <div className="text-center py-12 bg-surface/50 rounded-lg border border-border">
+                    <p className="text-text-secondary text-sm">
+                        {isEs
+                            ? `No hay proyectos publicados en ${activeCategory} todavía.`
+                            : `No ${activeCategory} projects published yet.`}
+                    </p>
+                </div>
+            )}
 
             {/* Modal for Details */}
             {selectedProject && (

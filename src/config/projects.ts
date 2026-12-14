@@ -11,7 +11,7 @@ export interface Project {
     githubUrl: string;
     details?: string;
     detailsEs?: string;
-    category: 'Full Stack' | 'Backend';
+    category: 'Full Stack' | 'Frontend' | 'Backend';
 }
 
 export const projects: Project[] = [
