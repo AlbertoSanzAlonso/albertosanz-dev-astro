@@ -23,7 +23,7 @@ export const projects: Project[] = [
         descriptionEs: 'Plataforma digital de coparentalidad, planificación de custodia y gestión de manutención diseñada para eliminar la ambigüedad y el seguimiento manual entre progenitores separados o divorciados.',
         technologies: ['React 19', 'Vite', 'Node.js', 'PostgreSQL (Neon)', 'Vercel', 'Nodemailer', 'Node crypto'],
         image: '/projects/custodiapp.png',
-        demoUrl: '#',
+        demoUrl: 'https://custodiapp.online',
         githubUrl: '#',
         category: 'Full Stack',
         details: `
