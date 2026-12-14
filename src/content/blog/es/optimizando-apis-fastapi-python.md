@@ -4,10 +4,10 @@ description: "Técnicas probadas para exprimir el rendimiento de tus endpoints: 
 pubDate: 2026-11-20
 author: "Alberto Sanz"
 authorRole: "Full-Stack Developer | Backend & IA"
-tags: ["FastAPI", "Python", "Backend", "Rendimiento", "Redis"]
+tags: ["FastAPI","Python","Backend","Rendimiento","Redis"]
 featured: true
-image: "/solo asanzdev transparente.webp"
-imageAlt: "Optimizando FastAPI y Python"
+image: "https://www.albertosanz.dev/solo%20asanzdev%20transparente.webp"
+imageAlt: "Optimizando APIs con FastAPI y Python: De 100ms a 12ms de latencia"
 ---
 
 Cuando construimos APIs modernas con **FastAPI**, es fácil dar por hecho que la velocidad viene dada por defecto gracias a Starlette y Pydantic. Sin embargo, en escenarios de producción con alta concurrencia, las malas prácticas de I/O bloqueante y la sobrecarga de serialización pueden degradar drásticamente los tiempos de respuesta.
@@ -32,8 +32,8 @@ Si ejecutas código síncrono dentro de una corrutina, ningún otro cliente podr
 
 ### La solución:
 
-1. Usa clientes HTTP nativamente asíncronos como `httpx` o `aiohttp`.
-2. Si dependes de una librería síncrona sin alternativa async, define la función como `def` normal (FastAPI la ejecutará en un threadpool separado) o envuélvela con `run_in_threadpool`:
+Usa clientes HTTP nativamente asíncronos como `httpx` o `aiohttp`.
+Si dependes de una librería síncrona sin alternativa async, define la función como `def` normal (FastAPI la ejecutará en un threadpool separado) o envuélvela con `run_in_threadpool`:
 
 ```python
 # ✅ CORRECTO: Usando cliente asíncrono
@@ -53,38 +53,44 @@ async def get_data():
 FastAPI en sus versiones recientes utiliza **Pydantic v2**, cuyo núcleo (`pydantic-core`) está escrito en Rust. Las mejoras de rendimiento oscilan entre **5x y 20x** en validación y serialización de JSON.
 
 Para aprovechar esto al máximo:
+
 - Evita usar `.dict()` (obsoleto). Usa `.model_dump()` o `.model_dump_json()`.
 - Especifica siempre `response_model` para que FastAPI filtre los campos de forma eficiente y compile el serializador una sola vez en el inicio del servidor.
 
 ```python
 from pydantic import BaseModel, ConfigDict
 
-class ItemResponse(BaseModel):
-    id: int
-    title: str
-    price: float
-    
+class UserOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
+    
+    id: int
+    username: str
+    email: str
+    is_active: bool
+
+@app.get("/users/{user_id}", response_model=UserOut)
+async def get_user(user_id: int, db: AsyncSession = Depends(get_db)):
+    user = await db.get(User, user_id)
+    return user
 ```
 
 ---
 
-## 3. Connection Pooling en PostgreSQL con SQLAlchemy 2.0 / asyncpg
+## 3. Connection Pooling y transacciones ligeras con SQLAlchemy 2.0 (Async)
 
-Crear y destruir conexiones TCP a la base de datos en cada petición añade un overhead de entre 15ms y 40ms.
+El coste de abrir y autenticar una nueva conexión TCP a Postgres en cada request puede añadir **20ms-50ms** por petición.
 
-Utilizar el driver `asyncpg` junto con un pool de conexiones dimensionado adecuadamente mantiene las conexiones activas y listas para reutilizarse:
+Configura adecuadamente el pool con `create_async_engine`:
 
 ```python
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
 
-DATABASE_URL = "postgresql+asyncpg://user:pass@localhost:5432/mydb"
-
 engine = create_async_engine(
     DATABASE_URL,
+    echo=False,
     pool_size=20,
     max_overflow=10,
-    pool_timeout=30,
+    pool_pre_ping=True,
     pool_recycle=1800,
 )
 
@@ -109,7 +115,7 @@ redis_client = redis.from_url("redis://localhost:6379", decode_responses=True)
 async def get_item(item_id: str):
     cache_key = f"item:{item_id}"
     
-    # 1. Intentar leer de Redis
+    # 1. Comprobar caché
     cached = await redis_client.get(cache_key)
     if cached:
         return json.loads(cached)
