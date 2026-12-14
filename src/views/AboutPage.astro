@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import SectionHeader from '../components/SectionHeader.astro';
 import { useTranslations, type Lang } from '../i18n/utils';
 
 interface Props {
@@ -28,18 +29,9 @@ const metaDesc =
 ---
 
 <Layout title={metaTitle} description={metaDesc} lang={lang}>
-  <div class="min-h-[calc(100vh-5rem)] flex flex-col justify-start pt-3 sm:pt-4 lg:pt-6 pb-8 sm:pb-12">
+  <div class="min-h-[calc(100vh-4rem)] flex flex-col justify-start pt-6 sm:pt-7 pb-8 sm:pb-12">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-      <!-- Header -->
-      <div class="text-center mb-6 lg:mb-8 animate-fade-in">
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-text mb-2 tracking-tight">
-          {t('about.title')}
-        </h1>
-        <p class="text-text-secondary text-sm sm:text-base lg:text-lg max-w-2xl mx-auto">
-          {t('about.description')}
-        </p>
-        <div class="w-20 h-1 bg-gradient-to-r from-primary to-accent mx-auto mt-3"></div>
-      </div>
+      <SectionHeader title={t('about.title')} subtitle={t('about.description')} />
 
       <!-- Main Skills & Photo Integrated Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-8 items-center">
