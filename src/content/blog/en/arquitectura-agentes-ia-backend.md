@@ -1,69 +1,69 @@
 ---
-title: "AI Agent Architecture in the Backend: Moving Beyond Simple Chatbots"
-description: "How to design resilient backend systems where language models execute tools, orchestrate workflows, and enforce security boundaries."
+title: "AI Agent Architecture in the Backend: Beyond the Simple Chatbot"
+description: "How to design robust backend systems where language models execute tools, process autonomous workflows, and respect security boundaries."
 pubDate: 2026-11-25
 author: "Alberto Sanz"
 authorRole: "Full-Stack Developer | Backend & AI"
-tags: ["AI", "LLMs", "Python", "Architecture", "Automation"]
+tags: ["IA","LLMs","Python","Arquitectura","Automatización"]
 featured: false
-image: "/solo asanzdev transparente.webp"
-imageAlt: "AI Agent Architecture in Backend"
+image: "https://www.albertosanz.dev/solo%20asanzdev%20transparente.webp"
+imageAlt: "AI Agent Architecture in the Backend: Beyond the Simple Chatbot"
 ---
 
-Over the past two years, the bulk of AI implementations were restricted to chat windows answering user prompts. However, the true commercial payoff resides in **autonomous agentic systems**: models capable of reasoning, selecting and invoking tools, querying internal data stores, and executing deterministic real-world actions.
+During the past two years, most AI deployments have been limited to chatbots that return text in a chat window. However, the true business value lies in **autonomous agent systems**: models that reason, choose which tools to call, access databases, and execute deterministic actions in the real world.
 
-Building these systems for mission-critical production requires treating the LLM not as a mysterious magic box, but as a non-deterministic component enclosed within a disciplined software architecture.
+Building these systems for production requires treating the LLM not as a magical oracle, but as a nondeterministic component within a solid, observable backend architecture with strict security boundaries.
 
 ---
 
-## 1. The Function Calling / Tool Calling Pattern
+## 1. The ReAct Loop (Reason + Act)
 
-To allow an LLM to interact safely with a backend service, it must never output raw arbitrary code. Instead, it must return strictly validated schemas (via JSON Schema or Pydantic).
+At its core, a backend agent operates under a three‑phase successive loop:
 
-The execution loop consists of four stages:
-1. **Contract Definition:** We expose available functions accompanied by strict type hints and docstrings.
-2. **Model Reasoning:** The LLM decides if a tool is required and generates structured arguments in JSON.
-3. **Controlled Execution:** Our backend intercepts the tool call, enforces authorization checks, and executes the target function.
-4. **Result Feedback:** The function's output is fed back into the context window for the model to synthesize the final response or plan the next action.
+1. **Observation**: The agent receives the user's initial input and the current context state.
+2. **Reasoning (Thought)**: The model generates an internal explanation of what to do next.
+3. **Action (Action / Tool Call)**: The model decides to call a typed function (OpenAPI / Function Calling) with specific arguments in JSON.
+
+This cycle repeats until the model determines it has completed the objective or reaches a maximum iteration limit (*guardrail* against infinite loops).
+
+---
+
+## 2. Strict Definition of Tools (Function Calling)
+
+Never trust the LLM to return free‑form text if you expect your backend to process the result. Define strict tool contracts using **Pydantic v2** schemas:
 
 ```python
 from pydantic import BaseModel, Field
 
-class SearchCustomersTool(BaseModel):
-    """Tool to search customers by name or unique identifier."""
-    query: str = Field(description="Customer name or substring to search for")
-    limit: int = Field(default=5, le=20, description="Maximum number of records to return")
+class RefundOrderArgs(BaseModel):
+    order_id: str = Field(description="Identificador único del pedido en formato ORD-XXXX")
+    amount_cents: int = Field(gt=0, description="Cantidad a reembolsar en céntimos de euro")
+    reason: str = Field(description="Motivo justificado del reembolso")
 
-def execute_search_customers(tool_input: SearchCustomersTool):
-    # Query database via SQLAlchemy / Async ORM
-    return db.query(Customer).filter(Customer.name.ilike(f"%{tool_input.query}%")).limit(tool_input.limit).all()
+tools = [
+    {
+        "type": "function",
+        "function": {
+            "name": "refund_order",
+            "description": "Ejecuta un reembolso directo a través de Stripe para un pedido existente.",
+            "parameters": RefundOrderArgs.model_json_schema(),
+        }
+    }
+]
 ```
 
 ---
 
-## 2. Sandboxing and Security Guardrails
+## 3. Containment Guardrails and Permissions
 
-An autonomous agent should never possess unchecked access to destructive actions (`DELETE`, balance transfers, unverified bulk emails).
+Agents should not have unlimited access to critical operations:
 
-Key production safeguards:
-- **Principle of Least Privilege:** Provide each tool exclusively with the minimal credentials required.
-- **Human-in-the-Loop (Approval Gates):** When an operation exceeds a predefined risk threshold, pause execution, persist state into PostgreSQL, and notify a human operator via webhooks or dashboard.
-- **Strict Iteration Caps & Timeouts:** A faulty reasoning loop can quickly rack up hundreds of dollars in API tokens. Always enforce a hard ceiling on execution steps (e.g. max 5 iterations).
-
----
-
-## 3. State Persistence and Long-Term Memory
-
-Unlike ephemeral scripts, backend agents often manage long-lived conversations or asynchronous workflows spanning hours or days.
-
-- **Short-Term Memory:** Immediate context window holding the current session history and tool invocation records.
-- **Long-Term Memory:** Semantic vector retrieval (via pgvector, Chroma, or Qdrant) to recall user preferences or domain knowledge on demand.
-- **Event-Driven Architecture:** Decouple agent tasks using asynchronous queues (Redis Streams, Celery, RabbitMQ) to prevent blocking incoming HTTP requests.
+- **Human-in-the-Loop (HITL)**: Irreversible operations (such as transferring funds or deleting records) must generate a pending action that requires human approval via webhook and a `requires_approval` status.
+- **Token and cost limits**: Set a maximum budget per session to avoid runaway costs from recursive loops.
+- **Idempotency**: All tools invoked by agents must accept an idempotency UUID to tolerate network retries without duplicating side effects.
 
 ---
 
-## What's Next
+## Conclusion
 
-Pairing disciplined Python/FastAPI backends with structured AI agents unlocks reliable automation for complex multi-step workflows that historically demanded hours of manual effort.
-
-In upcoming articles, we'll dive deeper into LangGraph orchestration, automated agent eval pipelines, and token-streaming optimizations.
+The future of software development is not about replacing the backend with AI, but about augmenting the backend with flexible reasoning engines that execute reliable and predictable tools. Designing agents as structured microservices is the key to moving AI from prototype to real production environments.
