@@ -16,6 +16,108 @@ export interface Project {
 
 export const projects: Project[] = [
     {
+        id: 10,
+        title: 'CustodiApp',
+        titleEs: 'CustodiApp',
+        description: 'Digital co-parenting, custody scheduling, and child-support management platform built to eliminate ambiguity and manual tracking between separated or divorced parents.',
+        descriptionEs: 'Plataforma digital de coparentalidad, planificación de custodia y gestión de manutención diseñada para eliminar la ambigüedad y el seguimiento manual entre progenitores separados o divorciados.',
+        technologies: ['React 19', 'Vite', 'Node.js', 'PostgreSQL (Neon)', 'Vercel', 'Nodemailer', 'Node crypto'],
+        image: '/projects/custodiapp.png',
+        demoUrl: '#',
+        githubUrl: '#',
+        category: 'Full Stack',
+        details: `
+            <div class="space-y-6">
+                <p class="text-lg leading-relaxed">
+                    CustodiApp is a digital co-parenting, custody scheduling, and child-support management platform built to eliminate ambiguity, miscommunication, and manual tracking between separated or divorced parents. It replaces scattered messages and spreadsheets with a shared, auditable source of truth where custody rules, schedule swaps, daily notes, and support payments are mutually validated and synchronized across both parents' devices.
+                </p>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Key Features</h4>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Rule-Based Custody Calendar:</strong> Automated weekly custody distribution, alternating weekends anchored to a configurable reference date, Spanish national holidays (with optional weekend-bridging rules), school-day indicators, and annual alternating vacation periods (Summer, Easter, Christmas).</li>
+                        <li><strong>Dual-Approval Governance:</strong> Custody change requests (with compensation tracking or direct day swaps) and family rule updates require explicit approval from both parents (<code>me</code> and <code>mom</code> roles) before being applied to the shared calendar.</li>
+                        <li><strong>Child Support & Expense Ledger:</strong> Payment tracking with concept, amount, status (Paid / Pending), receiver confirmation (<code>confirmed_by_receiver</code>), yearly filtering, and CSV/JSON export.</li>
+                        <li><strong>Daily Notes, Photos & Event Reminders:</strong> Per-day annotations and photo attachments for pickups, medical appointments, and shared family events, backed by email notifications.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Tech Stack</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h5 class="font-semibold mb-1">Frontend (Client-Side)</h5>
+                            <p class="text-sm">React 19, Vite, JavaScript (ES Modules), Custom CSS, Fetch API Client (<code>src/lib/api.js</code>).</p>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-1">Backend (Server-Side)</h5>
+                            <p class="text-sm">Node.js Serverless Functions (<code>/api/auth.js</code>, <code>/api/family.js</code>, <code>/api/data.js</code>, <code>/api/send-email.js</code>), Neon Serverless PostgreSQL (<code>@neondatabase/serverless</code>), Nodemailer, Node crypto.</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <h5 class="font-semibold mb-1">Database & Infrastructure</h5>
+                            <p class="text-sm">PostgreSQL (Neon), Vercel Serverless Functions, <code>localStorage</code> persistence & offline-only mode (<code>VITE_OFFLINE_ONLY</code>), SMTP (<code>smtp.dondominio.com</code>).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-surface-opt p-4 rounded-lg border border-border">
+                    <h4 class="text-lg font-bold mb-2 text-accent">Engineering Highlights</h4>
+                    <ul class="list-disc pl-5 space-y-2 text-sm">
+                        <li><strong>End-to-End Family Isolation & Tokenized Pairing:</strong> Every database query in <code>/api/data.js</code> and <code>/api/family.js</code> is scoped by the authenticated user's <code>family_id</code> membership. Parents link accounts via single-use UUID invitation tokens (<code>?invite=&lt;token&gt;</code>) that automatically bind the second parent's role (<code>me</code> / <code>mom</code>) to the shared family workspace.</li>
+                        <li><strong>Zero-Dependency Custom Auth & Crypto:</strong> Authentication in <code>api/_lib/auth.js</code> implements <code>scrypt</code> password hashing with per-user salts, constant-time <code>timingSafeEqual</code> verification, and stateless HMAC-SHA256 JWTs—plus 1-hour expiring <code>password_resets</code> tokens delivered via SMTP.</li>
+                        <li><strong>Dual-Layer Sync & Offline Resilience:</strong> <code>src/App.jsx</code> maintains an immediate local state in <code>localStorage</code> (supporting full offline operation when <code>VITE_OFFLINE_ONLY=true</code>) while continuously reconciling <code>custody_days</code>, <code>change_requests</code>, <code>payments</code>, and <code>families.settings</code> against PostgreSQL on mount, window focus, and 20-second active-tab polling.</li>
+                        <li><strong>Relational Schema Connected to Mutual-Consent Workflows:</strong> The PostgreSQL schema (<code>db/schema.sql</code>) models dual-party state directly at the data layer (<code>approved_me</code> / <code>approved_mom</code> on <code>change_requests</code>, <code>pending_settings</code> JSONB on <code>families</code>, and <code>confirmed_by_receiver</code> on <code>payments</code>), ensuring neither parent can unilaterally alter agreed custody terms or financial records.</li>
+                    </ul>
+                </div>
+            </div>
+        `,
+        detailsEs: `
+            <div class="space-y-6">
+                <p class="text-lg leading-relaxed">
+                    CustodiApp es una plataforma digital de coparentalidad, planificación de custodia y gestión de pensión alimenticia diseñada para eliminar la ambigüedad, los malentendidos y el seguimiento manual entre progenitores separados o divorciados. Sustituye mensajes dispersos y hojas de cálculo por una fuente única de verdad auditable donde las reglas de custodia, los intercambios de días, las notas diarias y los pagos de manutención se validan mutuamente y se sincronizan entre los dispositivos de ambos progenitores.
+                </p>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Funcionalidades Clave</h4>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Calendario de Custodia Basado en Reglas:</strong> Distribución semanal automatizada, fines de semana alternos anclados a una fecha de referencia configurable, festivos nacionales españoles (con reglas opcionales de puente con el fin de semana), indicadores de días lectivos y periodos vacacionales anuales alternos (Verano, Semana Santa y Navidad).</li>
+                        <li><strong>Gobernanza de Doble Aprobación:</strong> Las solicitudes de cambio de custodia (con seguimiento de compensación o intercambio directo de días) y las actualizaciones de reglas familiares requieren la aprobación explícita de ambos progenitores (roles <code>me</code> y <code>mom</code>) antes de aplicarse al calendario compartido.</li>
+                        <li><strong>Libro de Manutención y Gastos:</strong> Seguimiento de pagos con concepto, importe, estado (Pagado / Pendiente), confirmación del receptor (<code>confirmed_by_receiver</code>), filtrado anual y exportación a CSV/JSON.</li>
+                        <li><strong>Notas Diarias, Fotografías y Recordatorios de Eventos:</strong> Anotaciones por día y adjuntos fotográficos para recogidas, citas médicas y eventos familiares compartidos, respaldados por notificaciones por correo electrónico.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-2 text-primary">Tech Stack</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h5 class="font-semibold mb-1">Frontend (Client-Side)</h5>
+                            <p class="text-sm">React 19, Vite, JavaScript (ES Modules), CSS personalizado, cliente Fetch API (<code>src/lib/api.js</code>).</p>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-1">Backend (Server-Side)</h5>
+                            <p class="text-sm">Node.js Serverless Functions (<code>/api/auth.js</code>, <code>/api/family.js</code>, <code>/api/data.js</code>, <code>/api/send-email.js</code>), Neon Serverless PostgreSQL (<code>@neondatabase/serverless</code>), Nodemailer, Node crypto.</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <h5 class="font-semibold mb-1">Base de Datos e Infraestructura</h5>
+                            <p class="text-sm">PostgreSQL (Neon), Vercel Serverless Functions, persistencia en <code>localStorage</code> y modo offline (<code>VITE_OFFLINE_ONLY</code>), SMTP (<code>smtp.dondominio.com</code>).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-surface-opt p-4 rounded-lg border border-border">
+                    <h4 class="text-lg font-bold mb-2 text-accent">Aspectos Destacados de Ingeniería</h4>
+                    <ul class="list-disc pl-5 space-y-2 text-sm">
+                        <li><strong>Aislamiento Familiar End-to-End y Emparejamiento por Token:</strong> Cada consulta en <code>/api/data.js</code> y <code>/api/family.js</code> está acotada por la pertenencia <code>family_id</code> del usuario autenticado. Los progenitores vinculan sus cuentas mediante tokens de invitación UUID de un solo uso (<code>?invite=&lt;token&gt;</code>) que asignan automáticamente el rol del segundo progenitor (<code>me</code> / <code>mom</code>) al espacio familiar compartido.</li>
+                        <li><strong>Autenticación y Criptografía Propia Sin Dependencias:</strong> La autenticación en <code>api/_lib/auth.js</code> implementa hashing de contraseñas con <code>scrypt</code> y salts por usuario, verificación en tiempo constante con <code>timingSafeEqual</code> y JWTs HMAC-SHA256 stateless, además de tokens <code>password_resets</code> con expiración de 1 hora enviados por SMTP.</li>
+                        <li><strong>Sincronización en Doble Capa y Resiliencia Offline:</strong> <code>src/App.jsx</code> mantiene un estado local inmediato en <code>localStorage</code> (soportando operación 100 % offline con <code>VITE_OFFLINE_ONLY=true</code>) mientras reconcilia continuamente <code>custody_days</code>, <code>change_requests</code>, <code>payments</code> y <code>families.settings</code> contra PostgreSQL al montar, al enfocar la ventana y mediante polling cada 20 segundos en pestaña activa.</li>
+                        <li><strong>Esquema Relacional Conectado a Flujos de Consentimiento Mutuo:</strong> El esquema PostgreSQL (<code>db/schema.sql</code>) modela el estado bipartito directamente en la capa de datos (<code>approved_me</code> / <code>approved_mom</code> en <code>change_requests</code>, <code>pending_settings</code> JSONB en <code>families</code> y <code>confirmed_by_receiver</code> en <code>payments</code>), garantizando que ninguno de los progenitores pueda alterar unilateralmente los términos de custodia ni los registros financieros.</li>
+                    </ul>
+                </div>
+            </div>
+        `,
+    },
+    {
         id: 9,
         title: 'Pepa Fuentes · Tarot & Reiki',
         titleEs: 'Pepa Fuentes · Tarot y Reiki',
