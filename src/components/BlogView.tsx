@@ -58,14 +58,14 @@ export const BlogView: React.FC<BlogViewProps> = ({
   }, [posts, selectedTag, searchQuery]);
 
   return (
-    <div class="space-y-10">
+    <div class="space-y-5">
       {/* Search & Tag Filter Controls */}
-      <div class="bg-surface/60 border border-border rounded-2xl p-6 sm:p-8 backdrop-blur-sm shadow-xl space-y-6">
+      <div class="bg-surface/60 border border-border rounded-xl p-3.5 sm:p-4 backdrop-blur-sm shadow-lg space-y-3">
         {/* Search Bar */}
         <div class="relative max-w-2xl mx-auto">
-          <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-text-secondary">
+          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-text-secondary">
             <svg
-              class="w-5 h-5"
+              class="w-4 h-4"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -83,16 +83,16 @@ export const BlogView: React.FC<BlogViewProps> = ({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={translations.searchPlaceholder}
-            class="w-full pl-11 pr-10 py-3.5 bg-background border border-border rounded-xl text-text placeholder-text-secondary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all text-sm sm:text-base"
+            class="w-full pl-10 pr-9 py-2 bg-background border border-border rounded-lg text-text placeholder-text-secondary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all text-sm"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-text-secondary hover:text-text cursor-pointer"
+              class="absolute inset-y-0 right-0 pr-3 flex items-center text-text-secondary hover:text-text cursor-pointer"
               aria-label="Clear search"
             >
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
@@ -100,13 +100,13 @@ export const BlogView: React.FC<BlogViewProps> = ({
         </div>
 
         {/* Tag Pills */}
-        <div class="flex flex-wrap items-center justify-center gap-2 pt-2">
+        <div class="flex flex-wrap items-center justify-center gap-1.5">
           <button
             type="button"
             onClick={() => setSelectedTag(null)}
-            class={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer border ${
+            class={`px-2.5 py-1 rounded-full text-xs font-medium transition-all duration-200 cursor-pointer border ${
               selectedTag === null
-                ? 'bg-primary text-white border-primary shadow-md shadow-primary/20 scale-105'
+                ? 'bg-primary text-white border-primary shadow-sm shadow-primary/20'
                 : 'bg-surface hover:bg-border text-text-secondary hover:text-text border-border'
             }`}
           >
@@ -120,9 +120,9 @@ export const BlogView: React.FC<BlogViewProps> = ({
                 key={tag}
                 type="button"
                 onClick={() => setSelectedTag(isSelected ? null : tag)}
-                class={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer border flex items-center space-x-1.5 ${
+                class={`px-2.5 py-1 rounded-full text-xs font-medium transition-all duration-200 cursor-pointer border flex items-center space-x-1.5 ${
                   isSelected
-                    ? 'bg-primary text-white border-primary shadow-md shadow-primary/20 scale-105'
+                    ? 'bg-primary text-white border-primary shadow-sm shadow-primary/20'
                     : 'bg-surface hover:bg-border text-text-secondary hover:text-text border-border'
                 }`}
               >
