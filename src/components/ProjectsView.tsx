@@ -121,6 +121,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({ lang }) => {
             })
             .then((apiItems: ApiProject[]) => {
                 if (!isMounted || !Array.isArray(apiItems) || apiItems.length === 0) return;
+                const matchedFallbacks = new Set<Project>();
                 const mapped = apiItems.map((apiItem) => {
                     const fallback = fallbackProjects.find(
                         (fb) =>
@@ -128,12 +129,14 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({ lang }) => {
                             fb.titleEs.toLowerCase() === apiItem.title.toLowerCase() ||
                             (apiItem.slug && fb.demoUrl?.includes(apiItem.slug))
                     );
+                    if (fallback) matchedFallbacks.add(fallback);
                     return mapApiProject(apiItem, fallback);
                 });
 
-                // Always apply live data: comparing only titles ignored edits to
-                // URLs, descriptions, images, etc.
-                setProjectList(mapped);
+                const localOnlyProjects = fallbackProjects.filter((fb) => !matchedFallbacks.has(fb));
+
+                // Always apply live data while preserving local-only projects not yet in admin
+                setProjectList([...localOnlyProjects, ...mapped]);
             })
             .catch((err) => {
                 console.warn('Could not load live projects from admin, using fallback:', err);
