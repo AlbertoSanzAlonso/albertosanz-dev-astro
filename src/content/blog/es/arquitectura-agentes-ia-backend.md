@@ -4,66 +4,66 @@ description: "Cómo diseñar sistemas backend robustos donde los modelos de leng
 pubDate: 2026-11-25
 author: "Alberto Sanz"
 authorRole: "Full-Stack Developer | Backend & IA"
-tags: ["IA", "LLMs", "Python", "Arquitectura", "Automatización"]
+tags: ["IA","LLMs","Python","Arquitectura","Automatización"]
 featured: false
-image: "/solo asanzdev transparente.webp"
-imageAlt: "Arquitectura de Agentes de IA en Backend"
+image: "https://www.albertosanz.dev/solo%20asanzdev%20transparente.webp"
+imageAlt: "Arquitectura de Agentes de IA en el Backend: Más allá del simple Chatbot"
 ---
 
 Durante los últimos dos años, la mayoría de implementaciones de Inteligencia Artificial se limitaban a chatbots que responden texto en una ventana de chat. Sin embargo, el verdadero valor empresarial reside en los **sistemas de agentes autónomos**: modelos que razonan, eligen qué herramientas llamar, acceden a bases de datos y ejecutan acciones deterministas en el mundo real.
 
-Construir estos sistemas para producción requiere tratar al LLM no como un oráculo mágico, sino como un componente no determinista dentro de una arquitectura de software disciplinada.
+Construir estos sistemas para producción requiere tratar al LLM no como un oráculo mágico, sino como un componente no determinista dentro de una arquitectura backend sólida, observable y con límites de seguridad estrictos.
 
 ---
 
-## 1. El paradigma de Function Calling / Tool Calling
+## 1. El bucle ReAct (Reason + Act)
 
-Para que un LLM interactúe de forma segura con un backend, no debe generar código arbitrario, sino devolver esquemas estructurados de llamada a funciones validados mediante esquemas JSON (como Pydantic).
+En su núcleo, un agente backend opera bajo un bucle de tres fases sucesivas:
 
-El ciclo fundamental consta de cuatro pasos:
-1. **Definición de contrato:** Declaramos las funciones disponibles y sus tipos estrictos.
-2. **Razonamiento del modelo:** El LLM determina si necesita una herramienta y emite los argumentos en formato JSON.
-3. **Ejecución en entorno controlado:** Nuestro backend intercepta la llamada, valida permisos y ejecuta la función.
-4. **Alimentación del resultado:** Devolvemos la salida de la función al modelo para que continúe su razonamiento.
+1. **Observación**: El agente recibe el input inicial del usuario y el estado actual del contexto.
+2. **Razonamiento (Thought)**: El modelo genera una explicación interna de lo que debe hacer a continuación.
+3. **Acción (Action / Tool Call)**: El modelo decide llamar a una función tipada (OpenAPI / Function Calling) con argumentos específicos en JSON.
+
+Este ciclo se repite hasta que el modelo determina que ha completado el objetivo o alcanza un límite máximo de iteraciones (*guardrail* de loops infinitos).
+
+---
+
+## 2. Definición estricta de Tools (Function Calling)
+
+Nunca confíes en que el LLM devuelva texto libre si esperas que tu backend procese el resultado. Define contratos de herramientas estrictos utilizando esquemas **Pydantic v2**:
 
 ```python
 from pydantic import BaseModel, Field
 
-class BuscarClientesTool(BaseModel):
-    """Herramienta para buscar clientes por nombre o identificador."""
-    query: str = Field(description="Nombre o parte del nombre del cliente")
-    limite: int = Field(default=5, le=20, description="Número máximo de resultados")
+class RefundOrderArgs(BaseModel):
+    order_id: str = Field(description="Identificador único del pedido en formato ORD-XXXX")
+    amount_cents: int = Field(gt=0, description="Cantidad a reembolsar en céntimos de euro")
+    reason: str = Field(description="Motivo justificado del reembolso")
 
-def ejecutar_buscar_clientes(tool_input: BuscarClientesTool):
-    # Lógica de consulta a base de datos con SQLAlchemy / ORM
-    return db.query(Customer).filter(Customer.name.ilike(f"%{tool_input.query}%")).limit(tool_input.limite).all()
+tools = [
+    {
+        "type": "function",
+        "function": {
+            "name": "refund_order",
+            "description": "Ejecuta un reembolso directo a través de Stripe para un pedido existente.",
+            "parameters": RefundOrderArgs.model_json_schema(),
+        }
+    }
+]
 ```
 
 ---
 
-## 2. Aislamiento y límites de seguridad (Guardrails)
+## 3. Barreras de contención (Guardrails) y Permisos
 
-Un agente nunca debe tener acceso sin supervisión a operaciones destructivas (`DELETE`, transferencias de dinero, envío masivo de correos).
+Los agentes no deben tener acceso ilimitado a operaciones críticas:
 
-Para implementar agentes confiables en producción:
-- **Principio de menor privilegio:** Cada herramienta solo tiene acceso a las credenciales mínimas necesarias.
-- **Human-in-the-loop (Aprobación humana):** Si la acción supera cierto umbral de riesgo, el agente pausa su ejecución, guarda el estado en una base de datos y solicita confirmación a un operador humano vía webhook o interfaz.
-- **Timeouts y límites de iteraciones:** Un bucle de agente mal configurado puede consumir cientos de dólares en llamadas a la API si entra en bucle infinito. Limita siempre el número máximo de pasos (por ejemplo, máx. 5 iteraciones).
-
----
-
-## 3. Persistencia de estado y memoria conversacional
-
-A diferencia de un script efímero, un agente backend a menudo gestiona conversaciones prolongadas o procesos asíncronos que duran horas.
-
-- **Memoria de corto plazo:** El contexto inmediato de la sesión actual (historial de mensajes y llamadas a herramientas).
-- **Memoria de largo plazo:** Búsqueda semántica sobre bases de datos vectoriales (pgvector, Chroma, Qdrant) para recuperar preferencias del usuario o documentación de negocio relevante.
-- **Event-Driven Orchestration:** Utilizar colas de mensajes (como Redis Streams, Celery o RabbitMQ) para procesar las tareas del agente en segundo plano sin bloquear peticiones HTTP de la API.
+- **Human-in-the-Loop (HITL)**: Operaciones irreversibles (como transferir fondos o eliminar registros) deben generar una acción pendiente de aprobación humana con webhook y estado `requires_approval`.
+- **Límites de tokens y costes**: Establece un presupuesto máximo por sesión para evitar costes descontrolados ante bucles recursivos.
+- **Idempotencia**: Todas las tools invocadas por agentes deben aceptar un UUID de idempotencia para tolerar reintentos de red sin duplicar efectos secundarios.
 
 ---
 
-## Próximos pasos
+## Conclusión
 
-La combinación de backends sólidos en Python/FastAPI con agentes de IA estructurados permite automatizar tareas complejas que antes requerían horas de trabajo manual.
-
-En futuros artículos profundizaremos en la orquestación con LangGraph, evaluación de fiabilidad de agentes y optimización de latencia con streaming en tiempo real.
+El futuro del desarrollo de software no consiste en reemplazar el backend por IA, sino en potenciar el backend con motores de razonamiento flexibles que ejecutan herramientas confiables y predecibles. Diseñar agentes como microservicios estructurados es la clave para llevar la IA del prototipo al entorno de producción real.
