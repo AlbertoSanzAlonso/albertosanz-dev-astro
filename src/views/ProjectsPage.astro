@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import ProjectsView from '../components/ProjectsView';
 import { useTranslations, type Lang } from '../i18n/utils';
+import { fetchLiveProjects } from '../utils/projects';
 
 interface Props {
   lang: Lang;
@@ -9,6 +10,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+const initialProjects = await fetchLiveProjects();
 
 const metaTitle =
   lang === 'es'
@@ -22,10 +24,10 @@ const metaDesc =
 ---
 
 <Layout title={metaTitle} description={metaDesc} lang={lang}>
-  <div class="min-h-[calc(100vh-4rem)] pt-2 pb-6">
+  <div class="min-h-[calc(100vh-4rem)] pt-4 sm:pt-5 pb-6">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Header -->
-      <div class="text-center mb-2.5 animate-fade-in">
+      <div class="text-center mb-4 animate-fade-in">
         <h1 class="text-xl sm:text-2xl font-bold text-text mb-0.5 tracking-tight">
           {t('projects.title')}
         </h1>
@@ -36,7 +38,7 @@ const metaDesc =
       </div>
 
       <!-- React Island with Live Sync & Fallback -->
-      <ProjectsView client:load lang={lang} />
+      <ProjectsView client:load lang={lang} initialProjects={initialProjects} />
     </div>
   </div>
 </Layout>

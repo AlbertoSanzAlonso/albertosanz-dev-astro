@@ -1,121 +1,27 @@
 import React, { useState, useEffect } from 'react';
-import { projects as fallbackProjects, Project } from '../config/projects';
+import { projects as fallbackProjects, type Project } from '../config/projects';
+import { fetchLiveProjects } from '../utils/projects';
 import Modal from './Modal';
-
-type ApiFeature = {
-    title: string;
-    description: string;
-};
-
-type ApiProject = {
-    id: string;
-    title: string;
-    slug: string;
-    description: string;
-    category: 'frontend' | 'backend' | 'fullstack';
-    imageUrl: string | null;
-    demoUrl: string | null;
-    githubUrl: string | null;
-    keyFeatures?: ApiFeature[];
-    techStack?: string[];
-    engineeringHighlights?: ApiFeature[];
-    published: boolean;
-    sortOrder: number;
-};
-
-const ADMIN_URL = 'https://admin.albertosanz.dev';
-
-function buildDetailsHtml(p: ApiProject, isEs: boolean): string {
-    const keyFeatures = p.keyFeatures || [];
-    const engineeringHighlights = p.engineeringHighlights || [];
-    const techStack = p.techStack || [];
-
-    const kfTitle = isEs ? 'Funcionalidades Clave' : 'Key Features';
-    const engTitle = isEs ? 'Aspectos Destacados de Ingeniería' : 'Engineering Highlights';
-
-    return `
-        <div class="space-y-6">
-            <p class="text-lg leading-relaxed">${p.description}</p>
-            ${
-                keyFeatures.length > 0
-                    ? `<div>
-                        <h4 class="text-xl font-bold mb-2 text-primary">${kfTitle}</h4>
-                        <ul class="list-disc pl-5 space-y-2">
-                            ${keyFeatures
-                                .map((f) => `<li><strong>${f.title}:</strong> ${f.description}</li>`)
-                                .join('')}
-                        </ul>
-                    </div>`
-                    : ''
-            }
-            ${
-                techStack.length > 0
-                    ? `<div>
-                        <h4 class="text-xl font-bold mb-2 text-primary">Tech Stack</h4>
-                        <div class="flex flex-wrap gap-2">
-                            ${techStack
-                                .map(
-                                    (t) =>
-                                        `<span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded border border-primary/20">${t}</span>`
-                                )
-                                .join('')}
-                        </div>
-                    </div>`
-                    : ''
-            }
-            ${
-                engineeringHighlights.length > 0
-                    ? `<div class="bg-surface-opt p-4 rounded-lg border border-border">
-                        <h4 class="text-lg font-bold mb-2 text-accent">${engTitle}</h4>
-                        <ul class="list-disc pl-5 space-y-2 text-sm">
-                            ${engineeringHighlights
-                                .map((h) => `<li><strong>${h.title}:</strong> ${h.description}</li>`)
-                                .join('')}
-                        </ul>
-                    </div>`
-                    : ''
-            }
-        </div>
-    `;
-}
-
-const CATEGORY_MAP: Record<ApiProject['category'], Project['category']> = {
-    frontend: 'Frontend',
-    backend: 'Backend',
-    fullstack: 'Full Stack',
-};
 
 const CATEGORIES: Project['category'][] = ['Full Stack', 'Frontend', 'Backend'];
 const PAGE_SIZE = 8;
 
-function mapApiProject(p: ApiProject, existingFallback?: Project): Project {
-    const rawImage = p.imageUrl || '/projects/code_placeholder.webp';
-    const image = rawImage.startsWith('/api/') ? `${ADMIN_URL}${rawImage}` : rawImage;
-    const category = CATEGORY_MAP[p.category] || 'Full Stack';
-
-    return {
-        id: existingFallback ? existingFallback.id : p.id,
-        title: existingFallback?.title || p.title,
-        titleEs: existingFallback?.titleEs || p.title,
-        description: existingFallback?.description || p.description,
-        descriptionEs: p.description,
-        technologies: p.techStack && p.techStack.length > 0 ? p.techStack : existingFallback?.technologies || [],
-        image,
-        demoUrl: p.demoUrl || existingFallback?.demoUrl || '#',
-        githubUrl: p.githubUrl || existingFallback?.githubUrl || '#',
-        category,
-        details: existingFallback?.details || buildDetailsHtml(p, false),
-        detailsEs: existingFallback?.detailsEs || buildDetailsHtml(p, true),
-    };
+function projectsSignature(list: Project[]): string {
+    return list
+        .map((p) => `${p.id}:${p.title}:${p.category}:${p.descriptionEs}:${p.technologies.join(',')}`)
+        .join('|');
 }
 
 interface ProjectsViewProps {
     lang: 'es' | 'en';
+    initialProjects?: Project[];
 }
 
-export const ProjectsView: React.FC<ProjectsViewProps> = ({ lang }) => {
+export const ProjectsView: React.FC<ProjectsViewProps> = ({ lang, initialProjects }) => {
     const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-    const [projectList, setProjectList] = useState<Project[]>(fallbackProjects);
+    const [projectList, setProjectList] = useState<Project[]>(
+        initialProjects && initialProjects.length > 0 ? initialProjects : fallbackProjects
+    );
     const [activeCategory, setActiveCategory] = useState<Project['category']>('Full Stack');
     const [currentPage, setCurrentPage] = useState<number>(1);
 
@@ -125,33 +31,12 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({ lang }) => {
 
     useEffect(() => {
         let isMounted = true;
-        fetch(`${ADMIN_URL}/api/projects?published=1`)
-            .then((res) => {
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                return res.json();
-            })
-            .then((apiItems: ApiProject[]) => {
-                if (!isMounted || !Array.isArray(apiItems) || apiItems.length === 0) return;
-                const matchedFallbacks = new Set<Project>();
-                const mapped = apiItems.map((apiItem) => {
-                    const fallback = fallbackProjects.find(
-                        (fb) =>
-                            fb.title.toLowerCase() === apiItem.title.toLowerCase() ||
-                            fb.titleEs.toLowerCase() === apiItem.title.toLowerCase() ||
-                            (apiItem.slug && fb.demoUrl?.includes(apiItem.slug))
-                    );
-                    if (fallback) matchedFallbacks.add(fallback);
-                    return mapApiProject(apiItem, fallback);
-                });
-
-                const localOnlyProjects = fallbackProjects.filter((fb) => !matchedFallbacks.has(fb));
-
-                // Always apply live data while preserving local-only projects not yet in admin
-                setProjectList([...localOnlyProjects, ...mapped]);
-            })
-            .catch((err) => {
-                console.warn('Could not load live projects from admin, using fallback:', err);
-            });
+        fetchLiveProjects(fallbackProjects).then((liveList) => {
+            if (!isMounted) return;
+            setProjectList((prev) =>
+                projectsSignature(prev) === projectsSignature(liveList) ? prev : liveList
+            );
+        });
 
         return () => {
             isMounted = false;
